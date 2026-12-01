@@ -1,0 +1,30 @@
+# Secrets & sensitive data (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.*
+credentials.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Common dependencies & build outputs
+node_modules/
+dist/
+build/
+.next/
+.vite/
+coverage/
+__pycache__/
+.venv/
+venv/
+*.log
