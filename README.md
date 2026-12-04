@@ -7,41 +7,41 @@ Repository scaffold and system documentation for our IlmuCode Hackathon Build. P
 ---
 
 ## Project Snapshot
-
 | Attribute | Details |
-| :--- | :--- |
+| --- | --- |
 | **Hackathon Window** | 1–8 Dec 2026 (~42 person-hours across 4 team members) |
-| **Target User (`Real User`)** | Home food seller outside the team (`UNKNOWN` — **Hard Stop: 3 Dec 2026**) |
-| **Core Loop (3 Actions)** | `Tambah Pesanan` (Add Order) → `Tanda Sudah Bayar` (Mark Paid) → `Hari Ini` (`Hasil Hari Ini` + `Belum Bayar` count) |
-| **Architecture** | Static offline-first PWA · On-device `localStorage` · Zero backend ([`ADR 0001`](docs/adr/0001-on-device-storage.md)) |
-| **Language** | Bahasa Melayu (`BM`) first with English (`EN`) runtime toggle |
-| **Hosting & Uptime** | GitHub Pages · Live URL active through **14 Dec 2026** |
-| **SDG Alignment** | **SDG 8** (Decent Work & Economic Growth) — earned only via Real User before/after timing |
+| **Target User (`Real User`)** | Home food seller outside the team (`UNKNOWN`; **hard stop: 3 Dec 2026**) |
+| **Core Loop (3 Actions)** | `Tambah Pesanan` (Add Order) → `Tanda Sudah Bayar` (Mark Order Paid) → `Hari Ini` (Today: `Hasil Hari Ini` / Today's Takings + `Belum Bayar` / Unpaid Count) |
+| **Architecture** | Static offline-first PWA; on-device `localStorage`; zero backend ([`ADR 0001`](docs/adr/0001-on-device-storage.md)) |
+| **Language** | Bahasa Melayu (`BM`) first, with an English (`EN`) runtime toggle |
+| **Hosting & Uptime** | GitHub Pages; live URL active through **14 Dec 2026** |
+| **SDG Alignment** | **SDG 8** (Decent Work & Economic Growth); earned only via Real User before-and-after timing |
+
 
 ---
 
 ## System & Process Artifacts
 
 ### Product & Architecture
-| Artifact | Purpose | Owner |
-| :--- | :--- | :---: |
-| [`intent.md`](intent.md) | Problem statement, Real User profile, target outcome, SDG 8 standard, v1 non-goals, and Terms 16.1/16.2 constraints | Member C |
-| [`spec.md`](spec.md) | `Order` schema (5 user fields + internal `id`), 2-state payment machine, MYR/MYT rules, and test matrix (`T1–T8`) | Member C |
-| [`design.md`](design.md) | User flow diagram, mobile wireframes (`Hari Ini` & `Tambah Pesanan`), canonical BM/EN copy dictionary, and deployment plan | Members B, A, C |
-| [`docs/adr/0001-on-device-storage.md`](docs/adr/0001-on-device-storage.md) | Architecture Decision Record: `localStorage` adapter + static PWA vs. alternatives | Member C |
-| [`GLOSSARY.md`](GLOSSARY.md) | Single canonical vocabulary (BM/EN) and "do not use" synonym guardrails | Member C |
+| Artifact | Purpose |
+| :--- | :--- | 
+| [`intent.md`](intent.md) | Problem statement, Real User profile, target outcome, SDG 8 standard, v1 non-goals, and Terms 16.1/16.2 constraints | 
+| [`spec.md`](spec.md) | `Order` schema (5 user fields + internal `id`), 2-state payment machine, MYR/MYT rules, and test matrix (`T1–T8`) | 
+| [`design.md`](design.md) | User flow diagram, mobile wireframes (`Hari Ini` & `Tambah Pesanan`), canonical BM/EN copy dictionary, and deployment plan | 
+| [`docs/adr/0001-on-device-storage.md`](docs/adr/0001-on-device-storage.md) | Architecture Decision Record: `localStorage` adapter + static PWA vs. alternatives | 
+| [`GLOSSARY.md`](GLOSSARY.md) | Single canonical vocabulary (BM/EN) and "do not use" synonym guardrails | 
 
 ### Execution & Working Agreements
-| Artifact | Purpose | Owner |
-| :--- | :--- | :---: |
-| [`plan.md`](plan.md) | Day-by-day schedule (1–8 Dec), visual timeline, ownership matrix, **3 Dec Hard Stop**, and risk register | Joint (A–D) |
-| [`skills.md`](skills.md) | Working agreements for teammates and coding agents (BM-first, scope locks, commits, Definition of Done) | Member C |
+| Artifact | Purpose | 
+| :--- | :--- |
+| [`plan.md`](plan.md) | Day-by-day schedule (1–8 Dec), visual timeline, ownership matrix, **3 Dec Hard Stop**, and risk register | 
+| [`skills.md`](skills.md) | Working agreements for teammates and coding agents (BM-first, scope locks, commits, Definition of Done) | 
 
 ### Evidence & Submission Readiness
-| Artifact | Purpose | Owner |
-| :--- | :--- | :---: |
-| [`review.md`](review.md) | `<= 2 min` demo run-of-show script, Real User interview timing worksheet, Proof-of-Use log, and open risks | Member D |
-| [`verifier.md`](verifier.md) | Pre-submission compliance & release gate mapping Terms 7 / 9.1 / 9.1.4 / 11.1 / 16.1 / 16.2 | Member C (Joint sign-off) |
+| Artifact | Purpose |
+| :--- | :--- | 
+| [`review.md`](review.md) | `<= 2 min` demo run-of-show script, Real User interview timing worksheet, Proof-of-Use log, and open risks | 
+| [`verifier.md`](verifier.md) | Pre-submission compliance & release gate mapping Terms 7 / 9.1 / 9.1.4 / 11.1 / 16.1 / 16.2 | 
 
 ---
 
