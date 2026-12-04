@@ -5,14 +5,12 @@
 | **ADR ID** | 0001 |
 | **Status** | Accepted |
 | **Date** | 2026-12-01 |
-| **Deciders** | Team (Members A, B, C, D) |
 | **Related Docs** | [`intent.md`](../../intent.md) · [`spec.md`](../../spec.md) · [`design.md`](../../design.md) |
 
 ---
 
 ## 1. Context
 
-- **Team & Time Budget:** Four fresh graduates working **1–2 hours/day** each in non-overlapping shifts across 7 days (**~42 person-hours total**). No backend operations experience is assumed.
 - **Regulatory & Compliance Boundary (Terms 16.2):** Collecting sensitive personal data — including financial-account information — is prohibited. Keeping all order data strictly on the Real User's device eliminates server-side data custody risk.
 - **User Environment:** The Real User (a home food seller) operates from **one personal smartphone** throughout the week and needs the Build to work reliably **offline** in under 60 seconds.
 
