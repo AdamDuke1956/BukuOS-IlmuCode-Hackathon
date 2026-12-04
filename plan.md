@@ -2,9 +2,8 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Owner** | Joint (Members A, B, C, D) |
 | **Window** | 1–8 Dec 2026 (7 active build days + submission morning) |
-| **Team Capacity** | 4 people × 1–2 hrs/day, non-overlapping shifts (~42 person-hours total) |
+| **Team Capacity** | 4 people  |
 | **Critical Gate** | **3 Dec HARD STOP** — confirm Real User & consent |
 | **Deadline Conflict** | **Open:** resolve `11:59 AM` vs `12:00 PM MYT` on 8 Dec (Terms 7 vs. 9.1) — confirm by 2 Dec and treat `11:59 AM MYT` as the safe internal cutoff until confirmed |
 
@@ -23,17 +22,17 @@ flowchart LR
 
 ---
 
-## 2. Team Ownership Matrix
+## 2. Task Ownership Matrix
 
-Per [`skills.md`](skills.md), each area and artifact has **one primary owner** to prevent merge conflicts across non-overlapping shifts.
+Per [`skills.md`](skills.md), each area and artifact has **one primary task** to prevent merge conflicts across non-overlapping shifts.
 
-| Owner | Primary Scope | Owned Files / Deliverables |
+| Task | Primary Scope | Owned Files / Deliverables |
 | :---: | :--- | :--- |
-| **Member A** | **PWA Core & Deployment** | Application data model, `localStorage` adapter, **Three Core Actions** logic, offline Service Worker + `manifest.webmanifest`, GitHub Pages deployment |
-| **Member B** | **BM-First UI & EN Toggle** | `Hari Ini` and `Tambah Pesanan` screens, single-codebase `i18n` (`BM` / `EN`) dictionary, mobile responsiveness, touch targets & WCAG AA contrast |
-| **Member C** | **Process, Spec & Governance** | [`README.md`](README.md), [`intent.md`](intent.md), [`design.md`](design.md), [`spec.md`](spec.md), [`skills.md`](skills.md), [`GLOSSARY.md`](GLOSSARY.md), [`docs/adr/0001-on-device-storage.md`](docs/adr/0001-on-device-storage.md), [`verifier.md`](verifier.md) |
-| **Member D** | **Real User Evidence & Demo** | [`review.md`](review.md), Real User interview & before/after timing capture, consent statement, dated field screenshots, `<= 2 min` demo video |
-| **Joint (A–D)** | **Planning & Sign-Off** | [`plan.md`](plan.md), Real User onboarding (3 Dec), final [`verifier.md`](verifier.md) pre-submission sign-off (7 Dec) |
+| **Task A** | **PWA Core & Deployment** | Application data model, `localStorage` adapter, **Three Core Actions** logic, offline Service Worker + `manifest.webmanifest`, GitHub Pages deployment |
+| **Task B** | **BM-First UI & EN Toggle** | `Hari Ini` and `Tambah Pesanan` screens, single-codebase `i18n` (`BM` / `EN`) dictionary, mobile responsiveness, touch targets & WCAG AA contrast |
+| **Task C** | **Process, Spec & Governance** | [`README.md`](README.md), [`intent.md`](intent.md), [`design.md`](design.md), [`spec.md`](spec.md), [`skills.md`](skills.md), [`GLOSSARY.md`](GLOSSARY.md), [`docs/adr/0001-on-device-storage.md`](docs/adr/0001-on-device-storage.md), [`verifier.md`](verifier.md) |
+| **Task D** | **Real User Evidence & Demo** | [`review.md`](review.md), Real User interview & before/after timing capture, consent statement, dated field screenshots, `<= 2 min` demo video |
+| **Task E** | **Planning & Sign-Off** | [`plan.md`](plan.md), Real User onboarding (3 Dec), final [`verifier.md`](verifier.md) pre-submission sign-off (7 Dec) |
 
 ---
 
@@ -55,13 +54,13 @@ Per [`skills.md`](skills.md), each area and artifact has **one primary owner** t
 
 ## 4. Risk Register & Mitigations
 
-| Risk | Severity | Impact | Mitigation Plan | Owner |
-| :--- | :---: | :--- | :--- | :---: |
-| **Real User remains `UNKNOWN` past 3 Dec** | Critical | Blocks Terms 9.1.4 / 16.1 and invalidates SDG 8 evidence | Trigger **3 Dec Hard Stop**; reach out to personal/family home-food contacts starting Day 1 | D / Joint |
-| **8 Dec deadline conflict (`11:59 AM` vs `12:00 PM MYT`)** | High | Risk of missed submission window | Confirm official cutoff with organizers by 2 Dec; enforce **10:59 AM MYT** internal submission target | C |
-| **Phone reset or browser data cleared mid-week** | High | Loses on-device `localStorage` orders during field use | Brief Real User not to use Private/Incognito mode or clear site data; capture dated screenshots daily | D / A |
-| **GitHub Pages requires public repo vs. private drafting** | Medium | Live URL 404 or judges cannot inspect repo | Verify account plan by 2 Dec; keep zero secrets/PII from Day 1 so repo can be public or shared safely | A / C |
-| **Non-overlapping shifts cause merge conflicts** | Medium | Wasted hours out of 42h budget | Enforce strict file ownership table above; push small, deployable commits with clear conventional messages | Joint |
+| Risk | Severity | Impact | Mitigation Plan |
+| :--- | :---: | :--- | :--- |
+| **Real User remains `UNKNOWN` past 3 Dec** | Critical | Blocks Terms 9.1.4 / 16.1 and invalidates SDG 8 evidence | Trigger **3 Dec Hard Stop**; reach out to personal/family home-food contacts starting Day 1 | 
+| **8 Dec deadline conflict (`11:59 AM` vs `12:00 PM MYT`)** | High | Risk of missed submission window | Confirm official cutoff with organizers by 2 Dec; enforce **10:59 AM MYT** internal submission target |
+| **Phone reset or browser data cleared mid-week** | High | Loses on-device `localStorage` orders during field use | Brief Real User not to use Private/Incognito mode or clear site data; capture dated screenshots daily | 
+| **GitHub Pages requires public repo vs. private drafting** | Medium | Live URL 404 or judges cannot inspect repo | Verify account plan by 2 Dec; keep zero secrets/PII from Day 1 so repo can be public or shared safely | 
+| **Non-overlapping shifts cause merge conflicts** | Medium | Wasted hours out of 42h budget | Enforce strict file ownership table above; push small, deployable commits with clear conventional messages | 
 
 ---
 
