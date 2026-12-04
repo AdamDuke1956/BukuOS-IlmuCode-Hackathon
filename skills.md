@@ -2,8 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Owner** | Member C |
-| **Applies To** | All team members (A, B, C, D) and any AI coding assistants working in this repository |
+| **Applies To** | Any AI coding assistants working in this repository |
 | **Rule Authority** | Enforces [`intent.md`](intent.md), [`spec.md`](spec.md), [`GLOSSARY.md`](GLOSSARY.md), and [`ADR 0001`](docs/adr/0001-on-device-storage.md) |
 
 ---
@@ -34,8 +33,6 @@
 ---
 
 ## 4. Ownership & Async Collaboration
-
-Because our 4-person team works **1–2 hrs/day in non-overlapping shifts**, discipline keeps everyone unblocked:
 
 - **One Owner per Area:** Respect the ownership matrix in [`plan.md`](plan.md). Do not edit files outside your assigned area without coordinating with that owner first.
 - **Small, Self-Contained Changes:** Keep edits focused and leave clear notes in your commit body if another teammate depends on your change in the next shift.
