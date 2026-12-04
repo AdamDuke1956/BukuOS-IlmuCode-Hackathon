@@ -2,7 +2,6 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Owner** | Member C (verified jointly by Members A, B, C, D on **7 Dec 2026**) |
 | **Terms Mapped** | Terms 7, 9.1, 9.1.4, 11.1, 16.1, and 16.2 |
 | **Confirmed Submission Deadline (MYT)** | `[TBD — resolve 11:59 AM vs 12:00 PM MYT conflict between Terms 7 and 9.1]` |
 
@@ -44,17 +43,6 @@
 - [ ] **Zero Financial-Account Data:** No bank logins, bank account numbers, e-wallet IDs, or imported balances exist anywhere in the app, screenshots, demo video, or repository.
 - [ ] **Zero Secrets or Customer PII:** No API keys, tokens, secrets, or customer phone numbers exist in the codebase, test data, screenshots, or git commit history.
 - [ ] **On-Device Only:** Verified via browser DevTools Network tab that adding or marking orders paid triggers **zero** network requests carrying user data.
-
----
-
-## Final Sign-Off (Target: 7 Dec 2026)
-
-| Member | Area Verified | Sign-Off | Date (MYT) |
-| :---: | :--- | :---: | :---: |
-| **Member A** | PWA core, offline SW, `localStorage`, GitHub Pages URL | `[ ]` | `[TBD]` |
-| **Member B** | BM-first UI, EN toggle, mobile ergonomics, disclaimer | `[ ]` | `[TBD]` |
-| **Member C** | Artifacts consistency, Terms mapping, repo audit | `[ ]` | `[TBD]` |
-| **Member D** | Real User consent, Proof of Use bundle, `<= 2:00` demo video | `[ ]` | `[TBD]` |
 
 ---
 
