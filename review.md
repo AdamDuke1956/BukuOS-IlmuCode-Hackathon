@@ -2,7 +2,6 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Owner** | Member D |
 | **Video Limit** | Strictly **`<= 2:00`** (Bahasa Melayu or English) |
 | **Compliance** | Terms 9.1.4 (Proof of Use) & Terms 16.1 (Real User Consent) |
 | **Real User** | `UNKNOWN` (**Hard Stop: fill name/initials by 3 Dec 2026**) |
