@@ -2,7 +2,6 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Owners** | Member B (BM-first UI & EN toggle) · Member A (PWA Core & Storage) · Member C (Docs) |
 | **Platform** | Mobile-first Static Progressive Web App (PWA) |
 | **Language Strategy** | Bahasa Melayu (`BM`) first, English (`EN`) toggle — **single codebase** |
 | **Hosting** | GitHub Pages (live through **14 Dec 2026**) |
