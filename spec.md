@@ -2,7 +2,6 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Owner** | Member C (reviewed by Members A & B) |
 | **Status** | v1 Baseline |
 | **Timezone** | Malaysia Time — `Asia/Kuala_Lumpur` (`MYT`, UTC+8) |
 | **Currency** | Malaysian Ringgit (`MYR` / `RM`) |
