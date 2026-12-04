@@ -3,7 +3,6 @@
 | Field | Value |
 | :--- | :--- |
 | **Project** | IlmuCode Hackathon Build (1–8 Dec 2026) |
-| **Owner** | Member C |
 | **Status** | Active Draft — Real User `UNKNOWN` (**Hard Stop: 3 Dec 2026**) |
 | **SDG Alignment** | SDG 8 — Decent Work and Economic Growth |
 | **Compliance** | Terms 9.1, 11.1, 16.1, and 16.2 |
