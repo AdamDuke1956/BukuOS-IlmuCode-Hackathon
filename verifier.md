@@ -31,7 +31,7 @@
 
 ## Gate 3 — Real User, Proof of Use & Demo Video (Terms 9.1.4 / 16.1)
 
-- [ ] **Named Real User & Consent (Terms 16.1):** Real User is named (zero `UNKNOWN` placeholders remaining across all files) and has explicitly agreed to screenshots and screen recording.
+- [ ] **Named Real User & Consent (Terms 16.1):** Real User is named (**Ali**, owner of Home food seller shop; and has explicitly agreed to screenshots and screen recording.
 - [ ] **Proof of Use Complete (Terms 9.1.4):** Dated screenshots + screen recording + consent statement are all collected and logged in [`review.md`](review.md).
 - [ ] **Real Interview Timings Recorded:** Before/after timing numbers in [`intent.md`](intent.md) and [`review.md`](review.md) come directly from the Real User interview (no estimates).
 - [ ] **Demo Video Ready:** Demo video is **`<= 2:00`**, spoken/captioned in English or BM, follows [`review.md`](review.md), and clearly displays the live URL and SDG 8 link to measured timings.

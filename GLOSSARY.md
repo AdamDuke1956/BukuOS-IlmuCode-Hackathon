@@ -10,7 +10,7 @@
 
 | Term | BM Label | EN Label | Definition & Scope Boundary |
 | :--- | :--- | :--- | :--- |
-| **Real User** | Pengguna Sebenar | Real User | The home food seller (trader) **outside the team** for whom the Build is made and who uses it on her phone. Never a teammate. |
+| **Real User** | Pengguna Sebenar | Real User | **Ali**, owner of a home food seller shop, **outside the team**, for whom the Build is made and who uses it on his phone. Never a teammate. |
 | **Customer** | Pelanggan | Customer | A person placing a food order with the Real User. Not the Real User. |
 | **Order** | Pesanan | Order | A single customer food request containing 5 user-facing fields (`customerName`, `item`, `amount`, `paymentState`, `date`) plus a system-generated `id`. |
 | **Payment State** | Status Bayaran | Payment State | Strict two-value status of an Order: `Belum Bayar` (`BelumBayar`) or `Sudah Bayar` (`SudahBayar`). No other states exist in v1. |
@@ -31,7 +31,7 @@ To prevent ambiguity between teammates, code, UI copy, and the demo script, avoi
 | Avoid Saying / Writing | Use Instead | Why |
 | :--- | :--- | :--- |
 | Revenue / Profit / Income / Sales (`Untung`, `Jualan Bersih`) | **Takings / `Hasil Hari Ini`** | The ledger does not track costs, refunds, or receivables; claiming revenue or profit is inaccurate. |
-| User / Buyer (when referring to the food buyer) | **Customer (`Pelanggan`)** | Prevents confusion with the **Real User** (the home food seller). |
+| User / Buyer (when referring to the food buyer) | **Customer (`Pelanggan`)** | Prevents confusion with the **Real User** (Ali, the home food shop owner). |
 | Trader / Seller / Merchant (mixed across screens) | **Real User** (docs) / direct second-person copy (UI) | Keeps docs consistent while keeping UI natural for the seller. |
 | Pending / Partial / Cancelled / Refunded (as payment states) | **`Belum Bayar` / `Unpaid`, `Sudah Bayar` / `Paid` ** | v1 strictly supports only two payment states. |
 | Analytics / Telemetry / Usage Logs | **Proof of Use** | Compliance requires human-verifiable evidence (Terms 9.1.4), and no user data leaves the device. |

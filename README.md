@@ -10,7 +10,7 @@ Repository scaffold and system documentation for our IlmuCode Hackathon Build. P
 | Attribute | Details |
 | --- | --- |
 | **Hackathon Window** | 1–8 Dec 2026 (~42 person-hours across 4 team members) |
-| **Target User (`Real User`)** | Home food seller outside the team (`UNKNOWN`; **hard stop: 3 Dec 2026**) |
+| **Target User (`Real User`)** | **Ali**, owner of a home food seller shop, outside the team |
 | **Core Loop (3 Actions)** | `Tambah Pesanan` (Add Order) → `Tanda Sudah Bayar` (Mark Order Paid) → `Hari Ini` (Today: `Hasil Hari Ini` / Today's Takings + `Belum Bayar` / Unpaid Count) |
 | **Architecture** | Static offline-first PWA; on-device `localStorage`; zero backend ([`ADR 0001`](docs/adr/0001-on-device-storage.md)) |
 | **Language** | Bahasa Melayu (`BM`) first, with an English (`EN`) runtime toggle |
