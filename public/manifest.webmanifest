@@ -1,0 +1,20 @@
+{
+  "name": "BukuOS - Buku 555 Digital",
+  "short_name": "BukuOS",
+  "description": "Buku catatan pesanan, kos masak, dan hasil harian luar talian untuk peniaga makanan dari rumah.",
+  "lang": "ms-MY",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF7EE",
+  "theme_color": "#8B261D",
+  "icons": [
+    {
+      "src": "./icons/bukuos-icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
