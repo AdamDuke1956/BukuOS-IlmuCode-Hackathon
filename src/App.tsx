@@ -165,8 +165,8 @@ export function App() {
             <button key={tab.id} type="button" aria-current={activeTab === tab.id ? 'page' : undefined}
               onClick={() => setActiveTab(tab.id)}
               className={desktop
-                ? '-mb-px flex min-h-12 items-center gap-2 rounded-t-xl border-x-2 border-t-[3px] border-[#85735B] bg-[#FFFDF8] px-5 font-bold hover:bg-[#F3EAD8] aria-[current=page]:border-t-[#8B261D] aria-[current=page]:bg-[#F7F1E3]'
-                : 'flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-[13px] font-bold hover:bg-[#F6EFE0] aria-[current=page]:bg-[#8B261D] aria-[current=page]:text-[#FFFDF8]'}>
+                ? '-mb-px flex min-h-12 items-center gap-2 rounded-t-xl border-x-2 border-t-[3px] border-[#85735B] bg-[#FFFDF8] px-5 text-base font-bold hover:bg-[#F3EAD8] aria-[current=page]:border-t-[#8B261D] aria-[current=page]:bg-[#F7F1E3]'
+                : 'flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-sm font-bold hover:bg-[#F6EFE0] aria-[current=page]:bg-[#8B261D] aria-[current=page]:text-[#FFFDF8]'}>
               <span className="flex items-center gap-1">{tab.icon}
                 {tab.badge !== undefined && <span className="rounded-md bg-[#FEF3C7] px-1.5 py-0.5 text-xs font-bold text-[#78350F] tabular-nums">{tab.badge}</span>}
               </span>
@@ -210,11 +210,11 @@ export function App() {
       {navigation(true)}
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-5 sm:py-6">
         {activeTab === 'orders' && (
-          <OrdersTab language={store.language} copy={copy} selectedDate={selectedDate} orders={store.orders}
+          <OrdersTab language={store.language} copy={copy} selectedDate={selectedDate} todayMyt={todayMyt} orders={store.orders}
             onAddOrder={handleAddOrder} onMarkPaid={handleMarkOrderPaid} />
         )}
         {activeTab === 'expenses' && (
-          <ExpensesTab language={store.language} copy={copy} selectedDate={selectedDate} expenses={store.expenses}
+          <ExpensesTab language={store.language} copy={copy} selectedDate={selectedDate} todayMyt={todayMyt} expenses={store.expenses}
             onAddExpense={handleAddExpense} onDeleteExpense={handleDeleteExpense} />
         )}
         {activeTab === 'roi' && (

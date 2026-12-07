@@ -7,26 +7,32 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { isValidDateString } from '../lib/date';
+import { formatDisplayDate, isValidDateString } from '../lib/date';
 import {
   QUICK_COST_PRESETS,
   type CopyBundle,
   type QuickCostPreset,
 } from '../i18n/dictionary';
 import {
+  computePresetSelection,
   EXPENSE_CATEGORIES,
   formatRm,
   formatRmFromSen,
   toSen,
   validateExpenseInput,
+  type CustomQuantityItem,
   type ValidationErrorKey,
 } from '../lib/money';
 import type { Expense, ExpenseCategory, Language } from '../types';
+import { QuantityStepperList } from './QuantityStepperList';
+
+const EMPTY_CUSTOM_COST: CustomQuantityItem = { name: '', unitPriceRaw: '', qty: 0 };
 
 interface ExpensesTabProps {
   language: Language;
   copy: CopyBundle;
   selectedDate: string;
+  todayMyt: string;
   expenses: Expense[];
   onAddExpense: (expense: Omit<Expense, 'id'>) => void;
   onDeleteExpense: (expenseId: string) => void;
@@ -49,6 +55,7 @@ export function ExpensesTab({
   language,
   copy,
   selectedDate,
+  todayMyt,
   expenses,
   onAddExpense,
   onDeleteExpense,
@@ -57,6 +64,8 @@ export function ExpensesTab({
   const [category, setCategory] = useState<ExpenseCategory>('BahanMasak');
   const [amountRaw, setAmountRaw] = useState('');
   const [expenseDate, setExpenseDate] = useState(selectedDate);
+  const [costQuantities, setCostQuantities] = useState<Record<string, number>>({});
+  const [customCostItem, setCustomCostItem] = useState<CustomQuantityItem>(EMPTY_CUSTOM_COST);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [errorKey, setErrorKey] = useState<ValidationErrorKey | null>(null);
 
@@ -70,12 +79,48 @@ export function ExpensesTab({
     (sum, item) => sum + toSen(item.amount),
     0,
   );
+  const dailyTotalHeading =
+    selectedDate === todayMyt
+      ? copy.expenses.dailyTotalLabel
+      : `${copy.expenses.dailyTotalForDatePrefix} (${formatDisplayDate(selectedDate, language)})`;
 
-  const applyPreset = (preset: QuickCostPreset) => {
-    const presetLabel = language === 'BM' ? preset.labelBm : preset.labelEn;
-    setLabel(presetLabel);
-    setCategory(preset.category);
-    setAmountRaw(preset.defaultAmount);
+  const syncCostSelection = (
+    nextQuantities: Record<string, number>,
+    nextCustom: CustomQuantityItem,
+  ) => {
+    const selection = computePresetSelection(
+      QUICK_COST_PRESETS,
+      nextQuantities,
+      language,
+      nextCustom,
+    );
+    setLabel(selection.summaryText);
+    setAmountRaw(selection.amountRaw);
+  };
+
+  const handleCostQuantityChange = (preset: QuickCostPreset, delta: 1 | -1) => {
+    setCostQuantities((prev) => {
+      const nextQty = Math.max(0, (prev[preset.id] ?? 0) + delta);
+      const next = { ...prev, [preset.id]: nextQty };
+      if (nextQty === 0) delete next[preset.id];
+      syncCostSelection(next, customCostItem);
+      if (delta > 0) {
+        setCategory(preset.category);
+      } else {
+        const firstActive = QUICK_COST_PRESETS.find((p) => (next[p.id] ?? 0) > 0);
+        if (firstActive) setCategory(firstActive.category);
+      }
+      return next;
+    });
+    setErrorKey(null);
+  };
+
+  const handleCustomCostChange = (nextCustom: CustomQuantityItem) => {
+    const hadActive = customCostItem.qty > 0 || Object.keys(costQuantities).length > 0;
+    setCustomCostItem(nextCustom);
+    if (nextCustom.qty > 0 || hadActive) {
+      syncCostSelection(costQuantities, nextCustom);
+    }
     setErrorKey(null);
   };
 
@@ -96,6 +141,8 @@ export function ExpensesTab({
     onAddExpense(validation.value);
     setLabel('');
     setAmountRaw('');
+    setCostQuantities({});
+    setCustomCostItem(EMPTY_CUSTOM_COST);
     setErrorKey(null);
   };
 
@@ -105,28 +152,25 @@ export function ExpensesTab({
     <div className="buku-spread">
       <div className="min-w-0 space-y-4 lg:col-span-5">
         <section aria-labelledby="daily-cost-heading" className="buku-ledger-card p-4 sm:p-6">
-          <h2 className="buku-heading" id="daily-cost-heading">{copy.expenses.dailyTotalLabel}</h2>
+          <h2 className="buku-heading" id="daily-cost-heading">{dailyTotalHeading}</h2>
           <p className="buku-figure buku-double-rule text-[#7F1D1D]">{formatRmFromSen(dailyTotalSen)}</p>
           <p className="buku-note">{copy.expenses.dailyTotalNote}</p>
         </section>
 
         <section aria-labelledby="expense-form-heading" className="buku-ledger-card p-4 sm:p-6">
           <h2 className="buku-heading mb-4" id="expense-form-heading">{copy.expenses.formTitle}</h2>
-          <fieldset className="mb-5">
-            <legend className="mb-2 text-sm font-bold">{copy.expenses.quickPresetLabel}</legend>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {QUICK_COST_PRESETS.map((preset) => {
-                const name = language === 'BM' ? preset.labelBm : preset.labelEn;
-                return (
-                  <button key={preset.id} type="button" onClick={() => applyPreset(preset)}
-                    aria-pressed={label === name && category === preset.category && amountRaw === preset.defaultAmount}
-                    className="buku-choice flex flex-wrap items-baseline justify-between gap-x-2 text-left">
-                    <span>{name}</span><span className="font-normal tabular-nums">RM {preset.defaultAmount}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
+          <div className="mb-5">
+            <QuantityStepperList
+              presets={QUICK_COST_PRESETS}
+              quantities={costQuantities}
+              language={language}
+              legend={copy.expenses.quickPresetLabel}
+              customItem={customCostItem}
+              customNamePlaceholder={language === 'BM' ? 'cth. Ais batu' : 'e.g. Ice cubes'}
+              onChangeQuantity={handleCostQuantityChange}
+              onChangeCustomItem={handleCustomCostChange}
+            />
+          </div>
 
           {errorKey && <div role="alert" id={errorId} className="buku-error"><AlertCircle size={20} className="shrink-0" aria-hidden="true" />{copy.error[errorKey]}</div>}
           <form onSubmit={handleSubmit} noValidate onChange={() => setErrorKey(null)} className="space-y-4">
@@ -200,7 +244,7 @@ export function ExpensesTab({
               })}
             </ul>
           )}
-          <p className="buku-total">{copy.expenses.dailyTotalLabel}<strong className="buku-double-rule text-[#7F1D1D]">{formatRmFromSen(dailyTotalSen)}</strong></p>
+          <p className="buku-total">{dailyTotalHeading}<strong className="buku-double-rule text-[#7F1D1D]">{formatRmFromSen(dailyTotalSen)}</strong></p>
         </section>
       </div>
     </div>
