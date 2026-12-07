@@ -81,6 +81,8 @@ For any `selectedDate` (`YYYY-MM-DD`, defaulting to today in MYT):
    - `date` is missing or not a valid `YYYY-MM-DD` string
 5. **Local-Only Privacy:** All order data stays strictly on the device. The Build must make **zero network calls** containing user or order data.
 6. **Offline Resilience:** After initial load on a phone, all **Three Core Actions** (add order, mark paid, view today's summary) must work with airplane mode enabled, and persisted records must survive page reloads.
+7. **Local Export/Import Only:** Export/import is a local file operation. Never send order data to a server.
+8. **Cost Data Boundary:** Cost entries are a separate record type with `amount`, `category`, `date`, and optional `label` only. Never add bank accounts, e-wallets, or customer identifiers to a cost entry. Net profit and ROI are derived, never stored as a second source of truth (see [`ADR 0003`](docs/adr/0003-costs-and-roi.md)).
 
 ---
 
@@ -102,6 +104,8 @@ For any `selectedDate` (`YYYY-MM-DD`, defaulting to today in MYT):
 | **T6** | Validation check (blank name or `amount = -5`) | Form does not submit; clear inline BM/EN error message guides correction. |
 | **T7** | Reload app while offline (airplane mode) | App loads from Service Worker cache; all previously entered orders and totals remain intact. |
 | **T8** | Toggle BM ↔ EN | All labels, buttons, empty states, and the "not revenue, not profit" disclaimer switch immediately without clearing entered orders. |
+| **T9** | Export JSON then import it back | Order list identical (ids, fields, states, dates); no duplicates created; bad file shows an error and changes nothing. |
+| **T10** | Log a cost, then view ROI | Net profit equals paid takings minus logged costs for the selected range; ROI is `0%` with no costs; changing the date range updates both figures. |
 
 ---
 

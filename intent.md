@@ -58,12 +58,14 @@ To ship a reliable tool within ~42 person-hours, v1 scope is strictly locked. An
 | :-------------------------------------------------------- | :-------------------------------------------------------- |
 | Recording an `Order` with 5 user-facing fields            | Inventory / stock tracking                                |
 | Two-state `Payment State` (`Belum Bayar` / `Sudah Bayar`) | Partial, refunded, or cancelled payment states            |
-| Daily `Hasil Hari Ini` total + `Belum Bayar` count & list | Revenue / income / sales accounting or analytics          |
+| Daily `Hasil Hari Ini` total + `Belum Bayar` count & list | Revenue / income / sales accounting or analytics         |
 | Bahasa Melayu-first UI with English toggle                | WhatsApp integration or automated payment reminders       |
 | Offline-first static PWA on one phone (`localStorage`)    | Backend server, cloud sync, login, or multi-device access |
 | Manual amount entry only                                  | Bank integrations, account numbers, or imported balances  |
 | Customer name + ordered item only                         | Customer phone numbers, addresses, or free-text notes     |
-| On-device daily use across hackathon week                 | CSV/PDF export or backup sync                             |
+| On-device daily use across hackathon week                 |                                                           |
+| User-initiated JSON/CSV export and import (no network)    |                                                           |
+| Cooking cost log + net profit / ROI view (v1.1, ADR 0003) |                                                           |
 
 ---
 
@@ -75,6 +77,7 @@ To ship a reliable tool within ~42 person-hours, v1 scope is strictly locked. An
 > - **No** bank logins, account numbers, e-wallet IDs, imported balances, or customer phone numbers anywhere in the app or repository.
 
 - **Terms 16.1 (Real User Consent):** The Real User is named (**Ali**, owner of home food seller shop) and must provide explicit consent before any screenshots or screen recordings are captured for Proof of Use.
+- **Export/Import Boundary:** Export is **user-initiated and local-only** — a file downloaded to the device. It must **never phone home**: no network call, no cloud sync, no third-party service.
 
 ---
 
