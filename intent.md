@@ -58,7 +58,7 @@ To ship a reliable tool within ~42 person-hours, v1 scope is strictly locked. An
 | :-------------------------------------------------------- | :-------------------------------------------------------- |
 | Recording an `Order` with 5 user-facing fields            | Inventory / stock tracking                                |
 | Two-state `Payment State` (`Belum Bayar` / `Sudah Bayar`) | Partial, refunded, or cancelled payment states            |
-| Daily `Hasil Hari Ini` total + `Belum Bayar` count & list | Revenue, cost, or profit accounting / analytics           |
+| Daily `Hasil Hari Ini` total + `Belum Bayar` count & list | Revenue / income / sales accounting or analytics          |
 | Bahasa Melayu-first UI with English toggle                | WhatsApp integration or automated payment reminders       |
 | Offline-first static PWA on one phone (`localStorage`)    | Backend server, cloud sync, login, or multi-device access |
 | Manual amount entry only                                  | Bank integrations, account numbers, or imported balances  |

@@ -30,7 +30,9 @@ To prevent ambiguity between teammates, code, UI copy, and the demo script, avoi
 
 | Avoid Saying / Writing | Use Instead | Why |
 | :--- | :--- | :--- |
-| Revenue / Profit / Income / Sales (`Untung`, `Jualan Bersih`) | **Takings / `Hasil Hari Ini`** | The ledger does not track costs, refunds, or receivables; claiming revenue or profit is inaccurate. |
+| Revenue / Income / Sales (`Jualan Bersih`) | **Takings / `Hasil Hari Ini`** | The ledger does not track refunds, receivables, or net sales; claiming revenue, income, or sales is inaccurate. |
+
+**Tracked, not avoided:** `Profit` / `Margin` (`Untung`) are allowed for the cost-aware summary because cooking costs are recorded on-device. Takings alone are still **not profit** — only takings minus recorded costs may be labelled margin/profit.
 | User / Buyer (when referring to the food buyer) | **Customer (`Pelanggan`)** | Prevents confusion with the **Real User** (Ali, the home food shop owner). |
 | Trader / Seller / Merchant (mixed across screens) | **Real User** (docs) / direct second-person copy (UI) | Keeps docs consistent while keeping UI natural for the seller. |
 | Pending / Partial / Cancelled / Refunded (as payment states) | **`Belum Bayar` / `Unpaid`, `Sudah Bayar` / `Paid` ** | v1 strictly supports only two payment states. |
