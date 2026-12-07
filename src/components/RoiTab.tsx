@@ -78,10 +78,10 @@ export function RoiTab({
         </div>
       </div>
 
-      <section aria-labelledby="net-profit-heading" className="buku-ledger-card">
+      <section aria-labelledby="net-margin-heading" className="buku-ledger-card">
         <div className="grid items-start gap-5 p-4 sm:p-6 md:grid-cols-12">
           <div className="md:col-span-7">
-            <h2 id="net-profit-heading" className="buku-heading">{copy.roi.netProfit}</h2>
+            <h2 id="net-margin-heading" className="buku-heading">{copy.roi.netProfit}</h2>
             <p className={`buku-figure buku-double-rule ${isProfitNonNegative ? 'text-[#14532D]' : 'text-[#7F1D1D]'}`}>
               {formatRmFromSen(metrics.netProfitSen)}
             </p>
