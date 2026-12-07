@@ -30,7 +30,7 @@ Per [`skills.md`](skills.md), each area and artifact has **one primary task** to
 | :---: | :--- | :--- |
 | **Task A** | **PWA Core & Deployment** | Application data model, `localStorage` adapter, **Three Core Actions** logic, offline Service Worker + `manifest.webmanifest`, GitHub Pages deployment |
 | **Task B** | **BM-First UI & EN Toggle** | `Hari Ini` and `Tambah Pesanan` screens, single-codebase `i18n` (`BM` / `EN`) dictionary, mobile responsiveness, touch targets & WCAG AA contrast |
-| **Task C** | **Process, Spec & Governance** | [`README.md`](README.md), [`intent.md`](intent.md), [`design.md`](design.md), [`spec.md`](spec.md), [`skills.md`](skills.md), [`GLOSSARY.md`](GLOSSARY.md), [`docs/adr/0001-on-device-storage.md`](docs/adr/0001-on-device-storage.md), [`verifier.md`](verifier.md) |
+| **Task C** | **Process, Spec & Governance** | [`README.md`](../README.md), [`intent.md`](intent.md), [`design.md`](design.md), [`spec.md`](spec.md), [`skills.md`](skills.md), [`GLOSSARY.md`](GLOSSARY.md), [`docs/adr/0001-on-device-storage.md`](adr/0001-on-device-storage.md), [`verifier.md`](verifier.md) |
 | **Task D** | **Real User Evidence & Demo** | [`review.md`](review.md), Real User interview & before/after timing capture, consent statement, dated field screenshots, `<= 2 min` demo video |
 | **Task E** | **Planning & Sign-Off** | [`plan.md`](plan.md), Real User onboarding (3 Dec), final [`verifier.md`](verifier.md) pre-submission sign-off (7 Dec) |
 
@@ -61,4 +61,4 @@ Per [`skills.md`](skills.md), each area and artifact has **one primary task** to
 
 ---
 
-**Related Artifacts:** [README](README.md) · [Intent](intent.md) · [Spec](spec.md) · [Skills](skills.md) · [Review](review.md) · [Verifier](verifier.md)
+**Related Artifacts:** [README](../README.md) · [Intent](intent.md) · [Spec](spec.md) · [Skills](skills.md) · [Review](review.md) · [Verifier](verifier.md)

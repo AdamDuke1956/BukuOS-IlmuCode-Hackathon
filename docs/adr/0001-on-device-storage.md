@@ -5,7 +5,7 @@
 | **ADR ID** | 0001 |
 | **Status** | Accepted |
 | **Date** | 2026-12-01 |
-| **Related Docs** | [`intent.md`](../../intent.md) · [`spec.md`](../../spec.md) · [`design.md`](../../design.md) |
+| **Related Docs** | [`intent.md`](../intent.md) · [`spec.md`](../spec.md) · [`design.md`](../design.md) |
 
 ---
 

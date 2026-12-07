@@ -5,7 +5,7 @@
 | **ADR ID** | 0002 |
 | **Status** | Accepted |
 | **Date** | 2026-12-07 |
-| **Related Docs** | [`intent.md`](../../intent.md) · [`spec.md`](../../spec.md) · [`ADR 0001`](0001-on-device-storage.md) |
+| **Related Docs** | [`intent.md`](../intent.md) · [`spec.md`](../spec.md) · [`ADR 0001`](0001-on-device-storage.md) |
 
 ---
 

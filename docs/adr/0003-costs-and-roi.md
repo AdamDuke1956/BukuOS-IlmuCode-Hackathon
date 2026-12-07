@@ -5,13 +5,13 @@
 | **ADR ID** | 0003 |
 | **Status** | Accepted |
 | **Date** | 2026-12-07 |
-| **Related Docs** | [`intent.md`](../../intent.md) · [`spec.md`](../../spec.md) · [`ADR 0001`](0001-on-device-storage.md) · [`ADR 0002`](0002-export-import.md) |
+| **Related Docs** | [`intent.md`](../intent.md) · [`spec.md`](../spec.md) · [`ADR 0001`](0001-on-device-storage.md) · [`ADR 0002`](0002-export-import.md) |
 
 ---
 
 ## 1. Context
 
-- **v1 excluded cost and profit accounting on purpose.** [`intent.md`](../../intent.md) lists "Revenue, cost, or profit accounting / analytics" as a non-goal, and [`spec.md`](../../spec.md) §3 mandates that `Hasil Hari Ini` is narrated as cash collected — **not revenue, not profit**. A profit figure placed beside it could weaken that claim.
+- **v1 excluded cost and profit accounting on purpose.** [`intent.md`](../intent.md) lists "Revenue, cost, or profit accounting / analytics" as a non-goal, and [`spec.md`](../spec.md) §3 mandates that `Hasil Hari Ini` is narrated as cash collected — **not revenue, not profit**. A profit figure placed beside it could weaken that claim.
 - **Field use changed the question.** The Real User already sees his takings; what he cannot answer is whether the day covered the cost of cooking. A takings figure alone does not settle that.
 - **The compliance boundary is unchanged.** Cost data stays on-device only, inside Terms 16.2 — no bank accounts, e-wallets, or customer identifiers.
 

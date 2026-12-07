@@ -46,4 +46,4 @@
 
 ---
 
-**Related Artifacts:** [README](README.md) · [Plan](plan.md) · [Review](review.md) · [Spec](spec.md) · [Skills](skills.md)
+**Related Artifacts:** [README](../README.md) · [Plan](plan.md) · [Review](review.md) · [Spec](spec.md) · [Skills](skills.md)

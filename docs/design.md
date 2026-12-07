@@ -155,7 +155,7 @@ All UI text must live in a single dictionary module (`i18n`) and match [`GLOSSAR
 
 | Layer | Implementation Choice | Reference |
 | :--- | :--- | :--- |
-| **Persistence** | On-device `localStorage` (versioned key `ilmucode_orders_v1`) behind a single `storage` adapter module | [`ADR 0001`](docs/adr/0001-on-device-storage.md) |
+| **Persistence** | On-device `localStorage` (versioned key `ilmucode_orders_v1`) behind a single `storage` adapter module | [`ADR 0001`](adr/0001-on-device-storage.md) |
 | **Record Shape** | 5 user-facing fields + internal `id` (`customerName`, `item`, `amount`, `paymentState`, `date`, `id`) | [`spec.md`](spec.md) |
 | **Offline Shell** | `manifest.webmanifest` + lightweight cache-first Service Worker for HTML/CSS/JS/icons | Acceptance `< 60s` offline |
 | **Network Traffic** | Static asset fetch on first visit only; **zero** API calls carrying user or order data | Terms 16.2 / `skills.md` |
@@ -174,4 +174,4 @@ All UI text must live in a single dictionary module (`i18n`) and match [`GLOSSAR
 
 ---
 
-**Related Artifacts:** [Intent](intent.md) · [Spec](spec.md) · [ADR 0001](docs/adr/0001-on-device-storage.md) · [Week Plan](plan.md) · [Skills](skills.md)
+**Related Artifacts:** [Intent](intent.md) · [Spec](spec.md) · [ADR 0001](adr/0001-on-device-storage.md) · [Week Plan](plan.md) · [Skills](skills.md)

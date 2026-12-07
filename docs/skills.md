@@ -3,7 +3,7 @@
 | Field | Value |
 | :--- | :--- |
 | **Applies To** | Any AI coding assistants working in this repository |
-| **Rule Authority** | Enforces [`intent.md`](intent.md), [`spec.md`](spec.md), [`GLOSSARY.md`](GLOSSARY.md), and [`ADR 0001`](docs/adr/0001-on-device-storage.md) |
+| **Rule Authority** | Enforces [`intent.md`](intent.md), [`spec.md`](spec.md), [`GLOSSARY.md`](GLOSSARY.md), and [`ADR 0001`](adr/0001-on-device-storage.md) |
 
 ---
 

@@ -83,9 +83,17 @@ if (statSync(src, { throwIfNoEntry: false })?.isDirectory()) {
   for (const file of walk(src)) violations.push(...scan(file, RULES))
 }
 
-const agents = path.join(ROOT, 'AGENTS.md')
-if (statSync(agents, { throwIfNoEntry: false })?.isFile()) {
-  violations.push(...scan(agents, RULES.slice(0, 2)))
+// AGENTS.md lives in docs/ since the app/docs split; support flat layout too.
+const agentsCandidates = [
+  path.join(ROOT, '..', 'docs', 'AGENTS.md'),
+  path.join(ROOT, 'docs', 'AGENTS.md'),
+  path.join(ROOT, 'AGENTS.md'),
+]
+for (const agents of agentsCandidates) {
+  if (statSync(agents, { throwIfNoEntry: false })?.isFile()) {
+    violations.push(...scan(agents, RULES.slice(0, 2)))
+    break
+  }
 }
 
 if (violations.length === 0) {

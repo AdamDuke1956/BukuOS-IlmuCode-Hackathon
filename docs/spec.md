@@ -5,7 +5,7 @@
 | **Status** | v1 Baseline |
 | **Timezone** | Malaysia Time — `Asia/Kuala_Lumpur` (`MYT`, UTC+8) |
 | **Currency** | Malaysian Ringgit (`MYR` / `RM`) |
-| **Storage** | On-device only (see [`ADR 0001`](docs/adr/0001-on-device-storage.md)) |
+| **Storage** | On-device only (see [`ADR 0001`](adr/0001-on-device-storage.md)) |
 
 ---
 
@@ -82,7 +82,7 @@ For any `selectedDate` (`YYYY-MM-DD`, defaulting to today in MYT):
 5. **Local-Only Privacy:** All order data stays strictly on the device. The Build must make **zero network calls** containing user or order data.
 6. **Offline Resilience:** After initial load on a phone, all **Three Core Actions** (add order, mark paid, view today's summary) must work with airplane mode enabled, and persisted records must survive page reloads.
 7. **Local Export/Import Only:** Export/import is a local file operation. Never send order data to a server.
-8. **Cost Data Boundary:** Cost entries are a separate record type with `amount`, `category`, `date`, and optional `label` only. Never add bank accounts, e-wallets, or customer identifiers to a cost entry. Net profit and ROI are derived, never stored as a second source of truth (see [`ADR 0003`](docs/adr/0003-costs-and-roi.md)).
+8. **Cost Data Boundary:** Cost entries are a separate record type with `amount`, `category`, `date`, and optional `label` only. Never add bank accounts, e-wallets, or customer identifiers to a cost entry. Net profit and ROI are derived, never stored as a second source of truth (see [`ADR 0003`](adr/0003-costs-and-roi.md)).
 
 ---
 
@@ -109,4 +109,4 @@ For any `selectedDate` (`YYYY-MM-DD`, defaulting to today in MYT):
 
 ---
 
-**Related Artifacts:** [Intent](intent.md) · [Design](design.md) · [Glossary](GLOSSARY.md) · [ADR 0001](docs/adr/0001-on-device-storage.md) · [Verifier](verifier.md)
+**Related Artifacts:** [Intent](intent.md) · [Design](design.md) · [Glossary](GLOSSARY.md) · [ADR 0001](adr/0001-on-device-storage.md) · [Verifier](verifier.md)
