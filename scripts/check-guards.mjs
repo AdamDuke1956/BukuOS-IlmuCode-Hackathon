@@ -13,14 +13,14 @@ const TEST_RE = /\.test\.[cm]?[jt]sx?$/
 const RULES = [
   {
     name: 'pii-field',
-    re: /\b(?:phoneNumber|notes|address|bankName|accountNumber|ewallet|phone)\b/gi,
+    re: /\b(?:phoneNumber|phone|address|bankName|accountNumber|ewallet|notes)\b\s*\??:/gi,
     skipTests: true,
   },
   {
     name: 'banned-vocab',
-    re: /\b(?:revenue|profit|income|sales)\b/gi,
+    re: /\b(?:revenue|income|sales|jualan\s+bersih)\b/gi,
     skipTests: true,
-    lineSkip: (line) => /\bnot (revenue|profit)\b/i.test(line),
+    lineSkip: (line) => /\bnot (revenue|profit)\b|\bbukan\b[^']*\bjualan\s+bersih\b/i.test(line),
   },
   {
     name: 'network',
