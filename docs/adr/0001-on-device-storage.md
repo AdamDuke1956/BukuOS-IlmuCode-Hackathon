@@ -45,10 +45,10 @@
 ### Negative & Trade-Offs
 - No cross-device sync: records are bound to one browser on one phone.
 - Clearing browser site data, using Incognito/Private mode, or resetting the phone permanently erases stored orders.
-- Export / backup (CSV, JSON) is out of scope for v1.
+- Export / backup (CSV, JSON) is out of scope for this ADR; user-initiated export/import is decided separately in [`ADR 0002`](0002-export-import.md).
 
 ### Mitigations (1–8 Dec)
-- Instruct the Real User during onboarding (3 Dec) to open the Build in her normal mobile browser (not Private/Incognito mode) and avoid clearing browser site data during the hackathon week.
+- Instruct the Real User during onboarding (3 Dec) to open the Build in his normal mobile browser (not Private/Incognito mode) and avoid clearing browser site data during the hackathon week.
 - Capture daily dated screenshots during field use so **Proof of Use** evidence is preserved independently of browser state.
 - Display a clear non-crashing error banner if `localStorage` is unavailable or full.
 

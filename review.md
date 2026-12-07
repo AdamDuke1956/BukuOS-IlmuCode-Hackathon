@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Video Limit** | Strictly **`<= 2:00`** (Bahasa Melayu or English) |
 | **Compliance** | Terms 9.1.4 (Proof of Use) & Terms 16.1 (Real User Consent) |
-| **Real User** | `UNKNOWN` (**Hard Stop: fill name/initials by 3 Dec 2026**) |
+| **Real User** | **Ali**, owner of Home food seller shop |
 
 ---
 
@@ -14,7 +14,7 @@ Target pacing: **1:50–1:55** to stay comfortably under the 2-minute hard cap.
 
 | Timestamp | Duration | Segment | On-Screen Visuals | Narration Focus |
 | :---: | :---: | :--- | :--- | :--- |
-| **0:00–0:20** | 20s | **Real User & Old Workflow** | Intro title card + Real User context (name/initials once confirmed); show old WhatsApp + phone-notes friction (sanitized) | Who the Real User is (a home food seller) and why WhatsApp + notes makes tracking unpaid orders and daily takings slow. |
+| **0:00–0:20** | 20s | **Real User & Old Workflow** | Intro title card + Real User context (name/initials once confirmed); show old WhatsApp + phone-notes friction (sanitized) | Who the Real User is (Ali, home food seller shop) and why WhatsApp + notes makes tracking unpaid orders and daily takings slow. |
 | **0:20–0:50** | 30s | **Before Timing (Baseline)** | Stopwatch / summary overlay from the 3 Dec baseline interview | Measured **Before** seconds to record an order and find who has not paid in the old workflow. |
 | **0:50–1:20** | 30s | **Live Phone Demo (Offline)** | Phone screen recording (airplane mode / offline): `Hari Ini` → `Tambah Pesanan` (`Belum Bayar`) → 1-tap `Tanda Sudah Bayar` → `Hasil Hari Ini` updates; brief `BM ↔ EN` toggle check | Walk through the **Three Core Actions** live; state clearly that `Hasil Hari Ini` is daily payments collected (**not revenue, not profit**). |
 | **1:20–1:45** | 25s | **After Timing (Measured)** | Side-by-side Before vs. After comparison table using real interview numbers | Measured **After** seconds performing the exact same task using the Build. |
@@ -29,7 +29,7 @@ Target pacing: **1:50–1:55** to stay comfortably under the 2-minute hard cap.
 
 | Field | Recorded Value |
 | :--- | :--- |
-| **Real User Name / Initials** | `UNKNOWN` *(fill by 3 Dec)* |
+| **Real User Name / Initials** | **Ali** — owner of home food seller Shop |
 | **Baseline Interview Date (MYT)** | `[TBD — 3 Dec 2026]` |
 | **Follow-Up Timing Date (MYT)** | `[TBD — 6 Dec 2026]` |
 | **Consent to Record & Screenshot (Terms 16.1)** | `[ ] Yes` / `[ ] Pending` |
@@ -63,7 +63,7 @@ Before capturing screenshots or recording the demo video:
 
 | Risk | Current Status | Owner | Action Required |
 | :--- | :---: | :---: | :--- |
-| **Real User is still `UNKNOWN`** | Open (**3 Dec Hard Stop**) | Member D / Joint | Confirm Real User and obtain Terms 16.1 consent by 3 Dec; freeze feature work if unresolved. |
+| **Real User consent outstanding** | Resolved identity 3 Dec — **Ali**, owner of home food seller Shop; Terms 16.1 consent still pending | Member D / Joint | Obtain explicit consent before any recording or screenshot. |
 | **Deadline conflict (`11:59 AM` vs `12:00 PM MYT`)** | Open | Member C | Confirm single MYT cutoff (Terms 7 vs. 9.1) and update [`verifier.md`](verifier.md). |
 | **Phone reset / browser data clear loses `localStorage`** | Open | Member D / A | Advise Real User to avoid Private mode and clearing site data; back up Proof of Use with daily dated screenshots. |
 

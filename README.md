@@ -10,9 +10,9 @@ Repository scaffold and system documentation for our IlmuCode Hackathon Build. P
 | Attribute | Details |
 | --- | --- |
 | **Hackathon Window** | 1–8 Dec 2026 (~42 person-hours across 4 team members) |
-| **Target User (`Real User`)** | Home food seller outside the team (`UNKNOWN`; **hard stop: 3 Dec 2026**) |
+| **Target User (`Real User`)** | **Ali**, owner of a home food seller shop, outside the team |
 | **Core Loop (3 Actions)** | `Tambah Pesanan` (Add Order) → `Tanda Sudah Bayar` (Mark Order Paid) → `Hari Ini` (Today: `Hasil Hari Ini` / Today's Takings + `Belum Bayar` / Unpaid Count) |
-| **Architecture** | Static offline-first PWA; on-device `localStorage`; zero backend ([`ADR 0001`](docs/adr/0001-on-device-storage.md)) |
+| **Architecture** | Static offline-first PWA; on-device `localStorage`; zero backend ([`ADR 0001`](docs/adr/0001-on-device-storage.md)); user-initiated JSON/CSV export/import; cost log + ROI (v1.1) |
 | **Language** | Bahasa Melayu (`BM`) first, with an English (`EN`) runtime toggle |
 | **Hosting & Uptime** | GitHub Pages; live URL active through **14 Dec 2026** |
 | **SDG Alignment** | **SDG 8** (Decent Work & Economic Growth); earned only via Real User before-and-after timing |
@@ -29,6 +29,8 @@ Repository scaffold and system documentation for our IlmuCode Hackathon Build. P
 | [`spec.md`](spec.md) | `Order` schema (5 user fields + internal `id`), 2-state payment machine, MYR/MYT rules, and test matrix (`T1–T8`) | 
 | [`design.md`](design.md) | User flow diagram, mobile wireframes (`Hari Ini` & `Tambah Pesanan`), canonical BM/EN copy dictionary, and deployment plan | 
 | [`docs/adr/0001-on-device-storage.md`](docs/adr/0001-on-device-storage.md) | Architecture Decision Record: `localStorage` adapter + static PWA vs. alternatives | 
+| [`docs/adr/0002-export-import.md`](docs/adr/0002-export-import.md) | Architecture Decision Record: user-initiated JSON/CSV export/import | 
+| [`docs/adr/0003-costs-and-roi.md`](docs/adr/0003-costs-and-roi.md) | Cost tracking and ROI scope decision (v1.1) | 
 | [`GLOSSARY.md`](GLOSSARY.md) | Single canonical vocabulary (BM/EN) and "do not use" synonym guardrails | 
 
 ### Execution & Working Agreements
