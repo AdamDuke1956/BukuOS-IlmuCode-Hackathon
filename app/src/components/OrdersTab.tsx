@@ -7,7 +7,8 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { TextInput } from '@astryxdesign/core/TextInput';
-import { formatDisplayDate, isValidDateString } from '../lib/date';
+import { formatDisplayDate, getFilterDates, isValidDateString } from '../lib/date';
+import { filterOrders } from '../lib/ledger';
 import {
   QUICK_MENU_PRESETS,
   type CopyBundle,
@@ -16,15 +17,21 @@ import {
 import {
   computeDailyOrderSummary,
   computePresetSelection,
-  filterOrdersByCustomer,
   formatRm,
   formatRmFromSen,
+  toSen,
   validateOrderInput,
   type CustomQuantityItem,
-  type OrderFilterScope,
   type ValidationErrorKey,
 } from '../lib/money';
-import type { Language, Order, PaymentState } from '../types';
+import type {
+  Language,
+  ListDateRange,
+  Order,
+  OrderStatusFilter,
+  PaymentState,
+} from '../types';
+import { ListFilterBar } from './ListFilterBar';
 import { QuantityStepperList } from './QuantityStepperList';
 
 const EMPTY_CUSTOM_ITEM: CustomQuantityItem = { name: '', unitPriceRaw: '', qty: 0 };
@@ -56,18 +63,17 @@ export function OrdersTab({
   const [orderDate, setOrderDate] = useState(selectedDate);
   const [menuQuantities, setMenuQuantities] = useState<Record<string, number>>({});
   const [customMenuItem, setCustomMenuItem] = useState<CustomQuantityItem>(EMPTY_CUSTOM_ITEM);
-  const [errorKey, setErrorKey] = useState<ValidationErrorKey | null>(null);
+  const [dateRange, setDateRange] = useState<ListDateRange>('day');
+  const [statusFilter, setStatusFilter] = useState<OrderStatusFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchScope, setSearchScope] = useState<OrderFilterScope>('date');
+  const [errorKey, setErrorKey] = useState<ValidationErrorKey | null>(null);
 
   const nameInputRef = useRef<HTMLInputElement | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const addOrderBtnRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
 
   useEffect(() => {
     setOrderDate(selectedDate);
-    setSearchScope('date');
   }, [selectedDate]);
 
   useEffect(() => {
@@ -90,24 +96,34 @@ export function OrdersTab({
   }, [isFormOpen]);
 
   const summary = computeDailyOrderSummary(orders, selectedDate);
-  const totalOrdersForDate = summary.pendingCount + summary.paidCount;
-  const hasQuery = searchQuery.trim().length > 0;
-  const isFiltering = hasQuery || searchScope === 'all';
-  const filtered = filterOrdersByCustomer(orders, {
-    selectedDate,
-    query: searchQuery,
-    scope: searchScope,
-  });
-  const totalFilteredOrders = filtered.unpaidOrders.length + filtered.paidOrders.length;
-  const visibleUnpaidOrders = isFiltering ? filtered.unpaidOrders : summary.unpaidOrders;
-  const visiblePaidOrders = isFiltering ? filtered.paidOrders : summary.paidOrders;
-  const paidFooterLabel = isFiltering ? copy.search.matchedPaidTotal : undefined;
-  const paidFooterSen = isFiltering ? filtered.paidSen : summary.hasilHariIniSen;
-  const hasOrdersOutsideSelectedDate = orders.length > totalOrdersForDate;
   const takingsHeading =
     selectedDate === todayMyt
       ? copy.summary.takingsLabel
       : `${copy.summary.takingsForDatePrefix} (${formatDisplayDate(selectedDate, language)})`;
+
+  const filterDates = getFilterDates(selectedDate, dateRange);
+  const filteredOrders = filterOrders(orders, {
+    dates: filterDates,
+    statusFilter,
+    query: searchQuery,
+  });
+  const unpaidFiltered = filteredOrders.filter(
+    (order) => order.paymentState === 'BelumBayar',
+  );
+  const paidFiltered = filteredOrders.filter(
+    (order) => order.paymentState === 'SudahBayar',
+  );
+  const paidFilteredSen = paidFiltered.reduce(
+    (sum, order) => sum + toSen(order.amount),
+    0,
+  );
+  const hasActiveFilter =
+    dateRange !== 'day' || statusFilter !== 'all' || searchQuery.trim().length > 0;
+  const resetFilters = () => {
+    setDateRange('day');
+    setStatusFilter('all');
+    setSearchQuery('');
+  };
 
   const openForm = () => {
     setOrderDate(selectedDate);
@@ -262,163 +278,118 @@ export function OrdersTab({
         )}
       </div>
 
-      <div className="min-w-0 space-y-6 lg:col-span-7 lg:border-l lg:border-[var(--buku-rule-line)] lg:pl-6">
-        {orders.length > 0 && (
-          <section role="search" aria-label={copy.search.label} className="buku-ledger-card p-4">
-            <div className="flex items-end gap-2">
-              <TextInput ref={searchInputRef} type="search" width="100%"
-                label={copy.search.label}
-                value={searchQuery}
-                placeholder={copy.search.placeholder}
-                onChange={(value) => setSearchQuery(value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape' && searchQuery) {
-                    e.stopPropagation();
-                    setSearchQuery('');
-                  }
-                }}
-              />
-              {searchQuery.length > 0 && (
-                <Button
-                  label={copy.search.clearAria}
-                  variant="secondary"
-                  onClick={() => {
-                    setSearchQuery('');
-                    searchInputRef.current?.focus();
-                  }}
-                >
-                  {copy.search.clear}
-                </Button>
-              )}
-            </div>
-            <div
-              role="group"
-              aria-label={copy.search.scopeLabel}
-              className="mt-3 grid grid-cols-2 gap-2"
-            >
-              <Button
-                label={copy.search.scopeDate}
-                variant={searchScope === 'date' ? 'primary' : 'secondary'}
-                aria-pressed={searchScope === 'date'}
-                onClick={() => setSearchScope('date')}
-              />
-              <Button
-                label={copy.search.scopeAll}
-                variant={searchScope === 'all' ? 'primary' : 'secondary'}
-                aria-pressed={searchScope === 'all'}
-                onClick={() => setSearchScope('all')}
-              />
-            </div>
-          </section>
+      <div className="min-w-0 space-y-5 lg:col-span-7 lg:border-l lg:border-[var(--buku-rule-line)] lg:pl-6">
+        {(orders.length > 0 || hasActiveFilter) && (
+          <ListFilterBar
+            copy={copy}
+            searchPlaceholder={copy.filter.searchOrdersPlaceholder}
+            query={searchQuery}
+            onQueryChange={setSearchQuery}
+            dateRange={dateRange}
+            onDateRangeChange={setDateRange}
+            secondaryValue={statusFilter}
+            secondaryOptions={[
+              { id: 'all', label: copy.filter.statusAll },
+              { id: 'BelumBayar', label: copy.filter.statusUnpaid },
+              { id: 'SudahBayar', label: copy.filter.statusPaid },
+            ]}
+            onSecondaryChange={setStatusFilter}
+            searchLabel={copy.filter.searchOrdersPlaceholder}
+            dateGroupLabel={language === 'BM' ? 'Julat tarikh pesanan' : 'Order date range'}
+            secondaryGroupLabel={language === 'BM' ? 'Status bayaran' : 'Payment status filter'}
+          />
         )}
 
-        {!isFiltering && totalOrdersForDate === 0 ? (
+        {orders.length === 0 ? (
           <section className="buku-ledger-card p-5 sm:p-6">
             <p>{copy.empty.noOrders}</p>
             {!isFormOpen && <Button label={copy.nav.addOrder} variant="secondary" onClick={openForm} className="mt-3" />}
           </section>
-        ) : isFiltering && totalFilteredOrders === 0 ? (
+        ) : filteredOrders.length === 0 ? (
           <section role="status" className="buku-ledger-card p-5 sm:p-6">
-            <p>
-              {searchScope === 'date'
-                ? copy.search.noMatchDate
-                : copy.search.noMatchAll}
-            </p>
+            <p>{hasActiveFilter ? copy.filter.noMatches : copy.empty.noOrders}</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {hasQuery && (
-                <Button
-                  label={copy.search.clear}
-                  variant="secondary"
-                  onClick={() => {
-                    setSearchQuery('');
-                    searchInputRef.current?.focus();
-                  }}
-                />
+              {hasActiveFilter && (
+                <Button label={copy.filter.resetFilters} variant="secondary" onClick={resetFilters} />
               )}
-              {searchScope === 'date' && hasOrdersOutsideSelectedDate && (
-                <Button
-                  label={copy.search.searchAllAction}
-                  variant="primary"
-                  onClick={() => setSearchScope('all')}
-                />
+              {!isFormOpen && !hasActiveFilter && (
+                <Button label={copy.nav.addOrder} variant="secondary" onClick={openForm} />
               )}
             </div>
           </section>
         ) : (
           <>
-            <section aria-labelledby="unpaid-list-heading" className="buku-ledger-card">
-              <h2 id="unpaid-list-heading" className="buku-heading border-b border-[var(--buku-rule-line)] p-4 text-[var(--buku-warn-line)]">
-                {copy.summary.pendingLabel} ({visibleUnpaidOrders.length})
-              </h2>
-              {visibleUnpaidOrders.length === 0 ? (
-                <p className={`p-4 ${hasQuery ? 'text-[var(--buku-ink-muted)]' : 'text-[var(--buku-ok-ink)]'}`}>
-                  {hasQuery ? copy.search.noUnpaidMatch : copy.empty.allPaid}
-                </p>
-              ) : (
-                <ul className="buku-ruled-list">
-                  {visibleUnpaidOrders.map((order) => (
-                    <li key={order.id} className="border-l-4 border-l-[var(--buku-warn-line)] p-4">
-                      <div className="flex items-start justify-between gap-3">
+            {statusFilter !== 'SudahBayar' && (
+              <section aria-labelledby="unpaid-list-heading" className="buku-ledger-card">
+                <h2 id="unpaid-list-heading" className="buku-heading border-b border-[var(--buku-rule-line)] p-4 text-[var(--buku-warn-line)]">
+                  {copy.summary.pendingLabel} ({unpaidFiltered.length})
+                </h2>
+                {unpaidFiltered.length === 0 ? (
+                  <p className="p-4 text-[var(--buku-ok-ink)]">{copy.empty.allPaid}</p>
+                ) : (
+                  <ul className="buku-ruled-list">
+                    {unpaidFiltered.map((order) => (
+                      <li key={order.id} className="border-l-4 border-l-[var(--buku-warn-line)] p-4">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="text-lg font-bold">{order.customerName}</p>
+                            <p className="text-[var(--buku-ink-muted)]">{order.item}</p>
+                            {dateRange !== 'day' && (
+                              <p className="mt-0.5 text-sm font-semibold text-[var(--buku-ink-muted)]">
+                                <time dateTime={order.date}>{formatDisplayDate(order.date, language)}</time>
+                              </p>
+                            )}
+                          </div>
+                          <div className="text-right">
+                            <p className="text-xl font-bold tabular-nums">{formatRm(order.amount)}</p>
+                            <span className={unpaidStamp}>{copy.summary.pendingLabel}</span>
+                          </div>
+                        </div>
+                        <div className="mt-3 text-right">
+                          <button type="button" onClick={() => onMarkPaid(order.id)}
+                            aria-label={`${copy.action.markPaid}: ${order.customerName}, ${formatRm(order.amount)}`}
+                            className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-[var(--buku-ok-line)] bg-[#166534] px-4 text-base font-bold text-white hover:bg-[#14532D] sm:w-auto">
+                            {copy.action.markPaid}
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
+            {statusFilter !== 'BelumBayar' && (
+              <section aria-labelledby="paid-list-heading" className="buku-ledger-card">
+                <div className="border-b border-[var(--buku-rule-line)] p-4">
+                  <h2 id="paid-list-heading" className="buku-heading text-[var(--buku-ok-ink)]">
+                    {copy.summary.paidLabel} ({paidFiltered.length})
+                  </h2>
+                  <p className="buku-note mt-1">{copy.summary.reconcileHint}</p>
+                </div>
+                {paidFiltered.length === 0 ? <p className="p-4">{copy.empty.noPaidYet}</p> : (
+                  <ul className="buku-ruled-list">
+                    {paidFiltered.map((order) => (
+                      <li key={order.id} className="flex items-center justify-between gap-3 px-4 py-3">
                         <div className="min-w-0">
-                          <p className="text-lg font-bold">{order.customerName}</p>
-                          <p className="text-[var(--buku-ink-muted)]">{order.item}</p>
-                          {searchScope === 'all' && (
+                          <p className="font-bold">{order.customerName}</p>
+                          <p>{order.item}</p>
+                          {dateRange !== 'day' && (
                             <p className="mt-0.5 text-sm font-semibold text-[var(--buku-ink-muted)]">
                               <time dateTime={order.date}>{formatDisplayDate(order.date, language)}</time>
                             </p>
                           )}
                         </div>
                         <div className="text-right">
-                          <p className="text-xl font-bold tabular-nums">{formatRm(order.amount)}</p>
-                          <span className={unpaidStamp}>{copy.summary.pendingLabel}</span>
+                          <p className="text-lg font-bold text-[var(--buku-ok-ink)] tabular-nums">{formatRm(order.amount)}</p>
+                          <span className={paidStamp}>{copy.summary.paidLabel}</span>
                         </div>
-                      </div>
-                      <div className="mt-3 text-right">
-                        <button type="button" onClick={() => onMarkPaid(order.id)}
-                          aria-label={`${copy.action.markPaid}: ${order.customerName}, ${formatRm(order.amount)}`}
-                          className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-[var(--buku-ok-line)] bg-[#166534] px-4 text-base font-bold text-white hover:bg-[#14532D] sm:w-auto">
-                          {copy.action.markPaid}
-                        </button>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-            <section aria-labelledby="paid-list-heading" className="buku-ledger-card">
-              <div className="border-b border-[var(--buku-rule-line)] p-4">
-                <h2 id="paid-list-heading" className="buku-heading text-[var(--buku-ok-ink)]">
-                  {copy.summary.paidLabel} ({visiblePaidOrders.length})
-                </h2>
-                <p className="buku-note mt-1">{copy.summary.reconcileHint}</p>
-              </div>
-              {visiblePaidOrders.length === 0 ? (
-                <p className="p-4">
-                  {hasQuery ? copy.search.noPaidMatch : copy.empty.noPaidYet}
-                </p>
-              ) : (
-                <ul className="buku-ruled-list">
-                  {visiblePaidOrders.map((order) => (
-                    <li key={order.id} className="flex items-center justify-between gap-3 px-4 py-3">
-                      <div className="min-w-0">
-                        <p className="font-bold">{order.customerName}</p>
-                        <p>{order.item}</p>
-                        {searchScope === 'all' && (
-                          <p className="mt-0.5 text-sm font-semibold text-[var(--buku-ink-muted)]">
-                            <time dateTime={order.date}>{formatDisplayDate(order.date, language)}</time>
-                          </p>
-                        )}
-                      </div>
-                      <div className="text-right">
-                        <p className="text-lg font-bold text-[var(--buku-ok-ink)] tabular-nums">{formatRm(order.amount)}</p>
-                        <span className={paidStamp}>{copy.summary.paidLabel}</span>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <p className="buku-total">{paidFooterLabel ?? takingsHeading}<strong>{formatRmFromSen(paidFooterSen)}</strong></p>
-            </section>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <p className="buku-total">{dateRange === 'day' ? takingsHeading : copy.summary.paidLabel}<strong>{formatRmFromSen(paidFilteredSen)}</strong></p>
+              </section>
+            )}
           </>
         )}
       </div>

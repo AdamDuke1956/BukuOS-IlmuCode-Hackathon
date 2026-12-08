@@ -1,4 +1,9 @@
-import type { Expense, Order } from '../types';
+import type {
+  Expense,
+  ExpenseCategoryFilter,
+  Order,
+  OrderStatusFilter,
+} from '../types';
 import { fromSen, toSen } from './money';
 
 let fallbackCounter = 0;
@@ -74,4 +79,55 @@ export function appendExpense(
 
 export function removeExpense(expenses: Expense[], expenseId: string): Expense[] {
   return expenses.filter((expense) => expense.id !== expenseId);
+}
+
+export function filterOrders(
+  orders: readonly Order[],
+  options: {
+    dates: readonly string[];
+    statusFilter: OrderStatusFilter;
+    query: string;
+  },
+): Order[] {
+  const dateSet = new Set(options.dates);
+  const q = options.query.trim().toLowerCase();
+
+  return orders.filter((order) => {
+    if (!dateSet.has(order.date)) return false;
+    if (
+      options.statusFilter !== 'all' &&
+      order.paymentState !== options.statusFilter
+    ) {
+      return false;
+    }
+    if (!q) return true;
+    return (
+      order.customerName.toLowerCase().includes(q) ||
+      order.item.toLowerCase().includes(q)
+    );
+  });
+}
+
+export function filterExpenses(
+  expenses: readonly Expense[],
+  options: {
+    dates: readonly string[];
+    categoryFilter: ExpenseCategoryFilter;
+    query: string;
+  },
+): Expense[] {
+  const dateSet = new Set(options.dates);
+  const q = options.query.trim().toLowerCase();
+
+  return expenses.filter((expense) => {
+    if (!dateSet.has(expense.date)) return false;
+    if (
+      options.categoryFilter !== 'all' &&
+      expense.category !== options.categoryFilter
+    ) {
+      return false;
+    }
+    if (!q) return true;
+    return expense.label.toLowerCase().includes(q);
+  });
 }

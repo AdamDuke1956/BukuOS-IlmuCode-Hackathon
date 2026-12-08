@@ -1,4 +1,4 @@
-import type { Language } from '../types';
+import type { Language, ListDateRange } from '../types';
 
 export const MYT_TIMEZONE = 'Asia/Kuala_Lumpur';
 
@@ -71,6 +71,32 @@ export function getDateWindow(endDateStr: string, days: number): string[] {
     dates.push(shiftDateString(endDateStr, -i));
   }
   return dates;
+}
+
+export function getMonthDates(dateStr: string): string[] {
+  const valid = isValidDateString(dateStr) ? dateStr : getMytToday();
+  const [yStr, mStr] = valid.split('-');
+  const year = Number(yStr);
+  const month = Number(mStr);
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const dates: string[] = [];
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    dates.push(`${yStr}-${mStr}-${String(day).padStart(2, '0')}`);
+  }
+  return dates;
+}
+
+export function getFilterDates(
+  selectedDate: string,
+  range: ListDateRange,
+): string[] {
+  if (range === 'week') {
+    return getDateWindow(selectedDate, 7);
+  }
+  if (range === 'month') {
+    return getMonthDates(selectedDate);
+  }
+  return [selectedDate];
 }
 
 export function formatDisplayDate(dateStr: string, lang: Language): string {

@@ -9,7 +9,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { formatDisplayDate, isValidDateString } from '../lib/date';
+import { formatDisplayDate, getFilterDates, isValidDateString } from '../lib/date';
+import { filterExpenses } from '../lib/ledger';
 import {
   QUICK_COST_PRESETS,
   type CopyBundle,
@@ -25,7 +26,14 @@ import {
   type CustomQuantityItem,
   type ValidationErrorKey,
 } from '../lib/money';
-import type { Expense, ExpenseCategory, Language } from '../types';
+import type {
+  Expense,
+  ExpenseCategory,
+  ExpenseCategoryFilter,
+  Language,
+  ListDateRange,
+} from '../types';
+import { ListFilterBar } from './ListFilterBar';
 import { QuantityStepperList } from './QuantityStepperList';
 
 const EMPTY_CUSTOM_COST: CustomQuantityItem = { name: '', unitPriceRaw: '', qty: 0 };
@@ -68,6 +76,9 @@ export function ExpensesTab({
   const [expenseDate, setExpenseDate] = useState(selectedDate);
   const [costQuantities, setCostQuantities] = useState<Record<string, number>>({});
   const [customCostItem, setCustomCostItem] = useState<CustomQuantityItem>(EMPTY_CUSTOM_COST);
+  const [dateRange, setDateRange] = useState<ListDateRange>('day');
+  const [categoryFilter, setCategoryFilter] = useState<ExpenseCategoryFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [errorKey, setErrorKey] = useState<ValidationErrorKey | null>(null);
 
@@ -85,6 +96,26 @@ export function ExpensesTab({
     selectedDate === todayMyt
       ? copy.expenses.dailyTotalLabel
       : `${copy.expenses.dailyTotalForDatePrefix} (${formatDisplayDate(selectedDate, language)})`;
+
+  const filterDates = getFilterDates(selectedDate, dateRange);
+  const filteredExpenses = filterExpenses(expenses, {
+    dates: filterDates,
+    categoryFilter,
+    query: searchQuery,
+  });
+  const filteredTotalSen = filteredExpenses.reduce(
+    (sum, item) => sum + toSen(item.amount),
+    0,
+  );
+  const hasActiveFilter =
+    dateRange !== 'day' ||
+    categoryFilter !== 'all' ||
+    searchQuery.trim().length > 0;
+  const resetFilters = () => {
+    setDateRange('day');
+    setCategoryFilter('all');
+    setSearchQuery('');
+  };
 
   const syncCostSelection = (
     nextQuantities: Record<string, number>,
@@ -204,19 +235,59 @@ export function ExpensesTab({
         </section>
       </div>
 
-      <div className="min-w-0 lg:col-span-7 lg:border-l lg:border-[var(--buku-rule-line)] lg:pl-6">
+      <div className="min-w-0 space-y-5 lg:col-span-7 lg:border-l lg:border-[var(--buku-rule-line)] lg:pl-6">
+        {(expenses.length > 0 || hasActiveFilter) && (
+          <ListFilterBar
+            copy={copy}
+            searchPlaceholder={copy.filter.searchExpensesPlaceholder}
+            query={searchQuery}
+            onQueryChange={setSearchQuery}
+            dateRange={dateRange}
+            onDateRangeChange={setDateRange}
+            secondaryValue={categoryFilter}
+            secondaryOptions={[
+              { id: 'all', label: copy.filter.statusAll },
+              ...EXPENSE_CATEGORIES.map((cat) => ({
+                id: cat,
+                label: copy.expenses.categories[cat],
+              })),
+            ]}
+            onSecondaryChange={setCategoryFilter}
+            searchLabel={copy.filter.searchExpensesPlaceholder}
+            dateGroupLabel={language === 'BM' ? 'Julat tarikh belanja' : 'Cost date range'}
+            secondaryGroupLabel={language === 'BM' ? 'Kategori belanja' : 'Cost category filter'}
+          />
+        )}
+
         <section className="buku-ledger-card" aria-labelledby="expense-list-heading">
-          <h2 id="expense-list-heading" className="buku-heading border-b border-[var(--buku-rule-line)] p-4">{copy.expenses.listTitle} ({dailyExpenses.length})</h2>
-          {dailyExpenses.length === 0 ? <p className="p-4">{copy.expenses.empty}</p> : (
+          <h2 id="expense-list-heading" className="buku-heading border-b border-[var(--buku-rule-line)] p-4">
+            {copy.expenses.listTitle} ({filteredExpenses.length})
+          </h2>
+          {filteredExpenses.length === 0 ? (
+            <div className="p-4">
+              <p>{hasActiveFilter ? copy.filter.noMatches : copy.expenses.empty}</p>
+              {hasActiveFilter && (
+                <Button label={copy.filter.resetFilters} variant="secondary" className="mt-3" onClick={resetFilters} />
+              )}
+            </div>
+          ) : (
             <ul className="buku-ruled-list">
-              {dailyExpenses.map((expense) => {
+              {filteredExpenses.map((expense) => {
                 const confirming = confirmDeleteId === expense.id;
                 return (
                   <li key={expense.id} className="p-4">
                     <div className="flex items-baseline justify-between gap-3">
                       <div className="min-w-0">
                         <p className="font-bold">{expense.label}</p>
-                        <p className="buku-note mt-1 flex items-center gap-2"><CategoryIcon category={expense.category} />{copy.expenses.categories[expense.category]}</p>
+                        <p className="buku-note mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <span className="inline-flex items-center gap-1.5">
+                            <CategoryIcon category={expense.category} />
+                            {copy.expenses.categories[expense.category]}
+                          </span>
+                          {dateRange !== 'day' && (
+                            <span>{formatDisplayDate(expense.date, language)}</span>
+                          )}
+                        </p>
                       </div>
                       <strong className="text-right text-lg text-[var(--buku-danger-ink)] tabular-nums">{formatRm(expense.amount)}</strong>
                     </div>
@@ -239,7 +310,7 @@ export function ExpensesTab({
               })}
             </ul>
           )}
-          <p className="buku-total">{dailyTotalHeading}<strong className="text-[var(--buku-danger-ink)]">{formatRmFromSen(dailyTotalSen)}</strong></p>
+          <p className="buku-total">{dateRange === 'day' ? dailyTotalHeading : copy.expenses.listTitle}<strong className="text-[var(--buku-danger-ink)]">{formatRmFromSen(filteredTotalSen)}</strong></p>
         </section>
       </div>
     </div>

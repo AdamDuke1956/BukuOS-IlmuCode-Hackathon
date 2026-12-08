@@ -29,6 +29,12 @@ export type TabId = 'orders' | 'expenses' | 'roi' | 'settings';
 
 export type RangeMode = 'today' | 'week';
 
+export type ListDateRange = 'day' | 'week' | 'month';
+
+export type OrderStatusFilter = 'all' | PaymentState;
+
+export type ExpenseCategoryFilter = 'all' | ExpenseCategory;
+
 export type ThemeMode = 'system' | 'light' | 'dark';
 
 export type TextSize = 'standard' | 'large' | 'xlarge';
