@@ -1,52 +1,72 @@
-# IlmuCode Hackathon (1–8 Dec 2026)
+<div align="center">
 
-> **Offline-first, Bahasa Melayu-first order-to-takings PWA ledger for a Malaysian home food seller.**
+# Buku555 Digital
 
-Repository scaffold and system documentation for our IlmuCode Hackathon Build. Project planning artifacts are complete; application implementation begins once the live skeleton is set up (1–2 Dec).
+**Offline-first, Bahasa Melayu-first order-to-takings PWA ledger for a Malaysian home food seller.**
 
----
+[![Stack](https://img.shields.io/badge/Stack-React_19_%C2%B7_Vite_6-333?style=flat-square)](#-quick-start)
+[![Storage](https://img.shields.io/badge/Storage-localStorage-333?style=flat-square)](docs/adr/0001-on-device-storage.md)
 
-## Project Snapshot
-| Attribute | Details |
-| --- | --- |
-| **Hackathon Window** | 1–8 Dec 2026 (~42 person-hours across 4 team members) |
-| **Target User (`Real User`)** | Home food seller outside the team (`UNKNOWN`; **hard stop: 3 Dec 2026**) |
-| **Core Loop (3 Actions)** | `Tambah Pesanan` (Add Order) → `Tanda Sudah Bayar` (Mark Order Paid) → `Hari Ini` (Today: `Hasil Hari Ini` / Today's Takings + `Belum Bayar` / Unpaid Count) |
-| **Architecture** | Static offline-first PWA; on-device `localStorage`; zero backend ([`ADR 0001`](docs/adr/0001-on-device-storage.md)) |
-| **Language** | Bahasa Melayu (`BM`) first, with an English (`EN`) runtime toggle |
-| **Hosting & Uptime** | GitHub Pages; live URL active through **14 Dec 2026** |
-| **SDG Alignment** | **SDG 8** (Decent Work & Economic Growth); earned only via Real User before-and-after timing |
+</div>
 
+> **On-device only.** All records live in this browser's `localStorage` - no backend, no account, no sync. Clear site data and the ledger is gone; export first.
 
 ---
 
-## System & Process Artifacts
+## 🚀 Quick start
 
-### Product & Architecture
+```bash
+npm --prefix app install   # once
+npm run dev
+```
+
+---
+## 📁Project Structure
+
+- `app/` — Vite PWA source. Run `npm` commands (`dev`, `test`, `check`, `build`) here, or use the root shim `package.json` which delegates to `app/`.
+- `docs/` — spec, design, glossary, ADRs, and process artifacts.
+- `README.md` — this file, at repo root.
+
+---
+
+## 📚 Artifacts
+
 | Artifact | Purpose |
-| :--- | :--- | 
-| [`intent.md`](intent.md) | Problem statement, Real User profile, target outcome, SDG 8 standard, v1 non-goals, and Terms 16.1/16.2 constraints | 
-| [`spec.md`](spec.md) | `Order` schema (5 user fields + internal `id`), 2-state payment machine, MYR/MYT rules, and test matrix (`T1–T8`) | 
-| [`design.md`](design.md) | User flow diagram, mobile wireframes (`Hari Ini` & `Tambah Pesanan`), canonical BM/EN copy dictionary, and deployment plan | 
-| [`docs/adr/0001-on-device-storage.md`](docs/adr/0001-on-device-storage.md) | Architecture Decision Record: `localStorage` adapter + static PWA vs. alternatives | 
-| [`GLOSSARY.md`](GLOSSARY.md) | Single canonical vocabulary (BM/EN) and "do not use" synonym guardrails | 
-
-### Execution & Working Agreements
-| Artifact | Purpose | 
 | :--- | :--- |
-| [`plan.md`](plan.md) | Day-by-day schedule (1–8 Dec), visual timeline, ownership matrix, **3 Dec Hard Stop**, and risk register | 
-| [`skills.md`](skills.md) | Working agreements for teammates and coding agents (BM-first, scope locks, commits, Definition of Done) | 
-
-### Evidence & Submission Readiness
-| Artifact | Purpose |
-| :--- | :--- | 
-| [`review.md`](review.md) | `<= 2 min` demo run-of-show script, Real User interview timing worksheet, Proof-of-Use log, and open risks | 
-| [`verifier.md`](verifier.md) | Pre-submission compliance & release gate mapping Terms 7 / 9.1 / 9.1.4 / 11.1 / 16.1 / 16.2 | 
+| [`intent.md`](docs/intent.md) | Problem statement, Real User profile, target outcome, v1 non-goals, Terms 16.1/16.2 constraints |
+| [`spec.md`](docs/spec.md) | `Order` schema, 2-state payment machine, MYR/MYT rules, test matrix `T1–T8` |
+| [`design.md`](docs/design.md) | User flow, mobile wireframes, canonical BM/EN copy, deployment plan |
+| [`docs/adr/0001-on-device-storage.md`](docs/adr/0001-on-device-storage.md) | `localStorage` adapter + static PWA vs. alternatives |
+| [`docs/adr/0002-export-import.md`](docs/adr/0002-export-import.md) | User-initiated JSON/CSV export/import |
+| [`docs/adr/0003-costs-and-roi.md`](docs/adr/0003-costs-and-roi.md) | Cost tracking and ROI scope (v1.1) |
+| [`GLOSSARY.md`](docs/GLOSSARY.md) | Canonical BM/EN vocabulary and synonym guardrails |
+| [`plan.md`](docs/plan.md) | Day-by-day schedule, ownership matrix, 3 Dec hard stop, risk register |
+| [`skills.md`](docs/skills.md) | Working agreements and Definition of Done |
+| [`review.md`](docs/review.md) | Demo run-of-show, Real User timing worksheet, Proof-of-Use log |
+| [`verifier.md`](docs/verifier.md) | Pre-submission compliance gate (Terms 7 / 9.1 / 9.1.4 / 11.1 / 16.1 / 16.2) |
+| [`improvements.md`](docs/improvements.md) | Minute review findings for UI, deployment, and workflow, with severity, effort, and owner per item |
+| [`adb-wireless.md`](docs/adb-wireless.md) | Wireless ADB pair, connect, and reverse steps for testing the dev server on a real Android phone |
 
 ---
 
-## Repository Guidelines
+## ⚠️ Limitation
 
-- **Conventional Commits:** Prefix all commits with `feat`, `fix`, `ref`, `docs`, `test`, `chore`, `style`, or `perf` per [`skills.md`](skills.md). Every commit must keep the PWA deployable.
+- No sync or multi-device use : each browser holds its own ledger.
+- Clearing site data wipes the ledger; export first.
+- Export/import is manual, user-initiated JSON/CSV.
+
+---
+
+## 🧭 Repository Guidelines
+
+- **Conventional Commits:** Prefix every commit with `feat`, `fix`, `ref`, `docs`, `test`, `chore`, `style`, or `perf` per [`skills.md`](docs/skills.md); every commit keeps the PWA deployable.
 - **Zero Sensitive Data (Terms 16.2):** Never commit secrets, API keys, bank/financial-account data, or customer phone numbers — including in mock data or screenshots.
-- **Visibility & Judging Access:** Standard GitHub Free plans require a **public** repository for GitHub Pages. If kept private during initial setup on a plan supporting private Pages, ensure the judging account is explicitly added before the **7 Dec** gate in [`verifier.md`](verifier.md). Treat the repo as public from Day 1 regardless.
+- **Visibility & Judging Access:** GitHub Free needs a **public** repo for GitHub Pages. If private during setup, add the judging account before the **7 Dec** gate in [`verifier.md`](docs/verifier.md).
+
+---
+
+<div align="center">
+
+Built for ILMUcode Hackathon: Jom Bina by Team Zero-Day Levelling : Danial Aiman, Ilhan Nurizzwan, Nur Sarah Aina, Arshadah Farhana 
+
+</div>
