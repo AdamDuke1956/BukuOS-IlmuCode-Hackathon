@@ -106,7 +106,7 @@ export function ExpensesTab({
       <div className="min-w-0 space-y-4 lg:col-span-5">
         <section aria-labelledby="daily-cost-heading" className="buku-ledger-card p-4 sm:p-6">
           <h2 className="buku-heading" id="daily-cost-heading">{copy.expenses.dailyTotalLabel}</h2>
-          <p className="buku-figure buku-double-rule text-[#7F1D1D]">{formatRmFromSen(dailyTotalSen)}</p>
+          <p className="buku-figure buku-double-rule text-[var(--buku-danger-ink)]">{formatRmFromSen(dailyTotalSen)}</p>
           <p className="buku-note">{copy.expenses.dailyTotalNote}</p>
         </section>
 
@@ -164,9 +164,9 @@ export function ExpensesTab({
         </section>
       </div>
 
-      <div className="min-w-0 lg:col-span-7 lg:border-l lg:border-[#DFD3BE] lg:pl-6">
+      <div className="min-w-0 lg:col-span-7 lg:border-l lg:border-[var(--buku-rule-line)] lg:pl-6">
         <section className="buku-ledger-card" aria-labelledby="expense-list-heading">
-          <h2 id="expense-list-heading" className="buku-heading border-b border-[#DFD3BE] p-4">{copy.expenses.listTitle} ({dailyExpenses.length})</h2>
+          <h2 id="expense-list-heading" className="buku-heading border-b border-[var(--buku-rule-line)] p-4">{copy.expenses.listTitle} ({dailyExpenses.length})</h2>
           {dailyExpenses.length === 0 ? <p className="p-4">{copy.expenses.empty}</p> : (
             <ul className="buku-ruled-list">
               {dailyExpenses.map((expense) => {
@@ -178,7 +178,7 @@ export function ExpensesTab({
                         <p className="font-bold">{expense.label}</p>
                         <p className="buku-note mt-1 flex items-center gap-2"><CategoryIcon category={expense.category} />{copy.expenses.categories[expense.category]}</p>
                       </div>
-                      <strong className="text-right text-lg text-[#7F1D1D] tabular-nums">{formatRm(expense.amount)}</strong>
+                      <strong className="text-right text-lg text-[var(--buku-danger-ink)] tabular-nums">{formatRm(expense.amount)}</strong>
                     </div>
                     <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
                       {confirming && (
@@ -200,7 +200,7 @@ export function ExpensesTab({
               })}
             </ul>
           )}
-          <p className="buku-total">{copy.expenses.dailyTotalLabel}<strong className="buku-double-rule text-[#7F1D1D]">{formatRmFromSen(dailyTotalSen)}</strong></p>
+          <p className="buku-total">{copy.expenses.dailyTotalLabel}<strong className="buku-double-rule text-[var(--buku-danger-ink)]">{formatRmFromSen(dailyTotalSen)}</strong></p>
         </section>
       </div>
     </div>

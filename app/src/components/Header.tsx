@@ -9,7 +9,6 @@ interface HeaderProps {
   selectedDate: string;
   todayMyt: string;
   hasSample: boolean;
-  onToggleLanguage: (lang: Language) => void;
   onSelectDate: (date: string) => void;
   onPrevDate: () => void;
   onNextDate: () => void;
@@ -24,7 +23,6 @@ export function Header({
   selectedDate,
   todayMyt,
   hasSample,
-  onToggleLanguage,
   onSelectDate,
   onPrevDate,
   onNextDate,
@@ -40,7 +38,7 @@ export function Header({
   return (
     <header className="buku-cover">
       <div className="mx-auto max-w-6xl px-3 py-3 sm:px-5 sm:py-4">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1">
+        <div className="grid grid-cols-1 items-center gap-x-2 gap-y-1">
           <div className="flex min-w-0 items-center gap-3">
             <span aria-hidden="true" className="buku-serif grid size-11 shrink-0 place-items-center rounded-md border-[3px] border-double border-[#8B261D] bg-[#FFFDF8] text-lg font-bold text-[#8B261D] outline outline-[#FFFDF8]">555</span>
             <div className="flex flex-wrap items-baseline gap-x-3">
@@ -48,13 +46,7 @@ export function Header({
               <span className="text-sm font-semibold text-[#FDE68A]">{copy.brand.subtitle}</span>
             </div>
           </div>
-          <div role="group" aria-label={copy.header.langSwitchLabel} className="flex gap-2 rounded-lg bg-[#5E1610] p-1">
-            {(['BM', 'EN'] as const).map((lang) => (
-              <button key={lang} type="button" aria-pressed={language === lang} onClick={() => onToggleLanguage(lang)}
-                className="min-h-11 min-w-12 rounded-md text-sm font-bold aria-pressed:bg-[#FFFDF8] aria-pressed:text-[#8B261D]">{lang}</button>
-            ))}
-          </div>
-          <p className="col-span-2 text-[13px] leading-snug text-[#F8E7D8] sm:pl-14 sm:text-sm">{copy.brand.privacyNote}</p>
+          <p className="text-[13px] leading-snug text-[#F8E7D8] sm:pl-14 sm:text-sm">{copy.brand.privacyNote}</p>
         </div>
 
         <div className="mt-3 flex flex-col gap-2 border-t border-[#B15F52] pt-3 md:flex-row md:items-center md:justify-between">

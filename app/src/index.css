@@ -14,6 +14,103 @@
   --buku-maroon-dark: #5e1610;
   --buku-vermilion: #c94a38;
   --buku-gold: #fde68a;
+  --buku-button: #f6efe0;
+  --buku-button-hover: #ece1ca;
+  --buku-on-maroon: #fffdf8;
+  --buku-focus: #8b261d;
+  --buku-warn-bg: #fef3c7;
+  --buku-warn-ink: #78350f;
+  --buku-warn-line: #9a3412;
+  --buku-ok-bg: #dcfce7;
+  --buku-ok-ink: #14532d;
+  --buku-ok-line: #166534;
+  --buku-danger-bg: #fee2e2;
+  --buku-danger-ink: #7f1d1d;
+  --buku-danger-line: #991b1b;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --buku-paper: #14100e;
+  --buku-card: #1f1a17;
+  --buku-cream: #2a2320;
+  --buku-border: #4a3f38;
+  --buku-control-border: #6b5b4f;
+  --buku-rule-line: #3a322c;
+  --buku-ink: #f4ece0;
+  --buku-ink-muted: #c6b6a6;
+  --buku-button: #2f2823;
+  --buku-button-hover: #3a322c;
+  --buku-focus: #fde68a;
+  --buku-warn-bg: #3b2f12;
+  --buku-warn-ink: #fde68a;
+  --buku-warn-line: #fbbf24;
+  --buku-ok-bg: #12321f;
+  --buku-ok-ink: #86efac;
+  --buku-ok-line: #4ade80;
+  --buku-danger-bg: #3a1c1a;
+  --buku-danger-ink: #fca5a5;
+  --buku-danger-line: #f87171;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    color-scheme: dark;
+    --buku-paper: #14100e;
+    --buku-card: #1f1a17;
+    --buku-cream: #2a2320;
+    --buku-border: #4a3f38;
+    --buku-control-border: #6b5b4f;
+    --buku-rule-line: #3a322c;
+    --buku-ink: #f4ece0;
+    --buku-ink-muted: #c6b6a6;
+    --buku-button: #2f2823;
+    --buku-button-hover: #3a322c;
+    --buku-focus: #fde68a;
+    --buku-warn-bg: #3b2f12;
+    --buku-warn-ink: #fde68a;
+    --buku-warn-line: #fbbf24;
+    --buku-ok-bg: #12321f;
+    --buku-ok-ink: #86efac;
+    --buku-ok-line: #4ade80;
+    --buku-danger-bg: #3a1c1a;
+    --buku-danger-ink: #fca5a5;
+    --buku-danger-line: #f87171;
+  }
+}
+
+[data-textsize="large"] { font-size: 115%; }
+[data-textsize="xlarge"] { font-size: 130%; }
+
+[data-font="serif"] body { font-family: Georgia, "Times New Roman", serif; }
+
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+[data-motion="reduce"] button:enabled:active { transform: none; }
+
+[data-contrast="high"] {
+  --buku-ink-muted: #2f2721;
+  --buku-border: #6b5b4f;
+  --buku-rule-line: #8a7a68;
+  --buku-control-border: #4a3f38;
+}
+[data-contrast="high"][data-theme="dark"] {
+  --buku-ink-muted: #f4ece0;
+  --buku-border: #c6b6a6;
+  --buku-rule-line: #b8a795;
+  --buku-control-border: #d8c7b6;
+}
+@media (prefers-color-scheme: dark) {
+  [data-contrast="high"][data-theme="system"] {
+    --buku-ink-muted: #f4ece0;
+    --buku-border: #c6b6a6;
+    --buku-rule-line: #b8a795;
+    --buku-control-border: #d8c7b6;
+  }
 }
 
 html {
@@ -35,7 +132,7 @@ body {
   .buku-cover {
     position: relative;
     background: var(--buku-maroon);
-    color: var(--buku-card);
+    color: var(--buku-on-maroon);
     border-left: 6px solid var(--buku-maroon-dark);
     border-bottom: 4px double var(--buku-maroon-dark);
   }
@@ -62,30 +159,31 @@ body {
   .buku-figure { @apply my-2 inline-block pb-1.5 text-4xl font-extrabold tabular-nums sm:text-[2.6rem]; }
   .buku-note { @apply text-sm leading-snug; color: var(--buku-ink-muted); }
   .buku-input {
-    @apply block min-h-12 w-full min-w-0 rounded-lg border-2 bg-white px-3 text-base;
+    @apply block min-h-12 w-full min-w-0 rounded-lg border-2 px-3 text-base;
+    background: var(--buku-card);
     border-color: var(--buku-control-border);
   }
-  .buku-input::placeholder { color: #63564b; }
-  .buku-input[aria-invalid="true"] { border-color: #991b1b; }
+  .buku-input::placeholder { color: var(--buku-ink-muted); }
+  .buku-input[aria-invalid="true"] { border-color: var(--buku-danger-line); }
   .buku-label { @apply mb-1 block font-bold; }
-  .buku-primary { @apply min-h-12 rounded-xl px-5 py-2 font-bold; background: var(--buku-maroon); color: var(--buku-card); }
+  .buku-primary { @apply min-h-12 rounded-xl px-5 py-2 font-bold; background: var(--buku-maroon); color: var(--buku-on-maroon); }
   .buku-primary:hover { background: #6e1d16; }
   .buku-secondary, .buku-choice {
     @apply min-h-11 rounded-lg border px-3 py-2 text-sm font-bold;
-    background: #f6efe0;
+    background: var(--buku-button);
     border-color: var(--buku-control-border);
   }
-  .buku-secondary:hover, .buku-choice:hover { background: #ece1ca; }
+  .buku-secondary:hover, .buku-choice:hover { background: var(--buku-button-hover); }
   .buku-choice { @apply min-h-[46px]; }
-  .buku-choice[aria-pressed="true"] { background: var(--buku-maroon); border-color: var(--buku-maroon-dark); color: var(--buku-card); }
-  .buku-error { @apply my-3 flex items-start gap-2 rounded-lg border border-[#991b1b] bg-[#fee2e2] p-3 text-sm font-semibold text-[#7f1d1d]; }
+  .buku-choice[aria-pressed="true"] { background: var(--buku-maroon); border-color: var(--buku-maroon-dark); color: var(--buku-on-maroon); }
+  .buku-error { @apply my-3 flex items-start gap-2 rounded-lg border p-3 text-sm font-semibold; border-color: var(--buku-danger-line); background: var(--buku-danger-bg); color: var(--buku-danger-ink); }
 }
 
 button:enabled, input[type="date"] { cursor: pointer; }
 button { transition: background-color 150ms, border-color 150ms; }
 button[aria-pressed], nav button { transition-property: border-color; }
 button:enabled:active { transform: translateY(1px); }
-:focus-visible { outline: 3px solid var(--buku-maroon); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--buku-focus); outline-offset: 2px; }
 header :focus-visible, header .buku-date-field:focus-within, .buku-dark-surface :focus-visible {
   outline: 3px solid var(--buku-gold);
   outline-offset: 2px;

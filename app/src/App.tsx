@@ -2,13 +2,16 @@ import {
   AlertTriangle,
   ClipboardList,
   Receipt,
+  Settings as SettingsIcon,
   TrendingUp,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { AddToHomeGuide } from './components/AddToHomeGuide';
 import { ExpensesTab } from './components/ExpensesTab';
 import { Header } from './components/Header';
 import { OrdersTab } from './components/OrdersTab';
 import { RoiTab } from './components/RoiTab';
+import { SettingsTab } from './components/settings/SettingsTab';
 import { getCopy } from './i18n/dictionary';
 import { getMytToday, shiftDateString } from './lib/date';
 import {
@@ -23,12 +26,14 @@ import {
   hasSampleData,
   mergeSampleData,
 } from './lib/sampleData';
+import { applySettings } from './lib/settings';
 import { loadStore, saveStore } from './lib/storage';
 import type {
   BukuOsStore,
   Expense,
   Language,
   Order,
+  Settings,
   TabId,
 } from './types';
 
@@ -49,7 +54,8 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = store.language === 'BM' ? 'ms' : 'en';
-  }, [store.language]);
+    applySettings(store.settings);
+  }, [store.language, store.settings]);
 
   const updateAndPersist = (updater: (prev: BukuOsStore) => BukuOsStore) => {
     setStore((prev) => {
@@ -66,6 +72,13 @@ export function App() {
     updateAndPersist((prev) => ({
       ...prev,
       language,
+    }));
+  };
+
+  const handleSettingsChange = (patch: Partial<Settings>) => {
+    updateAndPersist((prev) => ({
+      ...prev,
+      settings: { ...prev.settings, ...patch },
     }));
   };
 
@@ -150,6 +163,11 @@ export function App() {
       label: copy.nav.roi,
       icon: <TrendingUp className="w-5 h-5 shrink-0" aria-hidden="true" />,
     },
+    {
+      id: 'settings',
+      label: copy.settings.title,
+      icon: <SettingsIcon className="w-5 h-5 shrink-0" aria-hidden="true" />,
+    },
   ];
 
   function navigation(desktop: boolean) {
@@ -158,17 +176,17 @@ export function App() {
       : (bm ? 'Tab mudah alih' : 'Mobile tabs');
     return (
       <nav aria-label={label} className={desktop
-        ? 'hidden border-b border-[#85735B] bg-[#F3EAD8] lg:block'
-        : 'fixed inset-x-0 bottom-0 z-30 border-t-2 border-[#85735B] bg-[#FFFDF8] pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:hidden'}>
-        <div className={desktop ? 'mx-auto flex max-w-6xl gap-2 px-5 pt-2' : 'mx-auto grid max-w-lg grid-cols-3 gap-2 px-2 pt-2'}>
+        ? 'hidden border-b border-[var(--buku-control-border)] bg-[var(--buku-cream)] lg:block'
+        : 'fixed inset-x-0 bottom-0 z-30 border-t-2 border-[var(--buku-control-border)] bg-[var(--buku-card)] pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:hidden'}>
+        <div className={desktop ? 'mx-auto flex max-w-6xl gap-2 px-5 pt-2' : 'mx-auto grid max-w-lg grid-cols-4 gap-2 px-2 pt-2'}>
           {tabs.map((tab) => (
             <button key={tab.id} type="button" aria-current={activeTab === tab.id ? 'page' : undefined}
               onClick={() => setActiveTab(tab.id)}
               className={desktop
-                ? '-mb-px flex min-h-12 items-center gap-2 rounded-t-xl border-x-2 border-t-[3px] border-[#85735B] bg-[#FFFDF8] px-5 font-bold hover:bg-[#F3EAD8] aria-[current=page]:border-t-[#8B261D] aria-[current=page]:bg-[#F7F1E3]'
-                : 'flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-[13px] font-bold hover:bg-[#F6EFE0] aria-[current=page]:bg-[#8B261D] aria-[current=page]:text-[#FFFDF8]'}>
+                ? '-mb-px flex min-h-12 items-center gap-2 rounded-t-xl border-x-2 border-t-[3px] border-[var(--buku-control-border)] bg-[var(--buku-card)] px-5 font-bold hover:bg-[var(--buku-cream)] aria-[current=page]:border-t-[var(--buku-focus)] aria-[current=page]:bg-[var(--buku-paper)]'
+                : 'flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-[13px] font-bold hover:bg-[var(--buku-button)] aria-[current=page]:bg-[#8B261D] aria-[current=page]:text-[#FFFDF8]'}>
               <span className="flex items-center gap-1">{tab.icon}
-                {tab.badge !== undefined && <span className="rounded-md bg-[#FEF3C7] px-1.5 py-0.5 text-xs font-bold text-[#78350F] tabular-nums">{tab.badge}</span>}
+                {tab.badge !== undefined && <span className="rounded-md bg-[var(--buku-warn-bg)] px-1.5 py-0.5 text-xs font-bold text-[var(--buku-warn-ink)] tabular-nums">{tab.badge}</span>}
               </span>
               <span>{tab.label}</span>
             </button>
@@ -180,7 +198,7 @@ export function App() {
 
   return (
     <div className="flex min-h-screen flex-col pb-28 lg:pb-10">
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[var(--buku-card)] focus:px-4 focus:py-3 focus:font-bold">
         {bm ? 'Langkau ke kandungan utama' : 'Skip to main content'}
       </a>
       <Header
@@ -189,7 +207,6 @@ export function App() {
         selectedDate={selectedDate}
         todayMyt={todayMyt}
         hasSample={samplePresent}
-        onToggleLanguage={handleToggleLanguage}
         onSelectDate={setSelectedDate}
         onPrevDate={() => setSelectedDate((d) => shiftDateString(d, -1))}
         onNextDate={() => setSelectedDate((d) => shiftDateString(d, 1))}
@@ -201,7 +218,7 @@ export function App() {
         <span key={notice.sequence}>{notice.text}</span>
       </div>
       {storageError && (
-        <div role="alert" className="border-b-2 border-[#9A3412] bg-[#FEF3C7] text-[#78350F]">
+        <div role="alert" className="border-b-2 border-[var(--buku-warn-line)] bg-[var(--buku-warn-bg)] text-[var(--buku-warn-ink)]">
           <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 font-semibold sm:px-5">
             <AlertTriangle size={20} className="shrink-0" aria-hidden="true" />{copy.error.storage}
           </div>
@@ -220,7 +237,12 @@ export function App() {
         {activeTab === 'roi' && (
           <RoiTab language={store.language} copy={copy} selectedDate={selectedDate} orders={store.orders} expenses={store.expenses} />
         )}
+        {activeTab === 'settings' && (
+          <SettingsTab language={store.language} settings={store.settings} copy={copy}
+            onLanguageChange={handleToggleLanguage} onSettingsChange={handleSettingsChange} />
+        )}
       </main>
+      <AddToHomeGuide copy={copy} />
       {navigation(false)}
     </div>
   );

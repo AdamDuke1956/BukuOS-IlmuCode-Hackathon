@@ -121,7 +121,6 @@ export const COPY = {
       goToday: 'Hari Ini',
       loadSample: 'Muat Contoh',
       clearSample: 'Padam Contoh',
-      langSwitchLabel: 'Tukar bahasa',
     },
     summary: {
       takingsLabel: 'Hasil Hari Ini',
@@ -220,6 +219,60 @@ export const COPY = {
       storage:
         'Storan peranti tidak tersedia. Pastikan mod privasi ditutup.',
     },
+    settings: {
+      title: 'Tetapan',
+      language: {
+        title: 'Bahasa',
+        bm: 'Bahasa Melayu',
+        en: 'English',
+      },
+      appearance: {
+        title: 'Penampilan',
+        theme: 'Tema',
+        system: 'Sistem',
+        light: 'Cerah',
+        dark: 'Gelap',
+      },
+      accessibility: {
+        title: 'Kebolehcapaian',
+        textSize: 'Saiz Teks',
+        standard: 'Biasa',
+        large: 'Besar',
+        xlarge: 'Sangat Besar',
+        font: 'Jenis Huruf',
+        sans: 'Moden',
+        serif: 'Buku',
+        reduceMotion: 'Kurangkan Gerakan',
+        highContrast: 'Kontras Tinggi',
+        reset: 'Set Semula',
+      },
+      data: {
+        title: 'Import & Eksport Data',
+        exportLabel: 'Eksport Data',
+        importLabel: 'Import Data',
+        pending:
+          'Belum tersedia. Butang ini berfungsi apabila ciri import dan eksport siap (WF-01).',
+      },
+      privacy: {
+        title: 'Notis Privasi',
+        body:
+          'Semua rekod disimpan dalam storan pelayar telefon ini sahaja. Tiada akaun bank, e-dompet, atau nombor telefon pelanggan direkod. Eksport hanya berlaku bila anda tekan butang eksport. Memadam data pelayar memadam buku ini. Data contoh adalah palsu.',
+      },
+      about: {
+        title: 'Perihal',
+        name: 'Buku555 Digital',
+        purpose:
+          'Buku 555 digital untuk peniaga makanan rumah, berfungsi tanpa internet.',
+        repo: 'Repositori GitHub',
+      },
+    },
+    addToHome: {
+      title: 'Pasang di Skrin Utama',
+      android:
+        'Buka menu pelayar, kemudian pilih Pasang aplikasi atau Tambah ke skrin utama.',
+      ios: 'Tekan Kongsi, kemudian pilih Tambah ke Skrin Utama.',
+      dismiss: 'Tutup panduan pasang',
+    },
   },
   EN: {
     brand: {
@@ -230,7 +283,7 @@ export const COPY = {
     nav: {
       today: 'Today',
       orders: 'Orders',
-      expenses: 'Costs & Expenses',
+      expenses: 'Expenses',
       roi: 'Profit & ROI',
       addOrder: 'Add Order',
       back: 'Back',
@@ -242,7 +295,6 @@ export const COPY = {
       goToday: 'Today',
       loadSample: 'Load Sample',
       clearSample: 'Clear Sample',
-      langSwitchLabel: 'Switch language',
     },
     summary: {
       takingsLabel: "Today's Takings",
@@ -338,6 +390,60 @@ export const COPY = {
       invalidAmount: 'Enter a valid RM amount (0 or more, max 2 decimal places).',
       storage:
         'Device storage is unavailable. Check that private browsing is off.',
+    },
+    settings: {
+      title: 'Settings',
+      language: {
+        title: 'Language',
+        bm: 'Bahasa Melayu',
+        en: 'English',
+      },
+      appearance: {
+        title: 'Appearance',
+        theme: 'Theme',
+        system: 'System',
+        light: 'Light',
+        dark: 'Dark',
+      },
+      accessibility: {
+        title: 'Accessibility',
+        textSize: 'Text Size',
+        standard: 'Standard',
+        large: 'Large',
+        xlarge: 'Extra Large',
+        font: 'Font',
+        sans: 'Modern',
+        serif: 'Book',
+        reduceMotion: 'Reduce Motion',
+        highContrast: 'High Contrast',
+        reset: 'Reset',
+      },
+      data: {
+        title: 'Import & Export Data',
+        exportLabel: 'Export Data',
+        importLabel: 'Import Data',
+        pending:
+          'Not available yet. These buttons work once import and export ships (WF-01).',
+      },
+      privacy: {
+        title: 'Privacy Notice',
+        body:
+          'All records stay in this phone browser storage only. No bank accounts, e-wallets, or customer phone numbers are recorded. Export happens only when you press the export button. Clearing browser data deletes this ledger. Sample data is fake.',
+      },
+      about: {
+        title: 'About',
+        name: 'Buku555 Digital',
+        purpose:
+          'A digital Buku 555 for home food sellers that works without internet.',
+        repo: 'GitHub repository',
+      },
+    },
+    addToHome: {
+      title: 'Add to Home Screen',
+      android:
+        'Open the browser menu, then choose Install app or Add to Home screen.',
+      ios: 'Tap Share, then Add to Home Screen.',
+      dismiss: 'Dismiss install guide',
     },
   },
 } as const;

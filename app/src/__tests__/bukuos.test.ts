@@ -27,6 +27,7 @@ import {
   hasSampleData,
   mergeSampleData,
 } from '../lib/sampleData';
+import { DEFAULT_SETTINGS, sanitizeSettings } from '../lib/settings';
 import {
   createEmptyStore,
   loadStore,
@@ -334,5 +335,41 @@ describe('BukuOS Domain & Invariants (spec.md T1-T8)', () => {
     expect(hasSampleData(cleared)).toBe(false);
     expect(cleared.orders).toHaveLength(1);
     expect(cleared.orders[0].customerName).toBe('Pelanggan Sebenar');
+  });
+});
+
+describe('Settings contract (SET-00)', () => {
+  it('defaults old stores, rejects invalid values, and round-trips a saved choice', () => {
+    const mem = new MemoryStorage();
+    mem.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ version: 1, language: 'EN', orders: [], expenses: [] }),
+    );
+    expect(loadStore(mem).store.settings).toEqual(DEFAULT_SETTINGS);
+
+    expect(
+      sanitizeSettings({
+        theme: 'neon',
+        textSize: 'huge',
+        font: 'comic',
+        reduceMotion: 'yes',
+        highContrast: 1,
+      }),
+    ).toEqual(DEFAULT_SETTINGS);
+    expect(sanitizeSettings(null)).toEqual(DEFAULT_SETTINGS);
+
+    const picked = {
+      theme: 'dark' as const,
+      textSize: 'xlarge' as const,
+      font: 'serif' as const,
+      reduceMotion: true,
+      highContrast: true,
+    };
+    expect(sanitizeSettings(picked)).toEqual(picked);
+
+    const store = createEmptyStore('BM');
+    store.settings = picked;
+    expect(saveStore(store, mem).ok).toBe(true);
+    expect(loadStore(mem).store.settings).toEqual(picked);
   });
 });

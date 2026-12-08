@@ -7,6 +7,7 @@ import type {
 } from '../types';
 import { isValidDateString } from './date';
 import { EXPENSE_CATEGORIES, fromSen, toSen } from './money';
+import { DEFAULT_SETTINGS, sanitizeSettings } from './settings';
 
 export const STORAGE_KEY = 'bukuos_v1';
 export const LEGACY_ORDERS_KEY = 'ilmucode_orders_v1';
@@ -29,6 +30,7 @@ export function createEmptyStore(language: Language = 'BM'): BukuOsStore {
     language,
     orders: [],
     expenses: [],
+    settings: { ...DEFAULT_SETTINGS },
   };
 }
 
@@ -134,6 +136,7 @@ export function loadStore(customStorage?: StorageLike | null): LoadStoreResult {
               language: 'BM',
               orders,
               expenses: [],
+              settings: { ...DEFAULT_SETTINGS },
             },
             storageAvailable: true,
             hadError: false,
@@ -177,6 +180,7 @@ export function loadStore(customStorage?: StorageLike | null): LoadStoreResult {
         language,
         orders,
         expenses,
+        settings: sanitizeSettings(parsed.settings),
       },
       storageAvailable: true,
       hadError: false,
@@ -206,6 +210,7 @@ export function saveStore(
       language: store.language === 'EN' ? 'EN' : 'BM',
       orders: store.orders,
       expenses: store.expenses,
+      settings: sanitizeSettings(store.settings),
     };
     storage.setItem(STORAGE_KEY, JSON.stringify(payload));
     return { ok: true };

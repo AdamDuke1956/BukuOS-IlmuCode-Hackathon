@@ -82,28 +82,28 @@ export function RoiTab({
         <div className="grid items-start gap-5 p-4 sm:p-6 md:grid-cols-12">
           <div className="md:col-span-7">
             <h2 id="net-margin-heading" className="buku-heading">{copy.roi.netProfit}</h2>
-            <p className={`buku-figure buku-double-rule ${isProfitNonNegative ? 'text-[#14532D]' : 'text-[#7F1D1D]'}`}>
+            <p className={`buku-figure buku-double-rule ${isProfitNonNegative ? 'text-[var(--buku-ok-ink)]' : 'text-[var(--buku-danger-ink)]'}`}>
               {formatRmFromSen(metrics.netProfitSen)}
             </p>
             <p className="buku-note flex items-center gap-2"><ProfitIcon size={16} aria-hidden="true" />
               {isProfitNonNegative ? copy.roi.netProfitPositiveSub : copy.roi.netProfitNegativeSub}
             </p>
           </div>
-          <div className="rounded-lg border border-[#85735B] bg-[#F6EFE0] px-4 py-3 md:col-span-5">
+          <div className="rounded-lg border border-[var(--buku-control-border)] bg-[var(--buku-button)] px-4 py-3 md:col-span-5">
             <h3 className="font-bold">{copy.roi.roiLabel}</h3>
             <p className="my-1 text-2xl font-bold tabular-nums">{roiDisplay}</p>
             <p className="buku-note">{roiHint}</p>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4 border-t border-[#DFD3BE] p-4 sm:px-6">
+        <div className="grid grid-cols-2 gap-4 border-t border-[var(--buku-rule-line)] p-4 sm:px-6">
           <div>
             <h3 className="font-bold">{copy.roi.takingsReceived}</h3>
             <p className="text-lg font-bold tabular-nums">+ {formatRmFromSen(metrics.takingsSen)}</p>
             <p className="buku-note">{copy.roi.takingsSub}</p>
           </div>
-          <div className="border-l border-[#DFD3BE] pl-4">
+          <div className="border-l border-[var(--buku-rule-line)] pl-4">
             <h3 className="font-bold">{copy.roi.totalCost}</h3>
-            <p className="text-lg font-bold text-[#7F1D1D] tabular-nums">− {formatRmFromSen(metrics.costSen)}</p>
+            <p className="text-lg font-bold text-[var(--buku-danger-ink)] tabular-nums">− {formatRmFromSen(metrics.costSen)}</p>
             <p className="buku-note">{copy.roi.totalCostSub}</p>
           </div>
         </div>
@@ -113,12 +113,12 @@ export function RoiTab({
         <div className="space-y-5 lg:col-span-7">
           <section className="buku-ledger-card p-4 sm:p-5">
             <h2 className="buku-heading">{copy.roi.breakEvenTitle}</h2>
-            <span className={`buku-stamp my-3 ${!hasCost ? 'bg-[#F6EFE0] text-[#4E433B]' : covered ? 'bg-[#DCFCE7] text-[#14532D]' : 'bg-[#FEF3C7] text-[#78350F]'}`}>
+            <span className={`buku-stamp my-3 ${!hasCost ? 'bg-[var(--buku-button)] text-[var(--buku-ink-muted)]' : covered ? 'bg-[var(--buku-ok-bg)] text-[var(--buku-ok-ink)]' : 'bg-[var(--buku-warn-bg)] text-[var(--buku-warn-ink)]'}`}>
               <CoverageIcon size={15} aria-hidden="true" />{coverageStatus}
             </span>
             <div role="progressbar" aria-valuenow={clampedBreakEvenWidth} aria-valuemin={0} aria-valuemax={100}
               aria-valuetext={`${metrics.breakEvenPct}%`} aria-label={copy.roi.costCoveredLabel}
-              className="h-4 overflow-hidden rounded-sm border border-[#85735B] bg-[#ECE1CA]">
+              className="h-4 overflow-hidden rounded-sm border border-[var(--buku-control-border)] bg-[#ECE1CA]">
               <div className={`h-full ${covered ? 'bg-[#166534]' : 'bg-[#9A3412]'}`} style={{ width: `${clampedBreakEvenWidth}%` }} />
             </div>
             <div className="mt-3 flex flex-wrap justify-between gap-2 text-sm font-bold tabular-nums">
@@ -135,7 +135,7 @@ export function RoiTab({
                     <div className="mb-1 flex flex-wrap justify-between gap-x-3">
                       {copy.expenses.categories[row.category]}<strong className="tabular-nums">{formatRmFromSen(row.sen)} ({row.sharePct}%)</strong>
                     </div>
-                    <div className="h-2 bg-[#F6EFE0]" aria-hidden="true">
+                    <div className="h-2 bg-[var(--buku-button)]" aria-hidden="true">
                       <div className="h-full bg-[#8B261D]" style={{ width: `${Math.min(100, row.sharePct)}%` }} />
                     </div>
                   </li>
@@ -146,9 +146,9 @@ export function RoiTab({
         </div>
 
         <section className="buku-ledger-card px-4 sm:px-5 lg:col-span-5">
-          <h2 className="buku-heading border-b border-[#DFD3BE] py-4">{copy.roi.impactTitle}</h2>
+          <h2 className="buku-heading border-b border-[var(--buku-rule-line)] py-4">{copy.roi.impactTitle}</h2>
           <dl className="buku-ruled-list">
-            <div className={`my-3 rounded-md p-3 ${metrics.unpaidCaughtCount > 0 ? 'bg-[#FEF3C7] text-[#78350F]' : 'bg-[#F6EFE0]'}`}>
+            <div className={`my-3 rounded-md p-3 ${metrics.unpaidCaughtCount > 0 ? 'bg-[var(--buku-warn-bg)] text-[var(--buku-warn-ink)]' : 'bg-[var(--buku-button)]'}`}>
               <dt className="flex items-center gap-2 font-semibold"><Clock size={16} aria-hidden="true" />{copy.roi.impactUnpaidLabel}</dt>
               <dd>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">

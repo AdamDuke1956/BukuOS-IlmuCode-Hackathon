@@ -119,8 +119,8 @@ export function OrdersTab({
   };
 
   const errorId = 'order-form-error';
-  const unpaidStamp = 'buku-stamp border-[#9A3412] bg-[#FEF3C7] text-[#78350F]';
-  const paidStamp = 'buku-stamp border-[#166534] bg-[#DCFCE7] text-[#14532D]';
+  const unpaidStamp = 'buku-stamp border-[var(--buku-warn-line)] bg-[var(--buku-warn-bg)] text-[var(--buku-warn-ink)]';
+  const paidStamp = 'buku-stamp border-[var(--buku-ok-line)] bg-[var(--buku-ok-bg)] text-[var(--buku-ok-ink)]';
 
   return (
     <div className="buku-spread">
@@ -132,7 +132,7 @@ export function OrdersTab({
           </div>
           <p className="buku-figure buku-double-rule">{formatRmFromSen(summary.hasilHariIniSen)}</p>
           <p className="buku-note">{copy.summary.takingsNote}</p>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#DFD3BE] pt-3">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--buku-rule-line)] pt-3">
             <span className={unpaidStamp}><Clock size={15} aria-hidden="true" />{copy.summary.pendingLabel} ({summary.pendingCount})</span>
             <span className="text-sm font-semibold">{copy.summary.unpaidAmountPrefix} {formatRmFromSen(summary.unpaidSen)}</span>
           </div>
@@ -142,7 +142,7 @@ export function OrdersTab({
           <button ref={addOrderBtnRef} type="button" onClick={openForm} className="buku-primary min-h-[52px] w-full text-lg">{copy.action.addOrder}</button>
         ) : (
           <section className="buku-ledger-card p-4 sm:p-6" aria-labelledby="add-order-heading">
-            <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#DFD3BE] pb-3">
+            <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--buku-rule-line)] pb-3">
               <h2 id="add-order-heading" className="buku-heading">{copy.nav.addOrder}</h2>
               <button type="button" onClick={closeForm} className="buku-secondary flex items-center gap-2">
                 <ArrowLeft size={16} aria-hidden="true" />{copy.nav.back}
@@ -186,11 +186,11 @@ export function OrdersTab({
                 <legend className="buku-label">{copy.field.paymentState}</legend>
                 <div className="grid grid-cols-2 gap-2">
                   <button type="button" onClick={() => setPaymentState('BelumBayar')} aria-pressed={paymentState === 'BelumBayar'}
-                    className="buku-secondary flex min-h-12 items-center justify-center gap-2 border-2 aria-pressed:border-[#9A3412] aria-pressed:bg-[#FEF3C7] aria-pressed:text-[#78350F]">
+                    className="buku-secondary flex min-h-12 items-center justify-center gap-2 border-2 aria-pressed:border-[var(--buku-warn-line)] aria-pressed:bg-[var(--buku-warn-bg)] aria-pressed:text-[var(--buku-warn-ink)]">
                     <Clock size={16} aria-hidden="true" />{copy.summary.pendingLabel}
                   </button>
                   <button type="button" onClick={() => setPaymentState('SudahBayar')} aria-pressed={paymentState === 'SudahBayar'}
-                    className="buku-secondary flex min-h-12 items-center justify-center gap-2 border-2 aria-pressed:border-[#166534] aria-pressed:bg-[#DCFCE7] aria-pressed:text-[#14532D]">
+                    className="buku-secondary flex min-h-12 items-center justify-center gap-2 border-2 aria-pressed:border-[var(--buku-ok-line)] aria-pressed:bg-[var(--buku-ok-bg)] aria-pressed:text-[var(--buku-ok-ink)]">
                     <CheckCircle2 size={16} aria-hidden="true" />{copy.summary.paidLabel}
                   </button>
                 </div>
@@ -210,7 +210,7 @@ export function OrdersTab({
         )}
       </div>
 
-      <div className="min-w-0 space-y-6 lg:col-span-7 lg:border-l lg:border-[#DFD3BE] lg:pl-6">
+      <div className="min-w-0 space-y-6 lg:col-span-7 lg:border-l lg:border-[var(--buku-rule-line)] lg:pl-6">
         {totalOrdersForDate === 0 ? (
           <section className="buku-ledger-card p-5 sm:p-6">
             <p>{copy.empty.noOrders}</p>
@@ -220,27 +220,27 @@ export function OrdersTab({
           <>
             <section aria-labelledby="unpaid-list-heading">
               <h2 id="unpaid-list-heading" className="buku-heading mb-3 flex items-center gap-2">
-                <Clock size={20} className="text-[#9A3412]" aria-hidden="true" />{copy.summary.pendingLabel} ({summary.pendingCount})
+                <Clock size={20} className="text-[var(--buku-warn-line)]" aria-hidden="true" />{copy.summary.pendingLabel} ({summary.pendingCount})
               </h2>
               {summary.unpaidOrders.length === 0 ? (
-                <p className="buku-ledger-card flex items-center gap-2 p-4 text-[#14532D]">
+                <p className="buku-ledger-card flex items-center gap-2 p-4 text-[var(--buku-ok-ink)]">
                   <CheckCircle2 size={18} aria-hidden="true" />{copy.empty.allPaid}
                 </p>
               ) : (
                 <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1">
                   {summary.unpaidOrders.map((order) => (
-                    <li key={order.id} className="buku-ledger-card border-l-4 border-l-[#B45309] p-4">
+                    <li key={order.id} className="buku-ledger-card border-l-4 border-l-[var(--buku-warn-line)] p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="text-lg font-bold">{order.customerName}</p>
-                          <p className="text-[#4E433B]">{order.item}</p>
+                          <p className="text-[var(--buku-ink-muted)]">{order.item}</p>
                         </div>
                         <div className="text-right">
                           <p className="text-xl font-bold tabular-nums">{formatRm(order.amount)}</p>
                           <span className={unpaidStamp}><Clock size={14} aria-hidden="true" />{copy.summary.pendingLabel}</span>
                         </div>
                       </div>
-                      <div className="mt-3 border-t border-[#DFD3BE] pt-3 text-right">
+                      <div className="mt-3 border-t border-[var(--buku-rule-line)] pt-3 text-right">
                         <button type="button" onClick={() => onMarkPaid(order.id)}
                           aria-label={`${copy.action.markPaid}: ${order.customerName}, ${formatRm(order.amount)}`}
                           className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#166534] px-4 font-bold text-white hover:bg-[#14532D] sm:w-auto">
@@ -253,9 +253,9 @@ export function OrdersTab({
               )}
             </section>
             <section aria-labelledby="paid-list-heading" className="buku-ledger-card">
-              <div className="border-b border-[#DFD3BE] p-4">
+              <div className="border-b border-[var(--buku-rule-line)] p-4">
                 <h2 id="paid-list-heading" className="buku-heading flex items-center gap-2">
-                  <CheckCircle2 size={20} className="text-[#166534]" aria-hidden="true" />{copy.summary.paidLabel} ({summary.paidCount})
+                  <CheckCircle2 size={20} className="text-[var(--buku-ok-line)]" aria-hidden="true" />{copy.summary.paidLabel} ({summary.paidCount})
                 </h2>
                 <p className="buku-note mt-1">{copy.summary.reconcileHint}</p>
               </div>
@@ -265,7 +265,7 @@ export function OrdersTab({
                     <li key={order.id} className="flex items-center justify-between gap-3 px-4 py-3">
                       <div className="min-w-0"><p className="font-bold">{order.customerName}</p><p>{order.item}</p></div>
                       <div className="text-right">
-                        <p className="text-lg font-bold text-[#14532D] tabular-nums">{formatRm(order.amount)}</p>
+                        <p className="text-lg font-bold text-[var(--buku-ok-ink)] tabular-nums">{formatRm(order.amount)}</p>
                         <span className={paidStamp}>{copy.summary.paidLabel}</span>
                       </div>
                     </li>

@@ -25,15 +25,30 @@ export interface Expense {
   date: string;
 }
 
-export type TabId = 'orders' | 'expenses' | 'roi';
+export type TabId = 'orders' | 'expenses' | 'roi' | 'settings';
 
 export type RangeMode = 'today' | 'week';
+
+export type ThemeMode = 'system' | 'light' | 'dark';
+
+export type TextSize = 'standard' | 'large' | 'xlarge';
+
+export type FontFamily = 'sans' | 'serif';
+
+export interface Settings {
+  theme: ThemeMode;
+  textSize: TextSize;
+  font: FontFamily;
+  reduceMotion: boolean;
+  highContrast: boolean;
+}
 
 export interface BukuOsStore {
   version: 1;
   language: Language;
   orders: Order[];
   expenses: Expense[];
+  settings: Settings;
 }
 
 export interface NewOrderInput {
