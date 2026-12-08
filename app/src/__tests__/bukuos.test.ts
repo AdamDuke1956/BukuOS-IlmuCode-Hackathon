@@ -16,6 +16,7 @@ import {
   computeDailyOrderSummary,
   computeFinancialMetrics,
   computePresetSelection,
+  filterOrdersByCustomer,
   formatRmFromSen,
   parseRmAmount,
   toSen,
@@ -305,6 +306,7 @@ describe('BukuOS Domain & Invariants (spec.md T1-T8)', () => {
 
   it('T8 & Terms 16.2: maintains BM/EN parity, zero PII in sample data, and preserves real orders on sample clear', () => {
     expect(Object.keys(COPY.BM)).toEqual(Object.keys(COPY.EN));
+    expect(Object.keys(COPY.BM.search)).toEqual(Object.keys(COPY.EN.search));
     expect(COPY.BM.summary.takingsNote).toContain('bukan hasil jualan bersih');
     expect(COPY.EN.summary.takingsNote).toContain('not revenue, not profit');
 
@@ -396,5 +398,87 @@ describe('Settings contract (SET-00)', () => {
     store.settings = picked;
     expect(saveStore(store, mem).ok).toBe(true);
     expect(loadStore(mem).store.settings).toEqual(picked);
+  });
+});
+
+describe('Customer order search & filter (UI-07)', () => {
+  const sampleOrders: Order[] = [
+    {
+      id: 'ord-a',
+      customerName: 'Kak Ana',
+      item: 'Nasi Lemak Ayam x2',
+      amount: 15,
+      paymentState: 'BelumBayar',
+      date: '2026-12-07',
+    },
+    {
+      id: 'ord-b',
+      customerName: 'Puan Salmah',
+      item: 'Karipap x4',
+      amount: 16,
+      paymentState: 'SudahBayar',
+      date: '2026-12-07',
+    },
+    {
+      id: 'ord-c',
+      customerName: 'Abang Hafiz',
+      item: 'Kek Batik x2',
+      amount: 16.5,
+      paymentState: 'BelumBayar',
+      date: '2026-12-05',
+    },
+    {
+      id: 'ord-d',
+      customerName: 'Kak Ana',
+      item: 'Kuih Seri Muka x1',
+      amount: 5.2,
+      paymentState: 'SudahBayar',
+      date: '2026-12-06',
+    },
+  ];
+
+  it('filters on selectedDate by default with case and whitespace normalization', () => {
+    const byDate = filterOrdersByCustomer(sampleOrders, {
+      selectedDate: '2026-12-07',
+      query: '  kak   ANA ',
+    });
+    expect(byDate.unpaidOrders.map((o) => o.id)).toEqual(['ord-a']);
+    expect(byDate.paidOrders).toEqual([]);
+    expect(byDate.unpaidSen).toBe(1500);
+    expect(byDate.paidSen).toBe(0);
+
+    const noMatchOnDate = filterOrdersByCustomer(sampleOrders, {
+      selectedDate: '2026-12-07',
+      query: 'Hafiz',
+    });
+    expect(noMatchOnDate.unpaidOrders).toEqual([]);
+    expect(noMatchOnDate.paidOrders).toEqual([]);
+  });
+
+  it('searches across all dates newest-first and computes exact sen totals when scope is all', () => {
+    const acrossDates = filterOrdersByCustomer(sampleOrders, {
+      selectedDate: '2026-12-07',
+      query: 'ana',
+      scope: 'all',
+    });
+    expect(acrossDates.unpaidOrders.map((o) => o.id)).toEqual(['ord-a']);
+    expect(acrossDates.paidOrders.map((o) => o.id)).toEqual(['ord-d']);
+    expect(acrossDates.unpaidSen).toBe(1500);
+    expect(acrossDates.paidSen).toBe(520);
+
+    const allUnfiltered = filterOrdersByCustomer(sampleOrders, {
+      selectedDate: '2026-12-07',
+      query: '',
+      scope: 'all',
+    });
+    expect(allUnfiltered.unpaidOrders.map((o) => o.date)).toEqual([
+      '2026-12-07',
+      '2026-12-05',
+    ]);
+    expect(allUnfiltered.paidOrders.map((o) => o.date)).toEqual([
+      '2026-12-07',
+      '2026-12-06',
+    ]);
+    expect(allUnfiltered.paidSen).toBe(2120);
   });
 });
