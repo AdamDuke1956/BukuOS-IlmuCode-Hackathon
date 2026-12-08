@@ -21,9 +21,12 @@ import { getCopy } from './i18n/dictionary';
 import { getMytToday, shiftDateString } from './lib/date';
 import {
   appendExpense,
+  appendMenuPreset,
   appendOrder,
   markOrderPaid,
   removeExpense,
+  removeMenuPreset,
+  updateMenuPreset,
 } from './lib/ledger';
 import { computeDailyOrderSummary } from './lib/money';
 import {
@@ -138,6 +141,32 @@ export function App() {
     }));
   };
 
+  const handleAddMenuPreset = (input: { name: string; price: number }) => {
+    announce(bm ? 'Menu disimpan.' : 'Menu item saved.');
+    updateAndPersist((prev) => ({
+      ...prev,
+      menuPresets: appendMenuPreset(prev.menuPresets, input),
+    }));
+  };
+
+  const handleRemoveMenuPreset = (presetId: string) => {
+    announce(bm ? 'Menu dipadam.' : 'Menu item removed.');
+    updateAndPersist((prev) => ({
+      ...prev,
+      menuPresets: removeMenuPreset(prev.menuPresets, presetId),
+    }));
+  };
+
+  const handleUpdateMenuPreset = (
+    presetId: string,
+    patch: { name?: string; price?: number; available?: boolean },
+  ) => {
+    updateAndPersist((prev) => ({
+      ...prev,
+      menuPresets: updateMenuPreset(prev.menuPresets, presetId, patch),
+    }));
+  };
+
   const handleLoadSample = () => {
     announce(bm ? 'Data contoh dimuatkan.' : 'Sample data loaded.');
     const anchor = getMytToday();
@@ -237,7 +266,8 @@ export function App() {
         <div className="mx-auto w-full max-w-6xl px-3 pt-4 pb-28 sm:px-5 sm:pt-6 lg:pb-10">
           {activeTab === 'orders' && (
             <OrdersTab language={store.language} copy={copy} selectedDate={selectedDate} todayMyt={todayMyt} orders={store.orders}
-              onAddOrder={handleAddOrder} onMarkPaid={handleMarkOrderPaid} />
+              menuPresets={store.menuPresets} onAddOrder={handleAddOrder} onMarkPaid={handleMarkOrderPaid}
+              onAddMenuPreset={handleAddMenuPreset} onUpdateMenuPreset={handleUpdateMenuPreset} onRemoveMenuPreset={handleRemoveMenuPreset} />
           )}
           {activeTab === 'expenses' && (
             <ExpensesTab language={store.language} copy={copy} selectedDate={selectedDate} todayMyt={todayMyt} expenses={store.expenses}

@@ -13,14 +13,10 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { formatDisplayDate, getFilterDates, isValidDateString } from '../lib/date';
 import { filterOrders } from '../lib/ledger';
 import { copyTextToClipboard, formatOrderReceipt } from '../lib/receipt';
-import {
-  QUICK_MENU_PRESETS,
-  type CopyBundle,
-  type QuickMenuPreset,
-} from '../i18n/dictionary';
+import type { CopyBundle } from '../i18n/dictionary';
 import {
   computeDailyOrderSummary,
-  computePresetSelection,
+  computeMenuSelection,
   formatRm,
   formatRmFromSen,
   toSen,
@@ -31,12 +27,13 @@ import {
 import type {
   Language,
   ListDateRange,
+  MenuPreset,
   Order,
   OrderStatusFilter,
   PaymentState,
 } from '../types';
 import { ListFilterBar } from './ListFilterBar';
-import { QuantityStepperList } from './QuantityStepperList';
+import { MenuTileGrid } from './MenuTileGrid';
 
 const EMPTY_CUSTOM_ITEM: CustomQuantityItem = { name: '', unitPriceRaw: '', qty: 0 };
 
@@ -46,8 +43,15 @@ interface OrdersTabProps {
   selectedDate: string;
   todayMyt: string;
   orders: Order[];
+  menuPresets: MenuPreset[];
   onAddOrder: (order: Omit<Order, 'id'>) => void;
   onMarkPaid: (orderId: string) => void;
+  onAddMenuPreset: (input: { name: string; price: number }) => void;
+  onUpdateMenuPreset: (
+    presetId: string,
+    patch: Partial<Pick<MenuPreset, 'name' | 'price' | 'available'>>,
+  ) => void;
+  onRemoveMenuPreset: (presetId: string) => void;
 }
 
 export function OrdersTab({
@@ -56,8 +60,12 @@ export function OrdersTab({
   selectedDate,
   todayMyt,
   orders,
+  menuPresets,
   onAddOrder,
   onMarkPaid,
+  onAddMenuPreset,
+  onUpdateMenuPreset,
+  onRemoveMenuPreset,
 }: OrdersTabProps) {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [customerName, setCustomerName] = useState('');
@@ -161,8 +169,8 @@ export function OrdersTab({
     nextQuantities: Record<string, number>,
     nextCustom: CustomQuantityItem,
   ) => {
-    const selection = computePresetSelection(
-      QUICK_MENU_PRESETS,
+    const selection = computeMenuSelection(
+      menuPresets,
       nextQuantities,
       language,
       nextCustom,
@@ -171,7 +179,7 @@ export function OrdersTab({
     setAmountRaw(selection.amountRaw);
   };
 
-  const handleMenuQuantityChange = (preset: QuickMenuPreset, delta: 1 | -1) => {
+  const handleMenuQuantityChange = (preset: MenuPreset, delta: 1 | -1) => {
     setMenuQuantities((prev) => {
       const nextQty = Math.max(0, (prev[preset.id] ?? 0) + delta);
       const next = { ...prev, [preset.id]: nextQty };
@@ -247,19 +255,30 @@ export function OrdersTab({
             </div>
             {errorKey && <div id={errorId} role="alert" className="buku-error"><AlertCircle size={20} className="shrink-0" aria-hidden="true" />{copy.error[errorKey]}</div>}
             <form onSubmit={handleSubmit} noValidate className="space-y-4" onChange={() => setErrorKey(null)}>
+              <MenuTileGrid
+                presets={menuPresets}
+                quantities={menuQuantities}
+                language={language}
+                copy={copy}
+                customItem={customMenuItem}
+                onChangeQuantity={handleMenuQuantityChange}
+                onChangeCustomItem={handleCustomMenuChange}
+                onAddPreset={onAddMenuPreset}
+                onUpdatePreset={onUpdateMenuPreset}
+                onRemovePreset={(presetId) => {
+                  onRemoveMenuPreset(presetId);
+                  setMenuQuantities((prev) => {
+                    if (!(presetId in prev)) return prev;
+                    const next = { ...prev };
+                    delete next[presetId];
+                    syncOrderSelection(next, customMenuItem);
+                    return next;
+                  });
+                }}
+              />
               <TextInput ref={nameInputRef} label={copy.field.customerName} isRequired width="100%"
                 value={customerName} onChange={(value) => setCustomerName(value)} placeholder={copy.field.customerPlaceholder}
                 status={errorKey === 'required' && !customerName.trim() ? { type: 'error' } : undefined} />
-              <QuantityStepperList
-                presets={QUICK_MENU_PRESETS}
-                quantities={menuQuantities}
-                language={language}
-                legend={copy.field.quickMenuLabel}
-                customItem={customMenuItem}
-                customNamePlaceholder={language === 'BM' ? 'cth. Teh Ais' : 'e.g. Teh Ais'}
-                onChangeQuantity={handleMenuQuantityChange}
-                onChangeCustomItem={handleCustomMenuChange}
-              />
               <TextInput label={copy.field.item} isRequired width="100%"
                 value={item} onChange={(value) => setItem(value)} placeholder={copy.field.itemPlaceholder}
                 status={errorKey === 'required' && !item.trim() ? { type: 'error' } : undefined} />

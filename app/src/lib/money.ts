@@ -1,6 +1,7 @@
 import type {
   Expense,
   ExpenseCategory,
+  MenuPreset,
   NewExpenseInput,
   NewOrderInput,
   Order,
@@ -438,4 +439,24 @@ export function computePresetSelection(
     totalSen,
     amountRaw: totalSen > 0 ? (totalSen / 100).toFixed(2) : '',
   };
+}
+
+/**
+ * Computes combined item summary and integer-sen total for saved seller menu presets.
+ */
+export function computeMenuSelection(
+  menuPresets: readonly MenuPreset[],
+  quantities: Record<string, number>,
+  language: 'BM' | 'EN',
+  customItem?: CustomQuantityItem,
+): { summaryText: string; totalSen: number; amountRaw: string } {
+  const mapped: QuantityPresetLike[] = menuPresets
+    .filter((preset) => preset.available !== false)
+    .map((preset) => ({
+      id: preset.id,
+      labelBm: preset.name,
+      labelEn: preset.name,
+      defaultAmount: (toSen(preset.price) / 100).toFixed(2),
+    }));
+  return computePresetSelection(mapped, quantities, language, customItem);
 }

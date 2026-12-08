@@ -1,6 +1,7 @@
 import type {
   Expense,
   ExpenseCategoryFilter,
+  MenuPreset,
   Order,
   OrderStatusFilter,
 } from '../types';
@@ -8,7 +9,7 @@ import { fromSen, toSen } from './money';
 
 let fallbackCounter = 0;
 
-export function createId(prefix: 'ord' | 'exp' = 'ord'): string {
+export function createId(prefix: 'ord' | 'exp' | 'menu' = 'ord'): string {
   if (
     typeof globalThis.crypto !== 'undefined' &&
     typeof globalThis.crypto.randomUUID === 'function'
@@ -79,6 +80,50 @@ export function appendExpense(
 
 export function removeExpense(expenses: Expense[], expenseId: string): Expense[] {
   return expenses.filter((expense) => expense.id !== expenseId);
+}
+
+export function appendMenuPreset(
+  presets: readonly MenuPreset[],
+  input: { name: string; price: number },
+  customId?: string,
+): MenuPreset[] {
+  const newPreset: MenuPreset = {
+    id: customId ?? createId('menu'),
+    name: input.name.trim().slice(0, 80),
+    price: fromSen(toSen(input.price)),
+    available: true,
+  };
+  return [...presets, newPreset];
+}
+
+export function updateMenuPreset(
+  presets: readonly MenuPreset[],
+  presetId: string,
+  patch: Partial<Pick<MenuPreset, 'name' | 'price' | 'available'>>,
+): MenuPreset[] {
+  return presets.map((preset) => {
+    if (preset.id !== presetId) return preset;
+    return {
+      ...preset,
+      name:
+        patch.name !== undefined
+          ? patch.name.trim().slice(0, 80) || preset.name
+          : preset.name,
+      price:
+        patch.price !== undefined
+          ? fromSen(toSen(patch.price))
+          : preset.price,
+      available:
+        patch.available !== undefined ? patch.available : preset.available,
+    };
+  });
+}
+
+export function removeMenuPreset(
+  presets: readonly MenuPreset[],
+  presetId: string,
+): MenuPreset[] {
+  return presets.filter((preset) => preset.id !== presetId);
 }
 
 export function filterOrders(
