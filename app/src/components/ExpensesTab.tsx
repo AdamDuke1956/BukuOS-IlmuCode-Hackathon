@@ -267,9 +267,7 @@ export function ExpensesTab({
             <div className="p-4">
               <p>{hasActiveFilter ? copy.filter.noMatches : copy.expenses.empty}</p>
               {hasActiveFilter && (
-                <button type="button" className="buku-secondary mt-3" onClick={resetFilters}>
-                  {copy.filter.resetFilters}
-                </button>
+                <Button label={copy.filter.resetFilters} variant="secondary" className="mt-3" onClick={resetFilters} />
               )}
             </div>
           ) : (
