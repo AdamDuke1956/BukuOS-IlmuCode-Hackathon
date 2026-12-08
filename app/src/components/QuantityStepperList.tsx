@@ -1,3 +1,4 @@
+import { Button } from '@astryxdesign/core/Button';
 import { Minus, Plus } from 'lucide-react';
 import type { CustomQuantityItem, QuantityPresetLike } from '../lib/money';
 import type { Language } from '../types';
@@ -15,14 +16,10 @@ function StepperButtons({ qty, label, bm, onDelta }: StepperButtonsProps) {
     <div className="flex shrink-0 items-center gap-1.5">
       {active && (
         <>
-          <button
-            type="button"
-            onClick={() => onDelta(-1)}
-            aria-label={bm ? `Kurangkan ${label}` : `Decrease ${label}`}
-            className="grid size-10 place-items-center rounded border border-[var(--buku-control-border)] bg-[var(--buku-button)] text-[var(--buku-ink)] hover:bg-[var(--buku-button-hover)]"
-          >
-            <Minus size={16} aria-hidden="true" />
-          </button>
+          <Button isIconOnly variant="secondary" size="lg"
+            label={bm ? `Kurangkan ${label}` : `Decrease ${label}`}
+            icon={<Minus size={16} aria-hidden="true" />}
+            onClick={() => onDelta(-1)} />
           <span
             className="min-w-7 text-center text-base font-extrabold text-[var(--buku-focus)] tabular-nums"
             aria-label={
@@ -33,14 +30,10 @@ function StepperButtons({ qty, label, bm, onDelta }: StepperButtonsProps) {
           </span>
         </>
       )}
-      <button
-        type="button"
-        onClick={() => onDelta(1)}
-        aria-label={bm ? `Tambah ${label}` : `Add ${label}`}
-        className="grid size-10 place-items-center rounded bg-[var(--buku-maroon)] text-[var(--buku-on-maroon)] hover:bg-[#6E1D16]"
-      >
-        <Plus size={16} aria-hidden="true" />
-      </button>
+      <Button isIconOnly variant="primary" size="lg"
+        label={bm ? `Tambah ${label}` : `Add ${label}`}
+        icon={<Plus size={16} aria-hidden="true" />}
+        onClick={() => onDelta(1)} />
     </div>
   );
 }
@@ -120,7 +113,7 @@ export function QuantityStepperList<T extends QuantityPresetLike>({
               onChange={(e) =>
                 onChangeCustomItem({ ...customItem, name: e.target.value })
               }
-              className="min-h-10 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-[var(--buku-card)] px-2.5 text-base text-[var(--buku-ink)] placeholder:text-[var(--buku-ink-muted)]"
+              className="basis-full min-h-10 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-[var(--buku-card)] px-2.5 text-base text-[var(--buku-ink)] placeholder:text-[var(--buku-ink-muted)] min-[480px]:basis-auto"
             />
             <input
               type="text"

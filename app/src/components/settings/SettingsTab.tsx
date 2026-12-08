@@ -4,6 +4,7 @@ import { AboutSection } from './AboutSection';
 import { AccessibilitySection } from './AccessibilitySection';
 import { AppearanceSection } from './AppearanceSection';
 import { DataSection } from './DataSection';
+import { DisplayMotionSection } from './DisplayMotionSection';
 import { LanguageSection } from './LanguageSection';
 
 interface SettingsTabProps {
@@ -22,10 +23,10 @@ export function SettingsTab({
   onSettingsChange,
 }: SettingsTabProps) {
   return (
-    <section className="mx-auto grid max-w-3xl gap-4" aria-labelledby="settings-title">
-      <h2 id="settings-title" className="buku-heading">{copy.settings.title}</h2>
+    <section className="mx-auto grid max-w-3xl gap-4" aria-label={copy.settings.title}>
       <LanguageSection language={language} copy={copy} onChange={onLanguageChange} />
       <AppearanceSection settings={settings} copy={copy} onChange={onSettingsChange} />
+      <DisplayMotionSection settings={settings} copy={copy} onChange={onSettingsChange} />
       <AccessibilitySection settings={settings} copy={copy} onChange={onSettingsChange} />
       <DataSection copy={copy} />
       <AboutSection copy={copy} />

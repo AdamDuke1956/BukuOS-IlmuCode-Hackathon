@@ -5,6 +5,8 @@ import {
   Clock,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@astryxdesign/core/Button';
+import { TextInput } from '@astryxdesign/core/TextInput';
 import { formatDisplayDate, isValidDateString } from '../lib/date';
 import {
   QUICK_MENU_PRESETS,
@@ -195,7 +197,7 @@ export function OrdersTab({
             <h2 id="hasil-heading" className="buku-heading">{takingsHeading}</h2>
             <span className={paidStamp}><CheckCircle2 size={15} aria-hidden="true" />{summary.paidCount} {copy.summary.paidLabel}</span>
           </div>
-          <p className="buku-figure buku-double-rule">{formatRmFromSen(summary.hasilHariIniSen)}</p>
+          <p className="buku-figure">{formatRmFromSen(summary.hasilHariIniSen)}</p>
           <p className="buku-note">{copy.summary.takingsNote}</p>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--buku-rule-line)] pt-3">
             <span className={unpaidStamp}><Clock size={15} aria-hidden="true" />{copy.summary.pendingLabel} ({summary.pendingCount})</span>
@@ -204,23 +206,18 @@ export function OrdersTab({
         </section>
 
         {!isFormOpen ? (
-          <button ref={addOrderBtnRef} type="button" onClick={openForm} className="buku-primary min-h-[52px] w-full text-lg">{copy.action.addOrder}</button>
+          <Button ref={addOrderBtnRef} label={copy.action.addOrder} variant="primary" size="lg" width="100%" onClick={openForm} />
         ) : (
           <section className="buku-ledger-card p-4 sm:p-6" aria-labelledby="add-order-heading">
             <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--buku-rule-line)] pb-3">
-              <h2 id="add-order-heading" className="buku-heading">{copy.nav.addOrder}</h2>
-              <button type="button" onClick={closeForm} className="buku-secondary flex items-center gap-2">
-                <ArrowLeft size={16} aria-hidden="true" />{copy.nav.back}
-              </button>
+              <h2 id="add-order-heading" className="buku-heading min-w-0 flex-1">{copy.nav.addOrder}</h2>
+              <Button label={copy.nav.back} variant="secondary" className="shrink-0" icon={<ArrowLeft size={16} aria-hidden="true" />} onClick={closeForm} />
             </div>
             {errorKey && <div id={errorId} role="alert" className="buku-error"><AlertCircle size={20} className="shrink-0" aria-hidden="true" />{copy.error[errorKey]}</div>}
             <form onSubmit={handleSubmit} noValidate className="space-y-4" onChange={() => setErrorKey(null)}>
-              <div>
-                <label className="buku-label" htmlFor="order-customer-name">{copy.field.customerName} *</label>
-                <input className="buku-input" id="order-customer-name" ref={nameInputRef} required maxLength={80}
-                  aria-invalid={errorKey === 'required' && !customerName.trim()} aria-describedby={errorKey ? errorId : undefined}
-                  value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder={copy.field.customerPlaceholder} />
-              </div>
+              <TextInput ref={nameInputRef} label={copy.field.customerName} isRequired width="100%"
+                value={customerName} onChange={(value) => setCustomerName(value)} placeholder={copy.field.customerPlaceholder}
+                status={errorKey === 'required' && !customerName.trim() ? { type: 'error' } : undefined} />
               <QuantityStepperList
                 presets={QUICK_MENU_PRESETS}
                 quantities={menuQuantities}
@@ -231,18 +228,12 @@ export function OrdersTab({
                 onChangeQuantity={handleMenuQuantityChange}
                 onChangeCustomItem={handleCustomMenuChange}
               />
-              <div>
-                <label className="buku-label" htmlFor="order-item">{copy.field.item} *</label>
-                <input className="buku-input" id="order-item" maxLength={120} required
-                  aria-invalid={errorKey === 'required' && !item.trim()} aria-describedby={errorKey ? errorId : undefined}
-                  value={item} onChange={(e) => setItem(e.target.value)} placeholder={copy.field.itemPlaceholder} />
-              </div>
-              <div>
-                <label className="buku-label" htmlFor="order-amount">{copy.field.amount} *</label>
-                <input className="buku-input font-bold tabular-nums" id="order-amount" inputMode="decimal" required
-                  aria-invalid={errorKey === 'invalidAmount'} aria-describedby={errorKey ? errorId : undefined}
-                  value={amountRaw} onChange={(e) => setAmountRaw(e.target.value)} placeholder={copy.field.amountPlaceholder} />
-              </div>
+              <TextInput label={copy.field.item} isRequired width="100%"
+                value={item} onChange={(value) => setItem(value)} placeholder={copy.field.itemPlaceholder}
+                status={errorKey === 'required' && !item.trim() ? { type: 'error' } : undefined} />
+              <TextInput label={copy.field.amount} isRequired width="100%" inputMode="decimal"
+                value={amountRaw} onChange={(value) => setAmountRaw(value)} placeholder={copy.field.amountPlaceholder}
+                status={errorKey === 'invalidAmount' ? { type: 'error' } : undefined} />
               <fieldset>
                 <legend className="buku-label">{copy.field.paymentState}</legend>
                 <div className="grid grid-cols-2 gap-2">
@@ -263,8 +254,8 @@ export function OrdersTab({
                   onChange={(e) => setOrderDate(e.target.value)} />
               </div>
               <div className="flex flex-wrap gap-2">
-                <button type="submit" className="buku-primary grow">{copy.action.save}</button>
-                <button type="button" className="buku-secondary" onClick={closeForm}>{copy.action.cancel}</button>
+                <Button type="submit" label={copy.action.save} variant="primary" className="grow" />
+                <Button label={copy.action.cancel} variant="secondary" onClick={closeForm} />
               </div>
             </form>
           </section>
@@ -273,22 +264,13 @@ export function OrdersTab({
 
       <div className="min-w-0 space-y-6 lg:col-span-7 lg:border-l lg:border-[var(--buku-rule-line)] lg:pl-6">
         {orders.length > 0 && (
-          <section role="search" aria-labelledby="order-search-label" className="buku-ledger-card p-4">
-            <label id="order-search-label" htmlFor="order-customer-filter" className="buku-label">
-              {copy.search.label}
-            </label>
-            <div className="flex items-center gap-2">
-              <input
-                ref={searchInputRef}
-                id="order-customer-filter"
-                type="text"
-                inputMode="search"
-                autoComplete="off"
-                maxLength={80}
-                className="buku-input flex-1"
+          <section role="search" aria-label={copy.search.label} className="buku-ledger-card p-4">
+            <div className="flex items-end gap-2">
+              <TextInput ref={searchInputRef} type="search" width="100%"
+                label={copy.search.label}
                 value={searchQuery}
                 placeholder={copy.search.placeholder}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(value) => setSearchQuery(value)}
                 onKeyDown={(e) => {
                   if (e.key === 'Escape' && searchQuery) {
                     e.stopPropagation();
@@ -297,17 +279,16 @@ export function OrdersTab({
                 }}
               />
               {searchQuery.length > 0 && (
-                <button
-                  type="button"
+                <Button
+                  label={copy.search.clearAria}
+                  variant="secondary"
                   onClick={() => {
                     setSearchQuery('');
                     searchInputRef.current?.focus();
                   }}
-                  aria-label={copy.search.clearAria}
-                  className="buku-secondary min-h-12 shrink-0"
                 >
                   {copy.search.clear}
-                </button>
+                </Button>
               )}
             </div>
             <div
@@ -315,22 +296,18 @@ export function OrdersTab({
               aria-label={copy.search.scopeLabel}
               className="mt-3 grid grid-cols-2 gap-2"
             >
-              <button
-                type="button"
-                className="buku-choice"
+              <Button
+                label={copy.search.scopeDate}
+                variant={searchScope === 'date' ? 'primary' : 'secondary'}
                 aria-pressed={searchScope === 'date'}
                 onClick={() => setSearchScope('date')}
-              >
-                {copy.search.scopeDate}
-              </button>
-              <button
-                type="button"
-                className="buku-choice"
+              />
+              <Button
+                label={copy.search.scopeAll}
+                variant={searchScope === 'all' ? 'primary' : 'secondary'}
                 aria-pressed={searchScope === 'all'}
                 onClick={() => setSearchScope('all')}
-              >
-                {copy.search.scopeAll}
-              </button>
+              />
             </div>
           </section>
         )}
@@ -338,7 +315,7 @@ export function OrdersTab({
         {!isFiltering && totalOrdersForDate === 0 ? (
           <section className="buku-ledger-card p-5 sm:p-6">
             <p>{copy.empty.noOrders}</p>
-            {!isFormOpen && <button type="button" className="buku-secondary mt-3" onClick={openForm}>{copy.nav.addOrder}</button>}
+            {!isFormOpen && <Button label={copy.nav.addOrder} variant="secondary" onClick={openForm} className="mt-3" />}
           </section>
         ) : isFiltering && totalFilteredOrders === 0 ? (
           <section role="status" className="buku-ledger-card p-5 sm:p-6">
@@ -349,25 +326,21 @@ export function OrdersTab({
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {hasQuery && (
-                <button
-                  type="button"
-                  className="buku-secondary"
+                <Button
+                  label={copy.search.clear}
+                  variant="secondary"
                   onClick={() => {
                     setSearchQuery('');
                     searchInputRef.current?.focus();
                   }}
-                >
-                  {copy.search.clear}
-                </button>
+                />
               )}
               {searchScope === 'date' && hasOrdersOutsideSelectedDate && (
-                <button
-                  type="button"
-                  className="buku-primary"
+                <Button
+                  label={copy.search.searchAllAction}
+                  variant="primary"
                   onClick={() => setSearchScope('all')}
-                >
-                  {copy.search.searchAllAction}
-                </button>
+                />
               )}
             </div>
           </section>
@@ -444,7 +417,7 @@ export function OrdersTab({
                   ))}
                 </ul>
               )}
-              <p className="buku-total">{paidFooterLabel ?? takingsHeading}<strong className="buku-double-rule">{formatRmFromSen(paidFooterSen)}</strong></p>
+              <p className="buku-total">{paidFooterLabel ?? takingsHeading}<strong>{formatRmFromSen(paidFooterSen)}</strong></p>
             </section>
           </>
         )}

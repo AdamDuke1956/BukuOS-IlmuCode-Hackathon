@@ -1,3 +1,4 @@
+import { Button } from '@astryxdesign/core/Button';
 import { Github } from 'lucide-react';
 import type { CopyBundle } from '../../i18n/dictionary';
 
@@ -21,10 +22,9 @@ export function AboutSection({ copy }: AboutSectionProps) {
         <h3 id="settings-about" className="buku-heading text-lg">{about.title}</h3>
         <p className="mt-2 font-bold">{about.name}</p>
         <p className="buku-note mt-1">{about.purpose}</p>
-        <a href={REPO_URL} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold underline">
-          <Github size={18} aria-hidden="true" />
-          {about.repo}
-        </a>
+        <Button href={REPO_URL} target="_blank" rel="noreferrer" variant="ghost"
+          className="mt-3"
+          icon={<Github size={18} aria-hidden="true" />} label={about.repo} />
       </section>
     </>
   );

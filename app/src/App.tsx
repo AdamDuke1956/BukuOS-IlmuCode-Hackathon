@@ -6,6 +6,11 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { Theme } from '@astryxdesign/core/theme';
+import { InternationalizationProvider } from '@astryxdesign/core/i18n';
+import { AppShell } from '@astryxdesign/core/AppShell';
+import { Tab, TabList } from '@astryxdesign/core/TabList';
+import { Badge } from '@astryxdesign/core/Badge';
 import { AddToHomeGuide } from './components/AddToHomeGuide';
 import { ExpensesTab } from './components/ExpensesTab';
 import { Header } from './components/Header';
@@ -28,6 +33,8 @@ import {
 } from './lib/sampleData';
 import { applySettings } from './lib/settings';
 import { loadStore, saveStore } from './lib/storage';
+import { buku555Theme } from './buku-555.js';
+import { buku555SerifTheme } from './buku-555-serif.js';
 import type {
   BukuOsStore,
   Expense,
@@ -170,80 +177,79 @@ export function App() {
     },
   ];
 
+  const pageTitle = tabs.find((tab) => tab.id === activeTab)?.label ?? copy.nav.orders;
+
   function navigation(desktop: boolean) {
     const label = desktop
       ? (bm ? 'Navigasi utama' : 'Primary navigation')
       : (bm ? 'Tab mudah alih' : 'Mobile tabs');
     return (
-      <nav aria-label={label} className={desktop
-        ? 'hidden border-b border-[var(--buku-control-border)] bg-[var(--buku-cream)] lg:block'
-        : 'fixed inset-x-0 bottom-0 z-30 border-t-2 border-[var(--buku-control-border)] bg-[var(--buku-card)] pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:hidden'}>
-        <div className={desktop ? 'mx-auto flex max-w-6xl gap-2 px-5 pt-2' : 'mx-auto grid max-w-lg grid-cols-4 gap-2 px-2 pt-2'}>
-          {tabs.map((tab) => (
-            <button key={tab.id} type="button" aria-current={activeTab === tab.id ? 'page' : undefined}
-              onClick={() => setActiveTab(tab.id)}
-              className={desktop
-                ? '-mb-px flex min-h-12 items-center gap-2 rounded-t-xl border-x-2 border-t-[3px] border-[var(--buku-control-border)] bg-[var(--buku-card)] px-5 text-base font-bold hover:bg-[var(--buku-cream)] aria-[current=page]:border-t-[var(--buku-focus)] aria-[current=page]:bg-[var(--buku-paper)]'
-                : 'flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-sm font-bold hover:bg-[var(--buku-button)] aria-[current=page]:bg-[#8B261D] aria-[current=page]:text-[#FFFDF8]'}>
-              <span className="flex items-center gap-1">{tab.icon}
-                {tab.badge !== undefined && <span className="rounded-md bg-[var(--buku-warn-bg)] px-1.5 py-0.5 text-xs font-bold text-[var(--buku-warn-ink)] tabular-nums">{tab.badge}</span>}
-              </span>
-              <span>{tab.label}</span>
-            </button>
-          ))}
+      <div aria-label={label} className={desktop
+        ? 'hidden border-b border-[var(--buku-control-border)] bg-[var(--buku-cream)] px-5 py-2 lg:block'
+        : 'fixed inset-x-0 bottom-0 z-30 border-t-2 border-[var(--buku-control-border)] bg-[var(--buku-card)] pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 lg:hidden'}>
+        <div className={desktop ? 'mx-auto max-w-6xl' : 'mx-auto max-w-lg'}>
+          <TabList value={activeTab} onChange={(value) => setActiveTab(value as TabId)} layout="fill" size={desktop ? 'md' : 'sm'}>
+            {tabs.map((tab) => (
+              <Tab key={tab.id} value={tab.id} label={tab.label} icon={tab.icon}
+                isLabelHidden={!desktop && store.settings.textSize !== 'standard'}
+                endContent={tab.badge !== undefined ? <Badge label={tab.badge} /> : undefined} />
+            ))}
+          </TabList>
         </div>
-      </nav>
+      </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen flex-col pb-28 lg:pb-10">
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[var(--buku-card)] focus:px-4 focus:py-3 focus:font-bold">
-        {bm ? 'Langkau ke kandungan utama' : 'Skip to main content'}
-      </a>
-      <Header
-        language={store.language}
-        copy={copy}
-        selectedDate={selectedDate}
-        todayMyt={todayMyt}
-        hasSample={samplePresent}
-        onSelectDate={setSelectedDate}
-        onPrevDate={() => setSelectedDate((d) => shiftDateString(d, -1))}
-        onNextDate={() => setSelectedDate((d) => shiftDateString(d, 1))}
-        onGoToday={() => setSelectedDate(getMytToday())}
-        onLoadSample={handleLoadSample}
-        onClearSample={handleClearSample}
-      />
-      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
-        <span key={notice.sequence}>{notice.text}</span>
-      </div>
-      {storageError && (
-        <div role="alert" className="border-b-2 border-[var(--buku-warn-line)] bg-[var(--buku-warn-bg)] text-[var(--buku-warn-ink)]">
-          <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 font-semibold sm:px-5">
-            <AlertTriangle size={20} className="shrink-0" aria-hidden="true" />{copy.error.storage}
-          </div>
+    <InternationalizationProvider locale={bm ? 'ms' : 'en'} overrides={{ ms: { '@astryx.field.required': 'Diperlukan' } }}>
+    <Theme theme={store.settings.font === 'serif' ? buku555SerifTheme : buku555Theme} mode={store.settings.theme}>
+      <AppShell height="auto" contentPadding={0} mobileNav={false} topNav={
+        <Header
+          language={store.language}
+          copy={copy}
+          pageTitle={pageTitle}
+          selectedDate={selectedDate}
+          todayMyt={todayMyt}
+          hasSample={samplePresent}
+          onSelectDate={setSelectedDate}
+          onPrevDate={() => setSelectedDate((d) => shiftDateString(d, -1))}
+          onNextDate={() => setSelectedDate((d) => shiftDateString(d, 1))}
+          onGoToday={() => setSelectedDate(getMytToday())}
+          onToggleDemo={() => (samplePresent ? handleClearSample() : handleLoadSample())}
+        />
+      }>
+        <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+          <span key={notice.sequence}>{notice.text}</span>
         </div>
-      )}
-      {navigation(true)}
-      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-5 sm:py-6">
-        {activeTab === 'orders' && (
-          <OrdersTab language={store.language} copy={copy} selectedDate={selectedDate} todayMyt={todayMyt} orders={store.orders}
-            onAddOrder={handleAddOrder} onMarkPaid={handleMarkOrderPaid} />
+        {storageError && (
+          <div role="alert" className="border-b-2 border-[var(--buku-warn-line)] bg-[var(--buku-warn-bg)] text-[var(--buku-warn-ink)]">
+            <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 font-semibold sm:px-5">
+              <AlertTriangle size={20} className="shrink-0" aria-hidden="true" />{copy.error.storage}
+            </div>
+          </div>
         )}
-        {activeTab === 'expenses' && (
-          <ExpensesTab language={store.language} copy={copy} selectedDate={selectedDate} todayMyt={todayMyt} expenses={store.expenses}
-            onAddExpense={handleAddExpense} onDeleteExpense={handleDeleteExpense} />
-        )}
-        {activeTab === 'roi' && (
-          <RoiTab language={store.language} copy={copy} selectedDate={selectedDate} orders={store.orders} expenses={store.expenses} />
-        )}
-        {activeTab === 'settings' && (
-          <SettingsTab language={store.language} settings={store.settings} copy={copy}
-            onLanguageChange={handleToggleLanguage} onSettingsChange={handleSettingsChange} />
-        )}
-      </main>
-      <AddToHomeGuide copy={copy} />
+        {navigation(true)}
+        <div className="mx-auto w-full max-w-6xl px-3 pt-4 pb-28 sm:px-5 sm:pt-6 lg:pb-10">
+          {activeTab === 'orders' && (
+            <OrdersTab language={store.language} copy={copy} selectedDate={selectedDate} todayMyt={todayMyt} orders={store.orders}
+              onAddOrder={handleAddOrder} onMarkPaid={handleMarkOrderPaid} />
+          )}
+          {activeTab === 'expenses' && (
+            <ExpensesTab language={store.language} copy={copy} selectedDate={selectedDate} todayMyt={todayMyt} expenses={store.expenses}
+              onAddExpense={handleAddExpense} onDeleteExpense={handleDeleteExpense} />
+          )}
+          {activeTab === 'roi' && (
+            <RoiTab language={store.language} copy={copy} selectedDate={selectedDate} orders={store.orders} expenses={store.expenses} />
+          )}
+          {activeTab === 'settings' && (
+            <SettingsTab language={store.language} settings={store.settings} copy={copy}
+              onLanguageChange={handleToggleLanguage} onSettingsChange={handleSettingsChange} />
+          )}
+        </div>
+        <AddToHomeGuide copy={copy} />
+      </AppShell>
       {navigation(false)}
-    </div>
+    </Theme>
+    </InternationalizationProvider>
   );
 }
