@@ -29,6 +29,12 @@ export type TabId = 'orders' | 'expenses' | 'roi';
 
 export type RangeMode = 'today' | 'week';
 
+export type ListDateRange = 'day' | 'week' | 'month';
+
+export type OrderStatusFilter = 'all' | PaymentState;
+
+export type ExpenseCategoryFilter = 'all' | ExpenseCategory;
+
 export interface BukuOsStore {
   version: 1;
   language: Language;

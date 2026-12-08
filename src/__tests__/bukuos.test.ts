@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { COPY, QUICK_MENU_PRESETS } from '../i18n/dictionary';
 import {
   getDateWindow,
+  getFilterDates,
   getMytToday,
   isValidDateString,
   shiftDateString,
@@ -9,6 +10,8 @@ import {
 import {
   appendExpense,
   appendOrder,
+  filterExpenses,
+  filterOrders,
   markOrderPaid,
   removeExpense,
 } from '../lib/ledger';
@@ -359,5 +362,72 @@ describe('BukuOS Domain & Invariants (spec.md T1-T8)', () => {
     expect(withCustom.summaryText).toBe('Nasi Lemak Ayam, Teh Ais x2');
     expect(withCustom.totalSen).toBe(1450);
     expect(withCustom.amountRaw).toBe('14.50');
+  });
+
+  it('filters orders and expenses by date range, status/category, and search query', () => {
+    const dayDates = getFilterDates('2026-12-08', 'day');
+    expect(dayDates).toEqual(['2026-12-08']);
+    expect(getFilterDates('2026-12-08', 'week')).toHaveLength(7);
+    expect(getFilterDates('2026-12-08', 'month')).toHaveLength(31);
+
+    const orders: Order[] = [
+      {
+        id: '1',
+        customerName: 'Kak Ana',
+        item: 'Nasi Lemak Ayam',
+        amount: 7.5,
+        paymentState: 'BelumBayar',
+        date: '2026-12-08',
+      },
+      {
+        id: '2',
+        customerName: 'Abang Faiz',
+        item: 'Karipap',
+        amount: 4,
+        paymentState: 'SudahBayar',
+        date: '2026-12-05',
+      },
+    ];
+
+    expect(
+      filterOrders(orders, {
+        dates: getFilterDates('2026-12-08', 'week'),
+        statusFilter: 'BelumBayar',
+        query: 'ana',
+      }),
+    ).toHaveLength(1);
+
+    expect(
+      filterOrders(orders, {
+        dates: getFilterDates('2026-12-08', 'week'),
+        statusFilter: 'SudahBayar',
+        query: 'karipap',
+      }),
+    ).toHaveLength(1);
+
+    const expenses = [
+      {
+        id: 'e1',
+        label: 'Santan & beras',
+        category: 'BahanMasak' as const,
+        amount: 20,
+        date: '2026-12-08',
+      },
+      {
+        id: 'e2',
+        label: 'Gas masak',
+        category: 'GasUtiliti' as const,
+        amount: 12,
+        date: '2026-12-02',
+      },
+    ];
+
+    expect(
+      filterExpenses(expenses, {
+        dates: getFilterDates('2026-12-08', 'month'),
+        categoryFilter: 'GasUtiliti',
+        query: 'gas',
+      }),
+    ).toHaveLength(1);
   });
 });

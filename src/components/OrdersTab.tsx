@@ -5,7 +5,8 @@ import {
   Clock,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { formatDisplayDate, isValidDateString } from '../lib/date';
+import { formatDisplayDate, getFilterDates, isValidDateString } from '../lib/date';
+import { filterOrders } from '../lib/ledger';
 import {
   QUICK_MENU_PRESETS,
   type CopyBundle,
@@ -16,11 +17,19 @@ import {
   computePresetSelection,
   formatRm,
   formatRmFromSen,
+  toSen,
   validateOrderInput,
   type CustomQuantityItem,
   type ValidationErrorKey,
 } from '../lib/money';
-import type { Language, Order, PaymentState } from '../types';
+import type {
+  Language,
+  ListDateRange,
+  Order,
+  OrderStatusFilter,
+  PaymentState,
+} from '../types';
+import { ListFilterBar } from './ListFilterBar';
 import { QuantityStepperList } from './QuantityStepperList';
 
 const EMPTY_CUSTOM_ITEM: CustomQuantityItem = { name: '', unitPriceRaw: '', qty: 0 };
@@ -52,6 +61,9 @@ export function OrdersTab({
   const [orderDate, setOrderDate] = useState(selectedDate);
   const [menuQuantities, setMenuQuantities] = useState<Record<string, number>>({});
   const [customMenuItem, setCustomMenuItem] = useState<CustomQuantityItem>(EMPTY_CUSTOM_ITEM);
+  const [dateRange, setDateRange] = useState<ListDateRange>('day');
+  const [statusFilter, setStatusFilter] = useState<OrderStatusFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [errorKey, setErrorKey] = useState<ValidationErrorKey | null>(null);
 
   const nameInputRef = useRef<HTMLInputElement | null>(null);
@@ -82,11 +94,34 @@ export function OrdersTab({
   }, [isFormOpen]);
 
   const summary = computeDailyOrderSummary(orders, selectedDate);
-  const totalOrdersForDate = summary.pendingCount + summary.paidCount;
   const takingsHeading =
     selectedDate === todayMyt
       ? copy.summary.takingsLabel
       : `${copy.summary.takingsForDatePrefix} (${formatDisplayDate(selectedDate, language)})`;
+
+  const filterDates = getFilterDates(selectedDate, dateRange);
+  const filteredOrders = filterOrders(orders, {
+    dates: filterDates,
+    statusFilter,
+    query: searchQuery,
+  });
+  const unpaidFiltered = filteredOrders.filter(
+    (order) => order.paymentState === 'BelumBayar',
+  );
+  const paidFiltered = filteredOrders.filter(
+    (order) => order.paymentState === 'SudahBayar',
+  );
+  const paidFilteredSen = paidFiltered.reduce(
+    (sum, order) => sum + toSen(order.amount),
+    0,
+  );
+  const hasActiveFilter =
+    dateRange !== 'day' || statusFilter !== 'all' || searchQuery.trim().length > 0;
+  const resetFilters = () => {
+    setDateRange('day');
+    setStatusFilter('all');
+    setSearchQuery('');
+  };
 
   const openForm = () => {
     setOrderDate(selectedDate);
@@ -252,68 +287,118 @@ export function OrdersTab({
         )}
       </div>
 
-      <div className="min-w-0 space-y-6 lg:col-span-7 lg:border-l lg:border-[#DFD3BE] lg:pl-6">
-        {totalOrdersForDate === 0 ? (
+      <div className="min-w-0 space-y-5 lg:col-span-7 lg:border-l lg:border-[#DFD3BE] lg:pl-6">
+        {(orders.length > 0 || hasActiveFilter) && (
+          <ListFilterBar
+            copy={copy}
+            searchPlaceholder={copy.filter.searchOrdersPlaceholder}
+            query={searchQuery}
+            onQueryChange={setSearchQuery}
+            dateRange={dateRange}
+            onDateRangeChange={setDateRange}
+            secondaryValue={statusFilter}
+            secondaryOptions={[
+              { id: 'all', label: copy.filter.statusAll },
+              { id: 'BelumBayar', label: copy.filter.statusUnpaid },
+              { id: 'SudahBayar', label: copy.filter.statusPaid },
+            ]}
+            onSecondaryChange={setStatusFilter}
+            searchLabel={copy.filter.searchOrdersPlaceholder}
+            dateGroupLabel={language === 'BM' ? 'Julat tarikh pesanan' : 'Order date range'}
+            secondaryGroupLabel={language === 'BM' ? 'Status bayaran' : 'Payment status filter'}
+          />
+        )}
+
+        {orders.length === 0 ? (
           <section className="buku-ledger-card p-5 sm:p-6">
             <p>{copy.empty.noOrders}</p>
             {!isFormOpen && <button type="button" className="buku-secondary mt-3" onClick={openForm}>{copy.nav.addOrder}</button>}
           </section>
+        ) : filteredOrders.length === 0 ? (
+          <section className="buku-ledger-card p-5 sm:p-6">
+            <p>{hasActiveFilter ? copy.filter.noMatches : copy.empty.noOrders}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {hasActiveFilter && (
+                <button type="button" className="buku-secondary" onClick={resetFilters}>
+                  {copy.filter.resetFilters}
+                </button>
+              )}
+              {!isFormOpen && !hasActiveFilter && (
+                <button type="button" className="buku-secondary" onClick={openForm}>
+                  {copy.nav.addOrder}
+                </button>
+              )}
+            </div>
+          </section>
         ) : (
           <>
-            <section aria-labelledby="unpaid-list-heading" className="buku-ledger-card">
-              <h2 id="unpaid-list-heading" className="buku-heading border-b border-[#DFD3BE] p-4 text-[#9A3412]">
-                {copy.summary.pendingLabel} ({summary.pendingCount})
-              </h2>
-              {summary.unpaidOrders.length === 0 ? (
-                <p className="p-4 text-[#14532D]">{copy.empty.allPaid}</p>
-              ) : (
-                <ul className="buku-ruled-list">
-                  {summary.unpaidOrders.map((order) => (
-                    <li key={order.id} className="border-l-4 border-l-[#B45309] p-4">
-                      <div className="flex items-start justify-between gap-3">
+            {statusFilter !== 'SudahBayar' && (
+              <section aria-labelledby="unpaid-list-heading" className="buku-ledger-card">
+                <h2 id="unpaid-list-heading" className="buku-heading border-b border-[#DFD3BE] p-4 text-[#9A3412]">
+                  {copy.summary.pendingLabel} ({unpaidFiltered.length})
+                </h2>
+                {unpaidFiltered.length === 0 ? (
+                  <p className="p-4 text-[#14532D]">{copy.empty.allPaid}</p>
+                ) : (
+                  <ul className="buku-ruled-list">
+                    {unpaidFiltered.map((order) => (
+                      <li key={order.id} className="border-l-4 border-l-[#B45309] p-4">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="text-lg font-bold">{order.customerName}</p>
+                            <p className="text-[#3F352E]">{order.item}</p>
+                            {dateRange !== 'day' && (
+                              <p className="mt-0.5 text-sm text-[#4E433B]">{formatDisplayDate(order.date, language)}</p>
+                            )}
+                          </div>
+                          <div className="text-right">
+                            <p className="text-xl font-bold tabular-nums">{formatRm(order.amount)}</p>
+                            <span className={unpaidStamp}>{copy.summary.pendingLabel}</span>
+                          </div>
+                        </div>
+                        <div className="mt-3 text-right">
+                          <button type="button" onClick={() => onMarkPaid(order.id)}
+                            aria-label={`${copy.action.markPaid}: ${order.customerName}, ${formatRm(order.amount)}`}
+                            className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#166534] px-4 text-base font-bold text-white hover:bg-[#14532D] sm:w-auto">
+                            {copy.action.markPaid}
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
+            {statusFilter !== 'BelumBayar' && (
+              <section aria-labelledby="paid-list-heading" className="buku-ledger-card">
+                <div className="border-b border-[#DFD3BE] p-4">
+                  <h2 id="paid-list-heading" className="buku-heading text-[#14532D]">
+                    {copy.summary.paidLabel} ({paidFiltered.length})
+                  </h2>
+                  <p className="buku-note mt-1">{copy.summary.reconcileHint}</p>
+                </div>
+                {paidFiltered.length === 0 ? <p className="p-4">{copy.empty.noPaidYet}</p> : (
+                  <ul className="buku-ruled-list">
+                    {paidFiltered.map((order) => (
+                      <li key={order.id} className="flex items-center justify-between gap-3 px-4 py-3">
                         <div className="min-w-0">
-                          <p className="text-lg font-bold">{order.customerName}</p>
-                          <p className="text-[#3F352E]">{order.item}</p>
+                          <p className="font-bold">{order.customerName}</p>
+                          <p>{order.item}</p>
+                          {dateRange !== 'day' && (
+                            <p className="mt-0.5 text-sm text-[#4E433B]">{formatDisplayDate(order.date, language)}</p>
+                          )}
                         </div>
                         <div className="text-right">
-                          <p className="text-xl font-bold tabular-nums">{formatRm(order.amount)}</p>
-                          <span className={unpaidStamp}>{copy.summary.pendingLabel}</span>
+                          <p className="text-lg font-bold text-[#14532D] tabular-nums">{formatRm(order.amount)}</p>
+                          <span className={paidStamp}>{copy.summary.paidLabel}</span>
                         </div>
-                      </div>
-                      <div className="mt-3 text-right">
-                        <button type="button" onClick={() => onMarkPaid(order.id)}
-                          aria-label={`${copy.action.markPaid}: ${order.customerName}, ${formatRm(order.amount)}`}
-                          className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#166534] px-4 text-base font-bold text-white hover:bg-[#14532D] sm:w-auto">
-                          {copy.action.markPaid}
-                        </button>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-            <section aria-labelledby="paid-list-heading" className="buku-ledger-card">
-              <div className="border-b border-[#DFD3BE] p-4">
-                <h2 id="paid-list-heading" className="buku-heading text-[#14532D]">
-                  {copy.summary.paidLabel} ({summary.paidCount})
-                </h2>
-                <p className="buku-note mt-1">{copy.summary.reconcileHint}</p>
-              </div>
-              {summary.paidOrders.length === 0 ? <p className="p-4">{copy.empty.noPaidYet}</p> : (
-                <ul className="buku-ruled-list">
-                  {summary.paidOrders.map((order) => (
-                    <li key={order.id} className="flex items-center justify-between gap-3 px-4 py-3">
-                      <div className="min-w-0"><p className="font-bold">{order.customerName}</p><p>{order.item}</p></div>
-                      <div className="text-right">
-                        <p className="text-lg font-bold text-[#14532D] tabular-nums">{formatRm(order.amount)}</p>
-                        <span className={paidStamp}>{copy.summary.paidLabel}</span>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <p className="buku-total">{takingsHeading}<strong className="buku-double-rule">{formatRmFromSen(summary.hasilHariIniSen)}</strong></p>
-            </section>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <p className="buku-total">{dateRange === 'day' ? takingsHeading : copy.summary.paidLabel}<strong className="buku-double-rule">{formatRmFromSen(paidFilteredSen)}</strong></p>
+              </section>
+            )}
           </>
         )}
       </div>
