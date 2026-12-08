@@ -5,6 +5,7 @@ import { AccessibilitySection } from './AccessibilitySection';
 import { AppearanceSection } from './AppearanceSection';
 import { DataSection } from './DataSection';
 import { DisplayMotionSection } from './DisplayMotionSection';
+import { InstallSection } from './InstallSection';
 import { LanguageSection } from './LanguageSection';
 
 interface SettingsTabProps {
@@ -34,6 +35,7 @@ export function SettingsTab({
       <AccessibilitySection settings={settings} copy={copy} onChange={onSettingsChange} />
       <DataSection copy={copy} store={store} onImportStore={onImportStore} />
       <AboutSection copy={copy} />
+      <InstallSection copy={copy} />
     </section>
   );
 }
