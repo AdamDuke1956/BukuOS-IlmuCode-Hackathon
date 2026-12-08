@@ -1,4 +1,4 @@
-import { Button } from '@astryxdesign/core/Button';
+import { Switch } from '@astryxdesign/core/Switch';
 import type { CopyBundle } from '../../i18n/dictionary';
 import type { Settings } from '../../types';
 
@@ -14,19 +14,23 @@ export function DisplayMotionSection({ settings, copy, onChange }: DisplayMotion
   return (
     <section className="buku-ledger-card p-4" aria-labelledby="settings-display-motion">
       <h3 id="settings-display-motion" className="buku-heading text-lg">{labels.title}</h3>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Button label={labels.reduceMotion} variant={settings.reduceMotion ? 'primary' : 'secondary'}
-          aria-pressed={settings.reduceMotion}
-          onClick={() => onChange({ reduceMotion: !settings.reduceMotion })} />
-        <Button label={labels.highContrast} variant={settings.highContrast ? 'primary' : 'secondary'}
-          aria-pressed={settings.highContrast}
-          onClick={() => onChange({ highContrast: !settings.highContrast })} />
-        <Button label={labels.underlineLinks} variant={settings.underlineLinks ? 'primary' : 'secondary'}
-          aria-pressed={settings.underlineLinks}
-          onClick={() => onChange({ underlineLinks: !settings.underlineLinks })} />
-        <Button label={labels.textSpacing} variant={settings.textSpacing ? 'primary' : 'secondary'}
-          aria-pressed={settings.textSpacing}
-          onClick={() => onChange({ textSpacing: !settings.textSpacing })} />
+      <div className="mt-3 space-y-4">
+        <Switch label={labels.highContrast} description={labels.highContrastHint}
+          value={settings.highContrast}
+          onChange={(checked) => onChange({ highContrast: checked })}
+          labelPosition="start" labelSpacing="spread" width="100%" />
+        <Switch label={labels.reduceMotion} description={labels.reduceMotionHint}
+          value={settings.reduceMotion}
+          onChange={(checked) => onChange({ reduceMotion: checked })}
+          labelPosition="start" labelSpacing="spread" width="100%" />
+        <Switch label={labels.underlineLinks} description={labels.underlineLinksHint}
+          value={settings.underlineLinks}
+          onChange={(checked) => onChange({ underlineLinks: checked })}
+          labelPosition="start" labelSpacing="spread" width="100%" />
+        <Switch label={labels.textSpacing} description={labels.textSpacingHint}
+          value={settings.textSpacing}
+          onChange={(checked) => onChange({ textSpacing: checked })}
+          labelPosition="start" labelSpacing="spread" width="100%" />
       </div>
     </section>
   );
