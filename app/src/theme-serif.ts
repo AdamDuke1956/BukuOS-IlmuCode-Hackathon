@@ -21,6 +21,8 @@ export const bukuSerifTheme = defineTheme({
     '--color-text-secondary': ['#3f352e', '#c6b6a6'],
     '--color-border-control': ['#85735b', '#6b5b4f'],
     '--color-border-emphasized': ['#cbbca3', '#4a3f38'],
+    '--color-error': ['#991b1b', '#b91c1c'],
+    '--color-on-error': ['#fffdf8', '#fffdf8'],
     '--font-family-body': [
       'Georgia, "Times New Roman", Times, serif',
       'Georgia, "Times New Roman", Times, serif',
