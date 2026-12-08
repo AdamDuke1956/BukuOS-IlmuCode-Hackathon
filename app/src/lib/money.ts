@@ -190,6 +190,62 @@ export function computeDailyOrderSummary(
   };
 }
 
+export type OrderFilterScope = 'date' | 'all';
+
+export interface FilteredOrdersResult {
+  unpaidOrders: Order[];
+  paidOrders: Order[];
+  unpaidSen: number;
+  paidSen: number;
+}
+
+function normalizeSearchText(value: string): string {
+  return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+}
+
+export function filterOrdersByCustomer(
+  orders: Order[],
+  options: {
+    selectedDate: string;
+    query: string;
+    scope?: OrderFilterScope;
+  },
+): FilteredOrdersResult {
+  const scope = options.scope ?? 'date';
+  const needle = normalizeSearchText(options.query);
+
+  const scoped =
+    scope === 'date'
+      ? orders.filter((order) => order.date === options.selectedDate)
+      : [...orders].sort((a, b) => b.date.localeCompare(a.date));
+
+  const unpaidOrders: Order[] = [];
+  const paidOrders: Order[] = [];
+  let unpaidSen = 0;
+  let paidSen = 0;
+
+  for (const order of scoped) {
+    if (needle && !normalizeSearchText(order.customerName).includes(needle)) {
+      continue;
+    }
+    const orderSen = toSen(order.amount);
+    if (order.paymentState === 'SudahBayar') {
+      paidSen += orderSen;
+      paidOrders.push(order);
+    } else {
+      unpaidSen += orderSen;
+      unpaidOrders.push(order);
+    }
+  }
+
+  return {
+    unpaidOrders,
+    paidOrders,
+    unpaidSen,
+    paidSen,
+  };
+}
+
 export type RoiStatus = 'calculated' | 'zero_cost_positive' | 'zero_activity';
 
 export interface CategoryCostBreakdownItem {
