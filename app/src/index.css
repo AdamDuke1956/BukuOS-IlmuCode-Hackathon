@@ -4,6 +4,7 @@
 @import "@astryxdesign/core/reset.css";
 @import "@astryxdesign/core/astryx.css";
 @import "./buku-555.css";
+@import "./buku-555-serif.css";
 @import "@astryxdesign/theme-chocolate/fonts.css";
 
 :root {
@@ -88,7 +89,31 @@
 [data-textsize="large"] { font-size: 115%; }
 [data-textsize="xlarge"] { font-size: 130%; }
 
-[data-font="serif"] body { font-family: Georgia, "Times New Roman", serif; }
+[data-font="serif"] {
+  --font-family-body: Georgia, "Times New Roman", Times, serif;
+}
+
+/* Font preference is app-wide: every surface follows the one choice. */
+[data-font="sans"] body,
+[data-font="sans"] body * {
+  font-family: "Albert Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+[data-font="serif"] body,
+[data-font="serif"] body * {
+  font-family: Georgia, "Times New Roman", Times, serif !important;
+}
+
+[data-links="underline"] a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[data-textspacing="relaxed"] body {
+  letter-spacing: 0.06em;
+  word-spacing: 0.1em;
+  line-height: 1.6;
+}
 
 [data-motion="reduce"] *,
 [data-motion="reduce"] *::before,
@@ -128,13 +153,13 @@ body {
   margin: 0;
   background: var(--buku-paper);
   color: var(--buku-ink);
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-family-body);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
 @layer components {
-  .buku-serif { font-family: Georgia, "Times New Roman", serif; }
+  .buku-serif { font-family: var(--font-family-heading); }
   .buku-cover {
     position: relative;
     background: var(--buku-maroon);
@@ -159,7 +184,7 @@ body {
   .buku-ruled-list > * + * { border-top: 1px solid var(--buku-rule-line); }
   .buku-total { @apply flex flex-wrap items-baseline justify-between gap-2 border-t px-4 py-3 font-bold; border-color: var(--buku-rule-line); }
   .buku-stamp { @apply inline-flex items-center gap-1 rounded border px-2 py-0.5 text-sm font-bold; }
-  .buku-heading { @apply text-xl font-bold sm:text-2xl; font-family: Georgia, "Times New Roman", serif; }
+  .buku-heading { @apply text-xl font-bold sm:text-2xl; font-family: var(--font-family-heading); }
   .buku-figure { @apply my-2 inline-block pb-1.5 text-4xl font-extrabold tabular-nums sm:text-[2.75rem]; }
   .buku-note { @apply text-base leading-normal; color: var(--buku-ink-muted); }
   .buku-input {
