@@ -1,4 +1,5 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
 import type { CopyBundle } from '../i18n/dictionary';
 import { formatDisplayDate } from '../lib/date';
 import type { Language } from '../types';
@@ -6,6 +7,7 @@ import type { Language } from '../types';
 interface HeaderProps {
   language: Language;
   copy: CopyBundle;
+  pageTitle: string;
   selectedDate: string;
   todayMyt: string;
   hasSample: boolean;
@@ -13,13 +15,13 @@ interface HeaderProps {
   onPrevDate: () => void;
   onNextDate: () => void;
   onGoToday: () => void;
-  onLoadSample: () => void;
-  onClearSample: () => void;
+  onToggleDemo: () => void;
 }
 
 export function Header({
   language,
   copy,
+  pageTitle,
   selectedDate,
   todayMyt,
   hasSample,
@@ -27,30 +29,42 @@ export function Header({
   onPrevDate,
   onNextDate,
   onGoToday,
-  onLoadSample,
-  onClearSample,
+  onToggleDemo,
 }: HeaderProps) {
   const isToday = selectedDate === todayMyt;
+  const [dateOpen, setDateOpen] = useState(false);
+  const displayDate = formatDisplayDate(selectedDate, language);
 
-  const utilityButton = 'min-h-11 rounded-lg border border-[#F8E7D8] bg-[#6E1D16] px-3 text-base font-semibold hover:bg-[#5E1610]';
   const dayButton = 'grid size-11 shrink-0 place-items-center rounded-lg bg-[#FFFDF8] text-[#1F1A17] hover:bg-[#F3EAD8]';
 
   return (
     <header className="buku-cover">
       <div className="mx-auto max-w-6xl px-3 py-3 sm:px-5 sm:py-4">
-        <div className="grid grid-cols-1 items-center gap-x-2 gap-y-1">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-3">
             <span aria-hidden="true" className="buku-serif grid size-11 shrink-0 place-items-center rounded-md border-[3px] border-double border-[#8B261D] bg-[#FFFDF8] text-lg font-bold text-[#8B261D] outline outline-[#FFFDF8]">555</span>
-            <div className="flex flex-wrap items-baseline gap-x-3">
-              <h1 className="buku-serif text-2xl leading-tight font-bold text-[var(--buku-on-maroon)] sm:text-3xl">{copy.brand.title}</h1>
-              <span className="text-sm font-semibold text-[#FDE68A]">{copy.brand.subtitle}</span>
-            </div>
+            <p className="buku-serif text-xl leading-tight font-bold text-[var(--buku-on-maroon)] sm:text-2xl">{copy.brand.title}</p>
           </div>
-          <p className="text-sm leading-snug text-[#F8E7D8] sm:pl-14 sm:text-base">{copy.brand.privacyNote}</p>
+          <button type="button" aria-pressed={hasSample} onClick={onToggleDemo}
+            className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-bold text-[#1F1A17] ${hasSample ? 'bg-[#FDE68A]' : 'bg-[#FFFDF8] hover:bg-[#F3EAD8]'}`}>
+            {hasSample && <Check size={16} aria-hidden="true" />}
+            {copy.header.demo}
+          </button>
+        </div>
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <h1 className="buku-serif min-w-0 flex-1 text-2xl leading-tight font-bold text-[var(--buku-on-maroon)] sm:text-3xl">{pageTitle}</h1>
+          <button type="button" aria-expanded={dateOpen} aria-controls="header-date-picker"
+            aria-label={`${copy.header.dateLabel}: ${displayDate}`}
+            onClick={() => setDateOpen((open) => !open)}
+            className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-bold text-[#1F1A17] ${dateOpen ? 'bg-[#FDE68A]' : 'bg-[#FFFDF8] hover:bg-[#F3EAD8]'}`}>
+            <Calendar size={16} aria-hidden="true" />
+            {displayDate}
+          </button>
         </div>
 
-        <div className="mt-3 flex flex-col gap-2 border-t border-[#B15F52] pt-3 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
+        {dateOpen && (
+          <div id="header-date-picker" className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#B15F52] pt-3">
+            <time dateTime={selectedDate} className="mr-auto text-sm font-semibold text-[#F8E7D8]">{displayDate}</time>
             <button type="button" className={dayButton} onClick={onPrevDate} aria-label={copy.header.prevDay}>
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
@@ -65,12 +79,7 @@ export function Header({
             <button type="button" disabled={isToday} onClick={onGoToday}
               className="min-h-11 rounded-lg border border-[#FDE68A] bg-[#FDE68A] px-2.5 text-sm font-bold text-[#1F1A17] disabled:border-[#F8E7D8] disabled:bg-[#6E1D16] disabled:text-[#F8E7D8]">{copy.header.goToday}</button>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <time dateTime={selectedDate} className="mr-auto text-sm font-semibold text-[#F8E7D8] md:mr-3">{formatDisplayDate(selectedDate, language)}</time>
-            <button type="button" className={utilityButton} onClick={onLoadSample}>{copy.header.loadSample}</button>
-            {hasSample && <button type="button" className={utilityButton} onClick={onClearSample}>{copy.header.clearSample}</button>}
-          </div>
-        </div>
+        )}
       </div>
     </header>
   );

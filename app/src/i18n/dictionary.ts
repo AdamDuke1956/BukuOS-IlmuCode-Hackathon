@@ -102,9 +102,7 @@ export const QUICK_COST_PRESETS: QuickCostPreset[] = [
 export const COPY = {
   BM: {
     brand: {
-      title: 'BukuOS',
-      subtitle: 'Buku 555 Digital',
-      privacyNote: 'Simpan dalam telefon sahaja (tiada akaun bank / nombor telefon)',
+      title: 'Buku555 Digital',
     },
     nav: {
       today: 'Hari Ini',
@@ -119,8 +117,7 @@ export const COPY = {
       prevDay: 'Hari sebelum',
       nextDay: 'Hari berikut',
       goToday: 'Hari Ini',
-      loadSample: 'Muat Contoh',
-      clearSample: 'Padam Contoh',
+      demo: 'Demo',
     },
     summary: {
       takingsLabel: 'Duit Masuk Hari Ini',
@@ -291,9 +288,7 @@ export const COPY = {
   },
   EN: {
     brand: {
-      title: 'BukuOS',
-      subtitle: 'Digital Buku 555',
-      privacyNote: 'Saved on your phone only (no bank account or phone number)',
+      title: 'Buku555 Digital',
     },
     nav: {
       today: 'Today',
@@ -308,8 +303,7 @@ export const COPY = {
       prevDay: 'Previous day',
       nextDay: 'Next day',
       goToday: 'Today',
-      loadSample: 'Load Sample',
-      clearSample: 'Clear Sample',
+      demo: 'Demo',
     },
     summary: {
       takingsLabel: 'Money In Today',

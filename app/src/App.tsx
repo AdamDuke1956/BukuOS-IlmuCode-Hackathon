@@ -176,6 +176,8 @@ export function App() {
     },
   ];
 
+  const pageTitle = tabs.find((tab) => tab.id === activeTab)?.label ?? copy.nav.orders;
+
   function navigation(desktop: boolean) {
     const label = desktop
       ? (bm ? 'Navigasi utama' : 'Primary navigation')
@@ -204,6 +206,7 @@ export function App() {
         <Header
           language={store.language}
           copy={copy}
+          pageTitle={pageTitle}
           selectedDate={selectedDate}
           todayMyt={todayMyt}
           hasSample={samplePresent}
@@ -211,8 +214,7 @@ export function App() {
           onPrevDate={() => setSelectedDate((d) => shiftDateString(d, -1))}
           onNextDate={() => setSelectedDate((d) => shiftDateString(d, 1))}
           onGoToday={() => setSelectedDate(getMytToday())}
-          onLoadSample={handleLoadSample}
-          onClearSample={handleClearSample}
+          onToggleDemo={() => (samplePresent ? handleClearSample() : handleLoadSample())}
         />
       }>
         <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
