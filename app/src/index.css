@@ -3,7 +3,8 @@
 @import "tailwindcss";
 @import "@astryxdesign/core/reset.css";
 @import "@astryxdesign/core/astryx.css";
-@import "@astryxdesign/theme-chocolate/theme.css";
+@import "./buku-555.css";
+@import "@astryxdesign/theme-chocolate/fonts.css";
 
 :root {
   color-scheme: light;

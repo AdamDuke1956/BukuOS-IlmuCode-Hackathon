@@ -42,7 +42,7 @@ export function Header({
           <div className="flex min-w-0 items-center gap-3">
             <span aria-hidden="true" className="buku-serif grid size-11 shrink-0 place-items-center rounded-md border-[3px] border-double border-[#8B261D] bg-[#FFFDF8] text-lg font-bold text-[#8B261D] outline outline-[#FFFDF8]">555</span>
             <div className="flex flex-wrap items-baseline gap-x-3">
-              <h1 className="buku-serif text-2xl leading-tight font-bold sm:text-3xl">{copy.brand.title}</h1>
+              <h1 className="buku-serif text-2xl leading-tight font-bold text-[var(--buku-on-maroon)] sm:text-3xl">{copy.brand.title}</h1>
               <span className="text-sm font-semibold text-[#FDE68A]">{copy.brand.subtitle}</span>
             </div>
           </div>
