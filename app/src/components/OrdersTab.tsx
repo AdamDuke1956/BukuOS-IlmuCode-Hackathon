@@ -197,7 +197,7 @@ export function OrdersTab({
             <h2 id="hasil-heading" className="buku-heading">{takingsHeading}</h2>
             <span className={paidStamp}><CheckCircle2 size={15} aria-hidden="true" />{summary.paidCount} {copy.summary.paidLabel}</span>
           </div>
-          <p className="buku-figure buku-double-rule">{formatRmFromSen(summary.hasilHariIniSen)}</p>
+          <p className="buku-figure">{formatRmFromSen(summary.hasilHariIniSen)}</p>
           <p className="buku-note">{copy.summary.takingsNote}</p>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--buku-rule-line)] pt-3">
             <span className={unpaidStamp}><Clock size={15} aria-hidden="true" />{copy.summary.pendingLabel} ({summary.pendingCount})</span>
@@ -417,7 +417,7 @@ export function OrdersTab({
                   ))}
                 </ul>
               )}
-              <p className="buku-total">{paidFooterLabel ?? takingsHeading}<strong className="buku-double-rule">{formatRmFromSen(paidFooterSen)}</strong></p>
+              <p className="buku-total">{paidFooterLabel ?? takingsHeading}<strong>{formatRmFromSen(paidFooterSen)}</strong></p>
             </section>
           </>
         )}

@@ -155,7 +155,7 @@ export function ExpensesTab({
       <div className="min-w-0 space-y-4 lg:col-span-5">
         <section aria-labelledby="daily-cost-heading" className="buku-ledger-card p-4 sm:p-6">
           <h2 className="buku-heading" id="daily-cost-heading">{dailyTotalHeading}</h2>
-          <p className="buku-figure buku-double-rule text-[var(--buku-danger-ink)]">{formatRmFromSen(dailyTotalSen)}</p>
+          <p className="buku-figure text-[var(--buku-danger-ink)]">{formatRmFromSen(dailyTotalSen)}</p>
           <p className="buku-note">{copy.expenses.dailyTotalNote}</p>
         </section>
 
@@ -239,7 +239,7 @@ export function ExpensesTab({
               })}
             </ul>
           )}
-          <p className="buku-total">{dailyTotalHeading}<strong className="buku-double-rule text-[var(--buku-danger-ink)]">{formatRmFromSen(dailyTotalSen)}</strong></p>
+          <p className="buku-total">{dailyTotalHeading}<strong className="text-[var(--buku-danger-ink)]">{formatRmFromSen(dailyTotalSen)}</strong></p>
         </section>
       </div>
     </div>

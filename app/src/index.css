@@ -140,7 +140,7 @@ body {
     background: var(--buku-maroon);
     color: var(--buku-on-maroon);
     border-left: 6px solid var(--buku-maroon-dark);
-    border-bottom: 4px double var(--buku-maroon-dark);
+    border-bottom: 1px solid var(--buku-maroon-dark);
   }
   .buku-cover::before {
     content: "";
@@ -156,7 +156,6 @@ body {
     border: 1px solid var(--buku-border);
     background: var(--buku-card);
   }
-  .buku-double-rule { border-bottom: 3px double var(--buku-vermilion); }
   .buku-ruled-list > * + * { border-top: 1px solid var(--buku-rule-line); }
   .buku-total { @apply flex flex-wrap items-baseline justify-between gap-2 border-t px-4 py-3 font-bold; border-color: var(--buku-rule-line); }
   .buku-stamp { @apply inline-flex items-center gap-1 rounded border px-2 py-0.5 text-sm font-bold; }

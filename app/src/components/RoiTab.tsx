@@ -94,7 +94,7 @@ export function RoiTab({
             {copy.roi.netProfit}
           </h2>
           <p
-            className={`buku-figure buku-double-rule ${
+            className={`buku-figure ${
               isProfitNonNegative
                 ? 'text-[var(--buku-ok-ink)]'
                 : 'text-[var(--buku-danger-ink)]'
