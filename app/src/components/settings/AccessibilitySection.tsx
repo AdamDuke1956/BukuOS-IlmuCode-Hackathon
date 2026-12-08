@@ -41,12 +41,6 @@ export function AccessibilitySection({ settings, copy, onChange }: Accessibility
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2">
-        <Button label={labels.reduceMotion} variant={settings.reduceMotion ? 'primary' : 'secondary'}
-          aria-pressed={settings.reduceMotion}
-          onClick={() => onChange({ reduceMotion: !settings.reduceMotion })} />
-        <Button label={labels.highContrast} variant={settings.highContrast ? 'primary' : 'secondary'}
-          aria-pressed={settings.highContrast}
-          onClick={() => onChange({ highContrast: !settings.highContrast })} />
         <Button label={labels.reset} variant="secondary" onClick={() => onChange(DEFAULT_SETTINGS)} />
       </div>
     </section>

@@ -34,6 +34,7 @@ import {
 import { applySettings } from './lib/settings';
 import { loadStore, saveStore } from './lib/storage';
 import { buku555Theme } from './buku-555.js';
+import { buku555SerifTheme } from './buku-555-serif.js';
 import type {
   BukuOsStore,
   Expense,
@@ -201,7 +202,7 @@ export function App() {
 
   return (
     <InternationalizationProvider locale={bm ? 'ms' : 'en'} overrides={{ ms: { '@astryx.field.required': 'Diperlukan' } }}>
-    <Theme theme={buku555Theme} mode={store.settings.theme}>
+    <Theme theme={store.settings.font === 'serif' ? buku555SerifTheme : buku555Theme} mode={store.settings.theme}>
       <AppShell height="auto" contentPadding={0} mobileNav={false} topNav={
         <Header
           language={store.language}

@@ -6,6 +6,8 @@ export const DEFAULT_SETTINGS: Settings = {
   font: 'sans',
   reduceMotion: false,
   highContrast: false,
+  underlineLinks: false,
+  textSpacing: false,
 };
 
 const THEMES: ThemeMode[] = ['system', 'light', 'dark'];
@@ -35,6 +37,14 @@ export function sanitizeSettings(raw: unknown): Settings {
       typeof rec.highContrast === 'boolean'
         ? rec.highContrast
         : DEFAULT_SETTINGS.highContrast,
+    underlineLinks:
+      typeof rec.underlineLinks === 'boolean'
+        ? rec.underlineLinks
+        : DEFAULT_SETTINGS.underlineLinks,
+    textSpacing:
+      typeof rec.textSpacing === 'boolean'
+        ? rec.textSpacing
+        : DEFAULT_SETTINGS.textSpacing,
   };
 }
 
@@ -46,4 +56,6 @@ export function applySettings(settings: Settings): void {
   root.dataset.font = settings.font;
   root.dataset.motion = settings.reduceMotion ? 'reduce' : 'full';
   root.dataset.contrast = settings.highContrast ? 'high' : 'normal';
+  root.dataset.links = settings.underlineLinks ? 'underline' : 'plain';
+  root.dataset.textspacing = settings.textSpacing ? 'relaxed' : 'normal';
 }

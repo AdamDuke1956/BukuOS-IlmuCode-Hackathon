@@ -19,5 +19,9 @@ export const bukuTheme = defineTheme({
     '--color-text-secondary': ['#3f352e', '#c6b6a6'],
     '--color-border-control': ['#85735b', '#6b5b4f'],
     '--color-border-emphasized': ['#cbbca3', '#4a3f38'],
+    '--font-family-heading': [
+      '"Albert Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      '"Albert Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+    ],
   },
 });

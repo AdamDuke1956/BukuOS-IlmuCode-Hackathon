@@ -381,6 +381,8 @@ describe('Settings contract (SET-00)', () => {
         font: 'comic',
         reduceMotion: 'yes',
         highContrast: 1,
+        underlineLinks: 'yes',
+        textSpacing: 1,
       }),
     ).toEqual(DEFAULT_SETTINGS);
     expect(sanitizeSettings(null)).toEqual(DEFAULT_SETTINGS);
@@ -391,6 +393,8 @@ describe('Settings contract (SET-00)', () => {
       font: 'serif' as const,
       reduceMotion: true,
       highContrast: true,
+      underlineLinks: true,
+      textSpacing: true,
     };
     expect(sanitizeSettings(picked)).toEqual(picked);
 

@@ -254,9 +254,14 @@ export const COPY = {
         font: 'Jenis Huruf',
         sans: 'Moden',
         serif: 'Buku',
+        reset: 'Set Semula',
+      },
+      displayMotion: {
+        title: 'Paparan & Gerakan',
         reduceMotion: 'Kurangkan Gerakan',
         highContrast: 'Kontras Tinggi',
-        reset: 'Set Semula',
+        underlineLinks: 'Garis Bawah Pautan',
+        textSpacing: 'Jarak Teks Lebih',
       },
       data: {
         title: 'Import & Eksport Data',
@@ -439,9 +444,14 @@ export const COPY = {
         font: 'Font',
         sans: 'Modern',
         serif: 'Book',
+        reset: 'Reset',
+      },
+      displayMotion: {
+        title: 'Display & Motion',
         reduceMotion: 'Reduce Motion',
         highContrast: 'High Contrast',
-        reset: 'Reset',
+        underlineLinks: 'Underline Links',
+        textSpacing: 'Extra Text Spacing',
       },
       data: {
         title: 'Import & Export Data',
