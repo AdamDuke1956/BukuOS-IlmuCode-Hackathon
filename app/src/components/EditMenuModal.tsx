@@ -65,7 +65,7 @@ function PresetRow({ preset, copy, onUpdate, onRemove }: PresetRowProps) {
         value={name}
         onChange={(e) => setName(e.target.value)}
         onBlur={commitName}
-        className="min-h-11 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base font-semibold"
+        className="min-h-11 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-[var(--buku-card)] px-2.5 text-base font-semibold text-[var(--buku-ink)]"
       />
       <input
         type="text"
@@ -74,7 +74,7 @@ function PresetRow({ preset, copy, onUpdate, onRemove }: PresetRowProps) {
         value={priceRaw}
         onChange={(e) => setPriceRaw(e.target.value)}
         onBlur={commitPrice}
-        className="min-h-11 w-24 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base font-bold tabular-nums"
+        className="min-h-11 w-24 rounded border border-[var(--buku-control-border)] bg-[var(--buku-card)] px-2.5 text-base font-bold text-[var(--buku-ink)] tabular-nums"
       />
       <button
         type="button"
@@ -92,7 +92,7 @@ function PresetRow({ preset, copy, onUpdate, onRemove }: PresetRowProps) {
         type="button"
         onClick={() => onRemove(preset.id)}
         aria-label={`${copy.menu.removeAria}: ${preset.name}`}
-        className="grid size-11 shrink-0 place-items-center rounded border border-transparent text-[#991B1B] hover:border-[#991B1B] hover:bg-[#FEE2E2]"
+        className="grid size-11 shrink-0 place-items-center rounded border border-transparent text-[var(--buku-danger-ink)] hover:border-[var(--buku-danger-line)] hover:bg-[var(--buku-danger-bg)]"
       >
         <Trash2 size={16} aria-hidden="true" />
       </button>
@@ -225,7 +225,7 @@ export function EditMenuModal({
                 setAddError(false);
               }}
               onKeyDown={handleAddKeyDown}
-              className="min-h-11 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-white px-3 text-base"
+              className="min-h-11 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-[var(--buku-card)] px-3 text-base text-[var(--buku-ink)]"
             />
             <input
               type="text"
@@ -238,7 +238,7 @@ export function EditMenuModal({
                 setAddError(false);
               }}
               onKeyDown={handleAddKeyDown}
-              className="min-h-11 w-24 rounded border border-[var(--buku-control-border)] bg-white px-3 text-base font-bold tabular-nums"
+              className="min-h-11 w-24 rounded border border-[var(--buku-control-border)] bg-[var(--buku-card)] px-3 text-base font-bold text-[var(--buku-ink)] tabular-nums"
             />
             <button
               type="button"
@@ -249,7 +249,7 @@ export function EditMenuModal({
             </button>
           </div>
           {addError && (
-            <p className="text-sm font-semibold text-[#991B1B]">
+            <p className="text-sm font-semibold text-[var(--buku-danger-ink)]">
               {copy.error.required}
             </p>
           )}
