@@ -44,6 +44,7 @@ npm run dev
 | [`skills.md`](docs/skills.md) | Working agreements and Definition of Done |
 | [`review.md`](docs/review.md) | Demo run-of-show, Real User timing worksheet, Proof-of-Use log |
 | [`verifier.md`](docs/verifier.md) | Pre-submission compliance gate (Terms 7 / 9.1 / 9.1.4 / 11.1 / 16.1 / 16.2) |
+| [`improvements.md`](docs/improvements.md) | Minute review findings for UI, deployment, and workflow, with severity, effort, and owner per item |
 
 ---
 
