@@ -23,7 +23,7 @@ The core loop works. Guards, tests, and the build pass today. The gaps are deplo
 | 13  | CODE-01 | Tests cover domain logic only, in one file, node environment            | P1       | M      | Task A         | —              |        |
 | 14  | UI-05   | Inline BM and EN strings bypass the copy dictionary                     | P2       | S      | Task B         | —              |        |
 | 15  | UI-06   | Form error clears on any keystroke, for all fields at once              | P2       | S      | Task B         | UI-02          |        |
-| 16  | UI-07   | No search or filter once a week of orders piles up                      | P2       | M      | Task B         | WF-01          |        |
+| 16  | UI-07   | No search or filter once a week of orders piles up                      | P2       | M      | Task B         | WF-01          | Done |
 | 17  | PWA-03  | "Today" is frozen when the app loads                                    | P2       | S      | Task A         | —              |        |
 | 18  | WF-02   | `dev` branch forked before the `app/` and `docs/` restructure           | P1       | S      | Task A         | —              |        |
 | 19  | SET-00  | Settings contract: one stored settings object, defaults, apply helper   | P1       | S      | Task A         | —              | Done |

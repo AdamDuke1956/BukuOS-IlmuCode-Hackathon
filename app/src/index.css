@@ -35,7 +35,7 @@
   --buku-card: #1f1a17;
   --buku-cream: #2a2320;
   --buku-border: #4a3f38;
-  --buku-control-border: #6b5b4f;
+  --buku-control-border: #8c796a;
   --buku-rule-line: #3a322c;
   --buku-ink: #f4ece0;
   --buku-ink-muted: #c6b6a6;
@@ -60,7 +60,7 @@
     --buku-card: #1f1a17;
     --buku-cream: #2a2320;
     --buku-border: #4a3f38;
-    --buku-control-border: #6b5b4f;
+    --buku-control-border: #8c796a;
     --buku-rule-line: #3a322c;
     --buku-ink: #f4ece0;
     --buku-ink-muted: #c6b6a6;
@@ -165,7 +165,7 @@ body {
   .buku-input::placeholder { color: var(--buku-ink-muted); }
   .buku-input[aria-invalid="true"] { border-color: var(--buku-danger-line); }
   .buku-label { @apply mb-1.5 block text-base font-bold; }
-  .buku-primary { @apply min-h-12 rounded-md px-5 py-2.5 text-base font-bold; background: var(--buku-maroon); color: var(--buku-on-maroon); }
+  .buku-primary { @apply min-h-12 rounded-md border px-5 py-2.5 text-base font-bold; background: var(--buku-maroon); border-color: var(--buku-vermilion); color: var(--buku-on-maroon); }
   .buku-primary:hover { background: #6e1d16; }
   .buku-secondary, .buku-choice {
     @apply min-h-11 rounded-md border px-3.5 py-2 text-base font-semibold;
@@ -174,7 +174,7 @@ body {
   }
   .buku-secondary:hover, .buku-choice:hover { background: var(--buku-button-hover); }
   .buku-choice { @apply min-h-[46px]; }
-  .buku-choice[aria-pressed="true"] { background: var(--buku-maroon); border-color: var(--buku-maroon-dark); color: var(--buku-on-maroon); }
+  .buku-choice[aria-pressed="true"] { background: var(--buku-maroon); border-color: var(--buku-focus); color: var(--buku-on-maroon); }
   .buku-error { @apply my-3 flex items-start gap-2 rounded-lg border p-3 text-sm font-semibold; border-color: var(--buku-danger-line); background: var(--buku-danger-bg); color: var(--buku-danger-ink); }
 }
 
