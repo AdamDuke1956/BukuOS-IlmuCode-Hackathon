@@ -3,6 +3,7 @@ import type {
   Expense,
   ExpenseCategory,
   Language,
+  MenuPreset,
   Order,
 } from '../types';
 import { isValidDateString } from './date';
@@ -11,6 +12,15 @@ import { DEFAULT_SETTINGS, sanitizeSettings } from './settings';
 
 export const STORAGE_KEY = 'bukuos_v1';
 export const LEGACY_ORDERS_KEY = 'ilmucode_orders_v1';
+
+export const DEFAULT_MENU_PRESETS: MenuPreset[] = [
+  { id: 'menu-kek-batik', name: 'Kek Batik Indulgence', price: 15, available: true },
+  { id: 'menu-sambal-nyet', name: 'Sambal Nyet', price: 12, available: true },
+  { id: 'menu-combo-box', name: 'Combo Box', price: 25, available: true },
+  { id: 'menu-nl-ayam', name: 'Nasi Lemak Ayam', price: 7.5, available: true },
+  { id: 'menu-nl-biasa', name: 'Nasi Lemak Biasa', price: 3.5, available: true },
+  { id: 'menu-karipap', name: 'Karipap', price: 4, available: true },
+];
 
 export interface StorageLike {
   getItem(key: string): string | null;
@@ -30,8 +40,42 @@ export function createEmptyStore(language: Language = 'BM'): BukuOsStore {
     language,
     orders: [],
     expenses: [],
+    menuPresets: DEFAULT_MENU_PRESETS.map((preset) => ({ ...preset })),
     settings: { ...DEFAULT_SETTINGS },
   };
+}
+
+export function sanitizeMenuPreset(raw: unknown): MenuPreset | null {
+  if (!raw || typeof raw !== 'object') {
+    return null;
+  }
+  const rec = raw as Record<string, unknown>;
+  if (
+    typeof rec.id !== 'string' ||
+    !rec.id.trim() ||
+    typeof rec.name !== 'string' ||
+    !rec.name.trim() ||
+    typeof rec.price !== 'number' ||
+    !Number.isFinite(rec.price) ||
+    rec.price < 0
+  ) {
+    return null;
+  }
+  return {
+    id: rec.id.trim(),
+    name: rec.name.trim().slice(0, 80),
+    price: fromSen(toSen(rec.price)),
+    available: rec.available === false ? false : true,
+  };
+}
+
+export function sanitizeMenuPresets(raw: unknown): MenuPreset[] {
+  if (!Array.isArray(raw)) {
+    return DEFAULT_MENU_PRESETS.map((preset) => ({ ...preset }));
+  }
+  return raw
+    .map(sanitizeMenuPreset)
+    .filter((preset): preset is MenuPreset => preset !== null);
 }
 
 export function sanitizeOrder(raw: unknown): Order | null {
@@ -136,6 +180,7 @@ export function loadStore(customStorage?: StorageLike | null): LoadStoreResult {
               language: 'BM',
               orders,
               expenses: [],
+              menuPresets: DEFAULT_MENU_PRESETS.map((preset) => ({ ...preset })),
               settings: { ...DEFAULT_SETTINGS },
             },
             storageAvailable: true,
@@ -180,6 +225,7 @@ export function loadStore(customStorage?: StorageLike | null): LoadStoreResult {
         language,
         orders,
         expenses,
+        menuPresets: sanitizeMenuPresets(parsed.menuPresets),
         settings: sanitizeSettings(parsed.settings),
       },
       storageAvailable: true,
@@ -210,6 +256,7 @@ export function saveStore(
       language: store.language === 'EN' ? 'EN' : 'BM',
       orders: store.orders,
       expenses: store.expenses,
+      menuPresets: sanitizeMenuPresets(store.menuPresets),
       settings: sanitizeSettings(store.settings),
     };
     storage.setItem(STORAGE_KEY, JSON.stringify(payload));

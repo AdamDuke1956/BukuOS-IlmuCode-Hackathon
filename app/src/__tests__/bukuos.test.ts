@@ -9,15 +9,19 @@ import {
 } from '../lib/date';
 import {
   appendExpense,
+  appendMenuPreset,
   appendOrder,
   filterExpenses,
   filterOrders,
   markOrderPaid,
   removeExpense,
+  removeMenuPreset,
+  updateMenuPreset,
 } from '../lib/ledger';
 import {
   computeDailyOrderSummary,
   computeFinancialMetrics,
+  computeMenuSelection,
   computePresetSelection,
   filterOrdersByCustomer,
   formatRmFromSen,
@@ -41,6 +45,7 @@ import {
 } from '../lib/exportImport';
 import {
   createEmptyStore,
+  DEFAULT_MENU_PRESETS,
   loadStore,
   saveStore,
   STORAGE_KEY,
@@ -644,5 +649,54 @@ describe('Customer order search & filter (UI-07)', () => {
     expect(enReceipt).toContain('Customer: Kak Ana');
     expect(enReceipt).toContain('Total: RM 19.00');
     expect(enReceipt).toContain('Status: Paid');
+  });
+
+  it('persists saved menu presets and computes multi-tap menu selections with custom items', () => {
+    const mem = new MemoryStorage();
+    const store = createEmptyStore('BM');
+    expect(store.menuPresets).toEqual(DEFAULT_MENU_PRESETS);
+
+    store.menuPresets = appendMenuPreset(
+      store.menuPresets,
+      { name: 'Sambal Hijau', price: 14 },
+      'menu-custom-1',
+    );
+    expect(saveStore(store, mem).ok).toBe(true);
+
+    const loaded = loadStore(mem);
+    expect(loaded.store.menuPresets.some((p) => p.id === 'menu-custom-1')).toBe(
+      true,
+    );
+
+    const selection = computeMenuSelection(
+      loaded.store.menuPresets,
+      { 'menu-kek-batik': 2, 'menu-custom-1': 1 },
+      'EN',
+      { name: 'Extra cheese', unitPriceRaw: '3.00', qty: 1 },
+    );
+    expect(selection.summaryText).toBe(
+      'Kek Batik Indulgence x2, Sambal Hijau, Extra cheese',
+    );
+    expect(selection.totalSen).toBe(4700);
+    expect(selection.amountRaw).toBe('47.00');
+
+    const afterToggle = updateMenuPreset(loaded.store.menuPresets, 'menu-custom-1', {
+      name: 'Sambal Hijau Special',
+      price: 16,
+      available: false,
+    });
+    const hiddenSelection = computeMenuSelection(
+      afterToggle,
+      { 'menu-kek-batik': 1, 'menu-custom-1': 2 },
+      'EN',
+    );
+    expect(hiddenSelection.summaryText).toBe('Kek Batik Indulgence');
+    expect(hiddenSelection.totalSen).toBe(1500);
+
+    const afterRemove = removeMenuPreset(
+      afterToggle,
+      'menu-custom-1',
+    );
+    expect(afterRemove.some((p) => p.id === 'menu-custom-1')).toBe(false);
   });
 });

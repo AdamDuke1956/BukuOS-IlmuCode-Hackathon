@@ -25,6 +25,13 @@ export interface Expense {
   date: string;
 }
 
+export interface MenuPreset {
+  id: string;
+  name: string;
+  price: number;
+  available?: boolean;
+}
+
 export type TabId = 'orders' | 'expenses' | 'roi' | 'settings';
 
 export type RangeMode = 'today' | 'week';
@@ -56,6 +63,7 @@ export interface BukuOsStore {
   language: Language;
   orders: Order[];
   expenses: Expense[];
+  menuPresets: MenuPreset[];
   settings: Settings;
 }
 

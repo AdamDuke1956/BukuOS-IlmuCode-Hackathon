@@ -1,6 +1,6 @@
 import type { BukuOsStore, Expense, Language, Order } from '../types';
 import { sanitizeSettings } from './settings';
-import { sanitizeExpense, sanitizeOrder } from './storage';
+import { sanitizeExpense, sanitizeMenuPresets, sanitizeOrder } from './storage';
 
 // ADR 0002: JSON is the fidelity format (full store roundtrip, ids kept).
 // CSV is the spreadsheet format for orders only; ids are reassigned on import.
@@ -13,6 +13,7 @@ export function exportJson(store: BukuOsStore): string {
       language: store.language,
       orders: store.orders,
       expenses: store.expenses,
+      menuPresets: sanitizeMenuPresets(store.menuPresets),
       settings: sanitizeSettings(store.settings),
     },
     null,
@@ -57,6 +58,7 @@ export function parseJsonImport(text: string): BukuOsStore | null {
     language,
     orders,
     expenses,
+    menuPresets: sanitizeMenuPresets(rec.menuPresets),
     settings: sanitizeSettings(rec.settings),
   };
 }
