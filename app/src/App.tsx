@@ -89,6 +89,11 @@ export function App() {
     }));
   };
 
+  const handleImportStore = (next: BukuOsStore) => {
+    announce(bm ? 'Data diimport.' : 'Data imported.');
+    updateAndPersist(() => next);
+  };
+
   const handleAddOrder = (input: Omit<Order, 'id'>) => {
     announce(bm ? 'Pesanan ditambah.' : 'Order added.');
     updateAndPersist((prev) => ({
@@ -242,8 +247,8 @@ export function App() {
             <RoiTab language={store.language} copy={copy} selectedDate={selectedDate} orders={store.orders} expenses={store.expenses} />
           )}
           {activeTab === 'settings' && (
-            <SettingsTab language={store.language} settings={store.settings} copy={copy}
-              onLanguageChange={handleToggleLanguage} onSettingsChange={handleSettingsChange} />
+            <SettingsTab language={store.language} settings={store.settings} store={store} copy={copy}
+              onLanguageChange={handleToggleLanguage} onSettingsChange={handleSettingsChange} onImportStore={handleImportStore} />
           )}
         </div>
         <AddToHomeGuide copy={copy} />

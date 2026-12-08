@@ -265,10 +265,14 @@ export const COPY = {
       },
       data: {
         title: 'Import & Eksport Data',
-        exportLabel: 'Eksport Data',
+        exportJson: 'Eksport JSON',
+        exportCsv: 'Eksport CSV',
         importLabel: 'Import Data',
-        pending:
-          'Belum tersedia. Butang ini berfungsi apabila ciri import dan eksport siap (WF-01).',
+        hint: 'JSON menyimpan semua data. CSV hanya pesanan, untuk spreadsheet.',
+        importConfirm: 'Gantikan data semasa dengan fail ini?',
+        importReplace: 'Ganti Data',
+        importError: 'Fail tidak sah. Data semasa tidak berubah.',
+        importDone: 'Data berjaya diimport.',
       },
       privacy: {
         title: 'Notis Privasi',
@@ -455,10 +459,14 @@ export const COPY = {
       },
       data: {
         title: 'Import & Export Data',
-        exportLabel: 'Export Data',
+        exportJson: 'Export JSON',
+        exportCsv: 'Export CSV',
         importLabel: 'Import Data',
-        pending:
-          'Not available yet. These buttons work once import and export ships (WF-01).',
+        hint: 'JSON saves everything. CSV is orders only, for spreadsheets.',
+        importConfirm: 'Replace current data with this file?',
+        importReplace: 'Replace Data',
+        importError: 'Invalid file. Current data unchanged.',
+        importDone: 'Data imported successfully.',
       },
       privacy: {
         title: 'Privacy Notice',
