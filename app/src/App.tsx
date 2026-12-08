@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Theme } from '@astryxdesign/core/theme';
+import { InternationalizationProvider } from '@astryxdesign/core/i18n';
 import { AppShell } from '@astryxdesign/core/AppShell';
 import { Tab, TabList } from '@astryxdesign/core/TabList';
 import { Badge } from '@astryxdesign/core/Badge';
@@ -196,6 +197,7 @@ export function App() {
   }
 
   return (
+    <InternationalizationProvider locale={bm ? 'ms' : 'en'} overrides={{ ms: { '@astryx.field.required': 'Diperlukan' } }}>
     <Theme theme={buku555Theme} mode={store.settings.theme}>
       <AppShell height="auto" contentPadding={0} mobileNav={false} topNav={
         <Header
@@ -244,5 +246,6 @@ export function App() {
       </AppShell>
       {navigation(false)}
     </Theme>
+    </InternationalizationProvider>
   );
 }
