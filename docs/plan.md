@@ -1,0 +1,64 @@
+# Week Execution Plan (1–8 Dec 2026)
+
+| Field | Value |
+| :--- | :--- |
+| **Window** | 1–8 Dec 2026 (7 active build days + submission morning) |
+| **Team Capacity** | 4 people  |
+| **Critical Gate** | **3 Dec HARD STOP** — confirm Real User & consent |
+| **Deadline Conflict** | **Open:** resolve `11:59 AM` vs `12:00 PM MYT` on 8 Dec (Terms 7 vs. 9.1) — confirm by 2 Dec and treat `11:59 AM MYT` as the safe internal cutoff until confirmed |
+
+---
+
+## 1. Execution Timeline
+
+```mermaid
+flowchart LR
+    D12["1-2 Dec: Setup & Live Skeleton"] --> D3["3 Dec: HARD STOP (Real User + Consent)"]
+    D3 --> D45["4-5 Dec: Build & Real Field Use"]
+    D45 --> D6["6 Dec: Demo Video & Proof of Use"]
+    D6 --> D7["7 Dec: Verifier Gate & Bug Freeze"]
+    D7 --> D8["8 Dec: Submit Before MYT Cutoff"]
+```
+
+---
+
+## 2. Task Ownership Matrix
+
+Per [`skills.md`](skills.md), each area and artifact has **one primary task** to prevent merge conflicts across non-overlapping shifts.
+
+| Task | Primary Scope | Owned Files / Deliverables |
+| :---: | :--- | :--- |
+| **Task A** | **PWA Core & Deployment** | Application data model, `localStorage` adapter, **Three Core Actions** logic, offline Service Worker + `manifest.webmanifest`, GitHub Pages deployment |
+| **Task B** | **BM-First UI & EN Toggle** | `Hari Ini` and `Tambah Pesanan` screens, single-codebase `i18n` (`BM` / `EN`) dictionary, mobile responsiveness, touch targets & WCAG AA contrast |
+| **Task C** | **Process, Spec & Governance** | [`README.md`](../README.md), [`intent.md`](intent.md), [`design.md`](design.md), [`spec.md`](spec.md), [`skills.md`](skills.md), [`GLOSSARY.md`](GLOSSARY.md), [`docs/adr/0001-on-device-storage.md`](adr/0001-on-device-storage.md), [`verifier.md`](verifier.md) |
+| **Task D** | **Real User Evidence & Demo** | [`review.md`](review.md), Real User interview & before/after timing capture, consent statement, dated field screenshots, `<= 2 min` demo video |
+| **Task E** | **Planning & Sign-Off** | [`plan.md`](plan.md), Real User onboarding (3 Dec), final [`verifier.md`](verifier.md) pre-submission sign-off (7 Dec) |
+
+---
+
+## 3. Day-by-Day Milestones & Exit Gates
+
+| Dates | Phase | Concrete Deliverables | Owner(s) | Exit Gate |
+| :--- | :--- | :--- | :---: | :--- |
+| **1–2 Dec** | **Foundation & Skeleton** | - Repo initialized with all process artifacts committed<br>- Resolve Terms 7 vs. 9.1 deadline conflict (`11:59 AM` vs `12:00 PM MYT`) and identify judging account<br>- Deploy minimal static PWA skeleton to GitHub Pages | C, A, Joint | Live URL opens on a mobile phone; all artifacts aligned |
+| **3 Dec** | **HARD STOP — Real User Onboarding** | - Confirmed Real User: **Ali**, owner of home food seller Shop<br>- Obtain explicit recording/screenshot consent (Terms 16.1)<br>- Measure **Before** timings (WhatsApp + notes workflow)<br>- Confirm Ali will use the Build on his phone across the week | D, Joint | Named Real User + consent logged in [`review.md`](review.md) + baseline timing recorded |
+| **4–5 Dec** | **Core Build & Real Field Use** | - Implement data model, `localStorage` adapter, offline SW, and **Three Core Actions** (`Tambah Pesanan`, `Tanda Sudah Bayar`, `Hari Ini`)<br>- Implement BM-first UI + EN toggle + mandatory takings disclaimer<br>- Real User enters first genuine daily orders on his phone | A, B, D | All test cases `T1–T8` in [`spec.md`](spec.md) pass offline on a phone in `< 60s`; real orders recorded |
+| **6 Dec** | **Evidence & Demo Capture** | - Capture **After** timings with Real User on the same tasks<br>- Collect dated phone screenshots + consent statement<br>- Record & edit `<= 2 min` demo video (BM or EN) following [`review.md`](review.md)<br>- Sanitize all visuals (zero phone numbers / bank details) | D (support: A, B) | Video `<= 2:00` exported; all Proof-of-Use links filled in [`review.md`](review.md) |
+| **7 Dec** | **Verification & Blocker Freeze** | - Run full [`verifier.md`](verifier.md) compliance checklist jointly<br>- **Feature freeze:** fix release blockers only<br>- Confirm repo visibility / judging account access and offline URL stability | C, Joint | 100% of [`verifier.md`](verifier.md) boxes checked and signed off by A–D |
+| **8 Dec** | **Submission** | - Final sanity check on live URL, demo video, and repo access<br>- Submit package **at least 60 minutes before** the confirmed MYT deadline | Joint | Submission receipt confirmed; keep GitHub Pages live until **14 Dec 2026** |
+
+
+---
+
+## 4. Risk Register & Mitigations
+
+| Risk | Severity | Impact | Mitigation Plan |
+| :--- | :---: | :--- | :--- |
+| **8 Dec deadline conflict (`11:59 AM` vs `12:00 PM MYT`)** | High | Risk of missed submission window | Confirm official cutoff with organizers by 2 Dec; enforce **10:59 AM MYT** internal submission target |
+| **Phone reset or browser data cleared mid-week** | High | Loses on-device `localStorage` orders during field use | Brief Real User not to use Private/Incognito mode or clear site data; capture dated screenshots daily | 
+| **GitHub Pages requires public repo vs. private drafting** | Medium | Live URL 404 or judges cannot inspect repo | Verify account plan by 2 Dec; keep zero secrets/PII from Day 1 so repo can be public or shared safely | 
+| **Non-overlapping shifts cause merge conflicts** | Medium | Wasted hours out of 42h budget | Enforce strict file ownership table above; push small, deployable commits with clear conventional messages | 
+
+---
+
+**Related Artifacts:** [README](../README.md) · [Intent](intent.md) · [Spec](spec.md) · [Skills](skills.md) · [Review](review.md) · [Verifier](verifier.md)

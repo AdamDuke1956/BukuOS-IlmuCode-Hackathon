@@ -1,0 +1,34 @@
+import type { CopyBundle } from '../../i18n/dictionary';
+import type { Language, Settings } from '../../types';
+import { AboutSection } from './AboutSection';
+import { AccessibilitySection } from './AccessibilitySection';
+import { AppearanceSection } from './AppearanceSection';
+import { DataSection } from './DataSection';
+import { LanguageSection } from './LanguageSection';
+
+interface SettingsTabProps {
+  language: Language;
+  settings: Settings;
+  copy: CopyBundle;
+  onLanguageChange: (language: Language) => void;
+  onSettingsChange: (patch: Partial<Settings>) => void;
+}
+
+export function SettingsTab({
+  language,
+  settings,
+  copy,
+  onLanguageChange,
+  onSettingsChange,
+}: SettingsTabProps) {
+  return (
+    <section className="mx-auto grid max-w-3xl gap-4" aria-labelledby="settings-title">
+      <h2 id="settings-title" className="buku-heading">{copy.settings.title}</h2>
+      <LanguageSection language={language} copy={copy} onChange={onLanguageChange} />
+      <AppearanceSection settings={settings} copy={copy} onChange={onSettingsChange} />
+      <AccessibilitySection settings={settings} copy={copy} onChange={onSettingsChange} />
+      <DataSection copy={copy} />
+      <AboutSection copy={copy} />
+    </section>
+  );
+}
