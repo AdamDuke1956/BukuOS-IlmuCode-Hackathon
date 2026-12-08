@@ -6,6 +6,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { Theme } from '@astryxdesign/core/theme';
 import { AddToHomeGuide } from './components/AddToHomeGuide';
 import { ExpensesTab } from './components/ExpensesTab';
 import { Header } from './components/Header';
@@ -28,6 +29,7 @@ import {
 } from './lib/sampleData';
 import { applySettings } from './lib/settings';
 import { loadStore, saveStore } from './lib/storage';
+import { defaultThemeSlug, themes } from './astryx-themes';
 import type {
   BukuOsStore,
   Expense,
@@ -197,7 +199,8 @@ export function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col pb-28 lg:pb-10">
+    <Theme theme={themes[defaultThemeSlug]} mode={store.settings.theme}>
+      <div className="flex min-h-screen flex-col pb-28 lg:pb-10">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-[var(--buku-card)] focus:px-4 focus:py-3 focus:font-bold">
         {bm ? 'Langkau ke kandungan utama' : 'Skip to main content'}
       </a>
@@ -244,6 +247,7 @@ export function App() {
       </main>
       <AddToHomeGuide copy={copy} />
       {navigation(false)}
-    </div>
+      </div>
+    </Theme>
   );
 }
