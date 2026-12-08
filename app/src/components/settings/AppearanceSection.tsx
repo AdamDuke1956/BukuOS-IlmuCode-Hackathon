@@ -1,3 +1,4 @@
+import { Button } from '@astryxdesign/core/Button';
 import type { CopyBundle } from '../../i18n/dictionary';
 import type { Settings, ThemeMode } from '../../types';
 
@@ -20,12 +21,11 @@ export function AppearanceSection({ settings, copy, onChange }: AppearanceSectio
   return (
     <section className="buku-ledger-card p-4" aria-labelledby="settings-appearance">
       <h3 id="settings-appearance" className="buku-heading text-lg">{labels.title}</h3>
-      <div role="group" aria-label={labels.theme} className="mt-3 grid grid-cols-3 gap-2">
+      <div role="group" aria-label={labels.theme} className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
         {THEMES.map((theme) => (
-          <button key={theme} type="button" className="buku-choice" aria-pressed={settings.theme === theme}
-            onClick={() => onChange({ theme })}>
-            {labelFor(theme)}
-          </button>
+          <Button key={theme} label={labelFor(theme)}
+            variant={settings.theme === theme ? 'primary' : 'secondary'} aria-pressed={settings.theme === theme}
+            onClick={() => onChange({ theme })} />
         ))}
       </div>
     </section>

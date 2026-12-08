@@ -1,3 +1,4 @@
+import { Button } from '@astryxdesign/core/Button';
 import { useState } from 'react';
 import type { CopyBundle } from '../i18n/dictionary';
 import { formatDisplayDate, getDateWindow } from '../lib/date';
@@ -76,15 +77,13 @@ export function RoiTab({
           className="flex gap-2"
         >
           {(['today', 'week'] as const).map((mode) => (
-            <button
+            <Button
               key={mode}
-              type="button"
-              className="buku-choice px-4"
+              label={mode === 'today' ? copy.roi.rangeToday : copy.roi.rangeWeek}
+              variant={rangeMode === mode ? 'primary' : 'secondary'}
               aria-pressed={rangeMode === mode}
               onClick={() => setRangeMode(mode)}
-            >
-              {mode === 'today' ? copy.roi.rangeToday : copy.roi.rangeWeek}
-            </button>
+            />
           ))}
         </div>
       </div>

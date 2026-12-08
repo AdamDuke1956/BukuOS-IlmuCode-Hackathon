@@ -1,3 +1,4 @@
+import { Button } from '@astryxdesign/core/Button';
 import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { CopyBundle } from '../i18n/dictionary';
@@ -45,10 +46,9 @@ export function AddToHomeGuide({ copy }: { copy: CopyBundle }) {
   return (
     <aside className="mx-auto w-full max-w-lg px-3 pb-2 lg:max-w-6xl lg:px-5" aria-labelledby="addtohome-title">
       <div className="buku-ledger-card relative p-4">
-        <button type="button" onClick={handleDismiss} aria-label={guide.dismiss}
-          className="absolute right-2 top-2 grid size-11 place-items-center rounded-lg">
-          <X size={20} aria-hidden="true" />
-        </button>
+        <Button isIconOnly label={guide.dismiss} variant="ghost" size="lg"
+          className="absolute right-2 top-2"
+          icon={<X size={20} aria-hidden="true" />} onClick={handleDismiss} />
         <h2 id="addtohome-title" className="buku-heading pr-10 text-lg">{guide.title}</h2>
         <p className="mt-1 text-sm leading-snug">{isIos ? guide.ios : guide.android}</p>
       </div>
