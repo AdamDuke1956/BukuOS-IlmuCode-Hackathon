@@ -82,7 +82,7 @@ export function MenuTileGrid({
                   key={preset.id}
                   className={`relative flex min-h-20 flex-col justify-between rounded-md border transition-colors ${
                     active
-                      ? 'border-2 border-[#8B261D] bg-[#FDF8EE]'
+                      ? 'border-2 border-[var(--buku-vermilion)] bg-[var(--buku-cream)]'
                       : 'border-[var(--buku-border)] bg-[var(--buku-card)] hover:bg-[var(--buku-cream)]'
                   }`}
                 >
@@ -113,7 +113,7 @@ export function MenuTileGrid({
                             ? `Kurangkan ${preset.name}`
                             : `Decrease ${preset.name}`
                         }
-                        className="grid size-7 place-items-center rounded border border-[#85735B] bg-white text-[#1F1A17] hover:bg-[#ECE1CA]"
+                        className="grid size-7 place-items-center rounded border border-[var(--buku-control-border)] bg-[var(--buku-card)] text-[var(--buku-ink)] hover:bg-[var(--buku-button-hover)]"
                       >
                         <Minus size={14} aria-hidden="true" />
                       </button>
@@ -136,7 +136,7 @@ export function MenuTileGrid({
               }
             }}
             aria-expanded={customOpen}
-            className="text-sm font-bold text-[#8B261D] underline underline-offset-4 hover:text-[#6E1D16]"
+            className="text-sm font-bold text-[var(--buku-ink)] underline underline-offset-4 hover:text-[var(--buku-vermilion)]"
           >
             {copy.menu.customPill}
           </button>
@@ -154,7 +154,7 @@ export function MenuTileGrid({
                 onChange={(e) =>
                   onChangeCustomItem({ ...customItem, name: e.target.value })
                 }
-                className="min-h-10 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base"
+                className="min-h-10 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-[var(--buku-card)] px-2.5 text-base text-[var(--buku-ink)]"
               />
               <input
                 type="text"
@@ -168,7 +168,7 @@ export function MenuTileGrid({
                     unitPriceRaw: e.target.value,
                   })
                 }
-                className="min-h-10 w-24 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base font-bold tabular-nums"
+                className="min-h-10 w-24 rounded border border-[var(--buku-control-border)] bg-[var(--buku-card)] px-2.5 text-base font-bold text-[var(--buku-ink)] tabular-nums"
               />
               <div className="flex items-center gap-1">
                 {customItem.qty > 0 && (
@@ -184,11 +184,11 @@ export function MenuTileGrid({
                       aria-label={
                         bm ? 'Kurangkan item lain' : 'Decrease custom item'
                       }
-                      className="grid size-10 place-items-center rounded border border-[var(--buku-control-border)] bg-white text-[var(--buku-ink)] hover:bg-[#ECE1CA]"
+                      className="grid size-10 place-items-center rounded border border-[var(--buku-control-border)] bg-[var(--buku-card)] text-[var(--buku-ink)] hover:bg-[var(--buku-button-hover)]"
                     >
                       <Minus size={16} aria-hidden="true" />
                     </button>
-                    <span className="min-w-7 text-center text-base font-extrabold text-[#8B261D] tabular-nums">
+                    <span className="min-w-7 text-center text-base font-extrabold text-[var(--buku-ink)] tabular-nums">
                       {customItem.qty}
                     </span>
                   </>
