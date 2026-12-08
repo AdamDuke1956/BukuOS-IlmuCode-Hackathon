@@ -47,6 +47,8 @@ export interface Settings {
   font: FontFamily;
   reduceMotion: boolean;
   highContrast: boolean;
+  underlineLinks: boolean;
+  textSpacing: boolean;
 }
 
 export interface BukuOsStore {

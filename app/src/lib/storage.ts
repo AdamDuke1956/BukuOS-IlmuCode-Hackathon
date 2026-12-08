@@ -34,7 +34,7 @@ export function createEmptyStore(language: Language = 'BM'): BukuOsStore {
   };
 }
 
-function sanitizeOrder(raw: unknown): Order | null {
+export function sanitizeOrder(raw: unknown): Order | null {
   if (!raw || typeof raw !== 'object') {
     return null;
   }
@@ -67,7 +67,7 @@ function sanitizeOrder(raw: unknown): Order | null {
   };
 }
 
-function sanitizeExpense(raw: unknown): Expense | null {
+export function sanitizeExpense(raw: unknown): Expense | null {
   if (!raw || typeof raw !== 'object') {
     return null;
   }

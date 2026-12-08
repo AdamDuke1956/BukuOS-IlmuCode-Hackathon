@@ -51,7 +51,7 @@ export function ListFilterBar<T extends string>({
         <Search
           size={18}
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[#4E433B]"
+          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--buku-ink-muted)]"
         />
         <input
           type="search"
@@ -66,7 +66,7 @@ export function ListFilterBar<T extends string>({
             type="button"
             onClick={() => onQueryChange('')}
             aria-label={copy.filter.clearSearch}
-            className="absolute top-1/2 right-1.5 grid size-9 -translate-y-1/2 place-items-center rounded text-[#3F352E] hover:bg-[#EFE6D4]"
+            className="absolute top-1/2 right-1.5 grid size-9 -translate-y-1/2 place-items-center rounded text-[var(--buku-ink-muted)] hover:bg-[var(--buku-button-hover)]"
           >
             <X size={18} aria-hidden="true" />
           </button>

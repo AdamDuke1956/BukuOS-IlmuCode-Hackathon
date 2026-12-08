@@ -5,6 +5,8 @@ import {
   Clock,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@astryxdesign/core/Button';
+import { TextInput } from '@astryxdesign/core/TextInput';
 import { formatDisplayDate, getFilterDates, isValidDateString } from '../lib/date';
 import { filterOrders } from '../lib/ledger';
 import {
@@ -211,7 +213,7 @@ export function OrdersTab({
             <h2 id="hasil-heading" className="buku-heading">{takingsHeading}</h2>
             <span className={paidStamp}><CheckCircle2 size={15} aria-hidden="true" />{summary.paidCount} {copy.summary.paidLabel}</span>
           </div>
-          <p className="buku-figure buku-double-rule">{formatRmFromSen(summary.hasilHariIniSen)}</p>
+          <p className="buku-figure">{formatRmFromSen(summary.hasilHariIniSen)}</p>
           <p className="buku-note">{copy.summary.takingsNote}</p>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--buku-rule-line)] pt-3">
             <span className={unpaidStamp}><Clock size={15} aria-hidden="true" />{copy.summary.pendingLabel} ({summary.pendingCount})</span>
@@ -220,23 +222,18 @@ export function OrdersTab({
         </section>
 
         {!isFormOpen ? (
-          <button ref={addOrderBtnRef} type="button" onClick={openForm} className="buku-primary min-h-[52px] w-full text-lg">{copy.action.addOrder}</button>
+          <Button ref={addOrderBtnRef} label={copy.action.addOrder} variant="primary" size="lg" width="100%" onClick={openForm} />
         ) : (
           <section className="buku-ledger-card p-4 sm:p-6" aria-labelledby="add-order-heading">
             <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--buku-rule-line)] pb-3">
-              <h2 id="add-order-heading" className="buku-heading">{copy.nav.addOrder}</h2>
-              <button type="button" onClick={closeForm} className="buku-secondary flex items-center gap-2">
-                <ArrowLeft size={16} aria-hidden="true" />{copy.nav.back}
-              </button>
+              <h2 id="add-order-heading" className="buku-heading min-w-0 flex-1">{copy.nav.addOrder}</h2>
+              <Button label={copy.nav.back} variant="secondary" className="shrink-0" icon={<ArrowLeft size={16} aria-hidden="true" />} onClick={closeForm} />
             </div>
             {errorKey && <div id={errorId} role="alert" className="buku-error"><AlertCircle size={20} className="shrink-0" aria-hidden="true" />{copy.error[errorKey]}</div>}
             <form onSubmit={handleSubmit} noValidate className="space-y-4" onChange={() => setErrorKey(null)}>
-              <div>
-                <label className="buku-label" htmlFor="order-customer-name">{copy.field.customerName} *</label>
-                <input className="buku-input" id="order-customer-name" ref={nameInputRef} required maxLength={80}
-                  aria-invalid={errorKey === 'required' && !customerName.trim()} aria-describedby={errorKey ? errorId : undefined}
-                  value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder={copy.field.customerPlaceholder} />
-              </div>
+              <TextInput ref={nameInputRef} label={copy.field.customerName} isRequired width="100%"
+                value={customerName} onChange={(value) => setCustomerName(value)} placeholder={copy.field.customerPlaceholder}
+                status={errorKey === 'required' && !customerName.trim() ? { type: 'error' } : undefined} />
               <QuantityStepperList
                 presets={QUICK_MENU_PRESETS}
                 quantities={menuQuantities}
@@ -247,18 +244,12 @@ export function OrdersTab({
                 onChangeQuantity={handleMenuQuantityChange}
                 onChangeCustomItem={handleCustomMenuChange}
               />
-              <div>
-                <label className="buku-label" htmlFor="order-item">{copy.field.item} *</label>
-                <input className="buku-input" id="order-item" maxLength={120} required
-                  aria-invalid={errorKey === 'required' && !item.trim()} aria-describedby={errorKey ? errorId : undefined}
-                  value={item} onChange={(e) => setItem(e.target.value)} placeholder={copy.field.itemPlaceholder} />
-              </div>
-              <div>
-                <label className="buku-label" htmlFor="order-amount">{copy.field.amount} *</label>
-                <input className="buku-input font-bold tabular-nums" id="order-amount" inputMode="decimal" required
-                  aria-invalid={errorKey === 'invalidAmount'} aria-describedby={errorKey ? errorId : undefined}
-                  value={amountRaw} onChange={(e) => setAmountRaw(e.target.value)} placeholder={copy.field.amountPlaceholder} />
-              </div>
+              <TextInput label={copy.field.item} isRequired width="100%"
+                value={item} onChange={(value) => setItem(value)} placeholder={copy.field.itemPlaceholder}
+                status={errorKey === 'required' && !item.trim() ? { type: 'error' } : undefined} />
+              <TextInput label={copy.field.amount} isRequired width="100%" inputMode="decimal"
+                value={amountRaw} onChange={(value) => setAmountRaw(value)} placeholder={copy.field.amountPlaceholder}
+                status={errorKey === 'invalidAmount' ? { type: 'error' } : undefined} />
               <fieldset>
                 <legend className="buku-label">{copy.field.paymentState}</legend>
                 <div className="grid grid-cols-2 gap-2">
@@ -279,8 +270,8 @@ export function OrdersTab({
                   onChange={(e) => setOrderDate(e.target.value)} />
               </div>
               <div className="flex flex-wrap gap-2">
-                <button type="submit" className="buku-primary grow">{copy.action.save}</button>
-                <button type="button" className="buku-secondary" onClick={closeForm}>{copy.action.cancel}</button>
+                <Button type="submit" label={copy.action.save} variant="primary" className="grow" />
+                <Button label={copy.action.cancel} variant="secondary" onClick={closeForm} />
               </div>
             </form>
           </section>
@@ -312,21 +303,17 @@ export function OrdersTab({
         {orders.length === 0 ? (
           <section className="buku-ledger-card p-5 sm:p-6">
             <p>{copy.empty.noOrders}</p>
-            {!isFormOpen && <button type="button" className="buku-secondary mt-3" onClick={openForm}>{copy.nav.addOrder}</button>}
+            {!isFormOpen && <Button label={copy.nav.addOrder} variant="secondary" onClick={openForm} className="mt-3" />}
           </section>
         ) : filteredOrders.length === 0 ? (
           <section role="status" className="buku-ledger-card p-5 sm:p-6">
             <p>{hasActiveFilter ? copy.filter.noMatches : copy.empty.noOrders}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {hasActiveFilter && (
-                <button type="button" className="buku-secondary" onClick={resetFilters}>
-                  {copy.filter.resetFilters}
-                </button>
+                <Button label={copy.filter.resetFilters} variant="secondary" onClick={resetFilters} />
               )}
               {!isFormOpen && !hasActiveFilter && (
-                <button type="button" className="buku-secondary" onClick={openForm}>
-                  {copy.nav.addOrder}
-                </button>
+                <Button label={copy.nav.addOrder} variant="secondary" onClick={openForm} />
               )}
             </div>
           </section>
@@ -400,7 +387,7 @@ export function OrdersTab({
                     ))}
                   </ul>
                 )}
-                <p className="buku-total">{dateRange === 'day' ? takingsHeading : copy.summary.paidLabel}<strong className="buku-double-rule">{formatRmFromSen(paidFilteredSen)}</strong></p>
+                <p className="buku-total">{dateRange === 'day' ? takingsHeading : copy.summary.paidLabel}<strong>{formatRmFromSen(paidFilteredSen)}</strong></p>
               </section>
             )}
           </>

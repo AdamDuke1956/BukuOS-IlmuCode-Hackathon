@@ -12,7 +12,7 @@ The core loop works. Guards, tests, and the build pass today. The gaps are deplo
 | 2   | DEP-02  | No reproducible deploy path in the repo                                 | P0       | S      | Task A         | —              |        |
 | 3   | DOC-01  | Submission deadline is still TBD in the verifier header                 | P0       | S      | Task E         | —              |        |
 | 4   | DOC-02  | All verifier gates are unchecked on submission morning                  | P0       | M      | Task C, Task E | DEP-01         |        |
-| 5   | WF-01   | Export and import are decided in ADR 0002 and spec T9, but not built    | P1       | L      | Task A         | —              |        |
+| 5   | WF-01   | Export and import are decided in ADR 0002 and spec T9, but not built    | P1       | L      | Task A         | —              | Done   |
 | 6   | UI-01   | Sample data mixes into the real ledger and its takings                  | P1       | M      | Task B         | —              |        |
 | 7   | UI-02   | Orders cannot be edited or deleted                                      | P1       | L      | Task A, Task B | —              |        |
 | 8   | UI-03   | Mark paid is one-way, and success messages are screen-reader only       | P1       | M      | Task B         | —              |        |
@@ -23,18 +23,18 @@ The core loop works. Guards, tests, and the build pass today. The gaps are deplo
 | 13  | CODE-01 | Tests cover domain logic only, in one file, node environment            | P1       | M      | Task A         | —              |        |
 | 14  | UI-05   | Inline BM and EN strings bypass the copy dictionary                     | P2       | S      | Task B         | —              |        |
 | 15  | UI-06   | Form error clears on any keystroke, for all fields at once              | P2       | S      | Task B         | UI-02          |        |
-| 16  | UI-07   | No search or filter once a week of orders piles up                      | P2       | M      | Task B         | WF-01          | Done |
+| 16  | UI-07   | No search or filter once a week of orders piles up                      | P2       | M      | Task B         | WF-01          | Done   |
 | 17  | PWA-03  | "Today" is frozen when the app loads                                    | P2       | S      | Task A         | —              |        |
 | 18  | WF-02   | `dev` branch forked before the `app/` and `docs/` restructure           | P1       | S      | Task A         | —              |        |
-| 19  | SET-00  | Settings contract: one stored settings object, defaults, apply helper   | P1       | S      | Task A         | —              | Done |
-| 20  | ADB-01  | Guide: wireless debugging, pair, connect, reverse, `localhost:5173`     | P1       | S      | Task A         | —              | Done |
-| 21  | HOME-01 | Add to Home guide: first-run card, permanent hide, gone when installed  | P1       | M      | Task B         | —              | Done |
-| 22  | SET-01  | Settings tab shell with six sections in order                           | P1       | M      | Task B         | SET-00         | Done |
-| 23  | SET-02  | Language toggle moves from header into Settings                         | P1       | S      | Task B         | SET-01         | Done |
-| 24  | SET-03  | Appearance: Light, Dark, System                                         | P1       | L      | Task B         | SET-00, SET-01 | Done |
-| 25  | SET-04  | Accessibility: text size, font, display and motion                      | P1       | M      | Task B         | SET-01         | Done |
-| 26  | SET-05  | Import and export data section ui (logic in WF-01)                      | P1       | S      | Task B         | SET-01         | Done |
-| 27  | SET-06  | Privacy Notice and About with GitHub repo link, last section            | P1       | S      | Task C, Task B | SET-01         | Done |
+| 19  | SET-00  | Settings contract: one stored settings object, defaults, apply helper   | P1       | S      | Task A         | —              | Done   |
+| 20  | ADB-01  | Guide: wireless debugging, pair, connect, reverse, `localhost:5173`     | P1       | S      | Task A         | —              | Done   |
+| 21  | HOME-01 | Add to Home guide: first-run card, permanent hide, gone when installed  | P1       | M      | Task B         | —              | Done   |
+| 22  | SET-01  | Settings tab shell with six sections in order                           | P1       | M      | Task B         | SET-00         | Done   |
+| 23  | SET-02  | Language toggle moves from header into Settings                         | P1       | S      | Task B         | SET-01         | Done   |
+| 24  | SET-03  | Appearance: Light, Dark, System                                         | P1       | L      | Task B         | SET-00, SET-01 | Done   |
+| 25  | SET-04  | Accessibility: text size, font, display and motion                      | P1       | M      | Task B         | SET-01         | Done   |
+| 26  | SET-05  | Import and export data section ui (logic in WF-01)                      | P1       | S      | Task B         | SET-01         | Done   |
+| 27  | SET-06  | Privacy Notice and About with GitHub repo link, last section            | P1       | S      | Task C, Task B | SET-01         | Done   |
 
 ### Scope of work
 
