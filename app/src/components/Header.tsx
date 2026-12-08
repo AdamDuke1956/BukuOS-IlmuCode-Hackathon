@@ -32,7 +32,7 @@ export function Header({
 }: HeaderProps) {
   const isToday = selectedDate === todayMyt;
 
-  const utilityButton = 'min-h-11 rounded-lg border border-[#F8E7D8] bg-[#6E1D16] px-2.5 text-sm font-semibold hover:bg-[#5E1610]';
+  const utilityButton = 'min-h-11 rounded-lg border border-[#F8E7D8] bg-[#6E1D16] px-3 text-base font-semibold hover:bg-[#5E1610]';
   const dayButton = 'grid size-11 place-items-center rounded-lg bg-[#FFFDF8] text-[#1F1A17] hover:bg-[#F3EAD8]';
 
   return (
@@ -46,7 +46,7 @@ export function Header({
               <span className="text-sm font-semibold text-[#FDE68A]">{copy.brand.subtitle}</span>
             </div>
           </div>
-          <p className="text-[13px] leading-snug text-[#F8E7D8] sm:pl-14 sm:text-sm">{copy.brand.privacyNote}</p>
+          <p className="text-sm leading-snug text-[#F8E7D8] sm:pl-14 sm:text-base">{copy.brand.privacyNote}</p>
         </div>
 
         <div className="mt-3 flex flex-col gap-2 border-t border-[#B15F52] pt-3 md:flex-row md:items-center md:justify-between">

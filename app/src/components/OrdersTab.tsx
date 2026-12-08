@@ -5,7 +5,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { isValidDateString } from '../lib/date';
+import { formatDisplayDate, isValidDateString } from '../lib/date';
 import {
   QUICK_MENU_PRESETS,
   type CopyBundle,
@@ -13,17 +13,23 @@ import {
 } from '../i18n/dictionary';
 import {
   computeDailyOrderSummary,
+  computePresetSelection,
   formatRm,
   formatRmFromSen,
   validateOrderInput,
+  type CustomQuantityItem,
   type ValidationErrorKey,
 } from '../lib/money';
 import type { Language, Order, PaymentState } from '../types';
+import { QuantityStepperList } from './QuantityStepperList';
+
+const EMPTY_CUSTOM_ITEM: CustomQuantityItem = { name: '', unitPriceRaw: '', qty: 0 };
 
 interface OrdersTabProps {
   language: Language;
   copy: CopyBundle;
   selectedDate: string;
+  todayMyt: string;
   orders: Order[];
   onAddOrder: (order: Omit<Order, 'id'>) => void;
   onMarkPaid: (orderId: string) => void;
@@ -33,6 +39,7 @@ export function OrdersTab({
   language,
   copy,
   selectedDate,
+  todayMyt,
   orders,
   onAddOrder,
   onMarkPaid,
@@ -43,6 +50,8 @@ export function OrdersTab({
   const [amountRaw, setAmountRaw] = useState('');
   const [paymentState, setPaymentState] = useState<PaymentState>('BelumBayar');
   const [orderDate, setOrderDate] = useState(selectedDate);
+  const [menuQuantities, setMenuQuantities] = useState<Record<string, number>>({});
+  const [customMenuItem, setCustomMenuItem] = useState<CustomQuantityItem>(EMPTY_CUSTOM_ITEM);
   const [errorKey, setErrorKey] = useState<ValidationErrorKey | null>(null);
 
   const nameInputRef = useRef<HTMLInputElement | null>(null);
@@ -74,23 +83,58 @@ export function OrdersTab({
 
   const summary = computeDailyOrderSummary(orders, selectedDate);
   const totalOrdersForDate = summary.pendingCount + summary.paidCount;
+  const takingsHeading =
+    selectedDate === todayMyt
+      ? copy.summary.takingsLabel
+      : `${copy.summary.takingsForDatePrefix} (${formatDisplayDate(selectedDate, language)})`;
 
   const openForm = () => {
     setOrderDate(selectedDate);
     setPaymentState('BelumBayar');
+    setMenuQuantities({});
+    setCustomMenuItem(EMPTY_CUSTOM_ITEM);
     setErrorKey(null);
     setIsFormOpen(true);
   };
 
   const closeForm = () => {
     setIsFormOpen(false);
+    setMenuQuantities({});
+    setCustomMenuItem(EMPTY_CUSTOM_ITEM);
     setErrorKey(null);
   };
 
-  const applyQuickMenu = (preset: QuickMenuPreset) => {
-    const label = language === 'BM' ? preset.labelBm : preset.labelEn;
-    setItem(label);
-    setAmountRaw(preset.defaultAmount);
+  const syncOrderSelection = (
+    nextQuantities: Record<string, number>,
+    nextCustom: CustomQuantityItem,
+  ) => {
+    const selection = computePresetSelection(
+      QUICK_MENU_PRESETS,
+      nextQuantities,
+      language,
+      nextCustom,
+    );
+    setItem(selection.summaryText);
+    setAmountRaw(selection.amountRaw);
+  };
+
+  const handleMenuQuantityChange = (preset: QuickMenuPreset, delta: 1 | -1) => {
+    setMenuQuantities((prev) => {
+      const nextQty = Math.max(0, (prev[preset.id] ?? 0) + delta);
+      const next = { ...prev, [preset.id]: nextQty };
+      if (nextQty === 0) delete next[preset.id];
+      syncOrderSelection(next, customMenuItem);
+      return next;
+    });
+    setErrorKey(null);
+  };
+
+  const handleCustomMenuChange = (nextCustom: CustomQuantityItem) => {
+    const hadActive = customMenuItem.qty > 0 || Object.keys(menuQuantities).length > 0;
+    setCustomMenuItem(nextCustom);
+    if (nextCustom.qty > 0 || hadActive) {
+      syncOrderSelection(menuQuantities, nextCustom);
+    }
     setErrorKey(null);
   };
 
@@ -113,6 +157,8 @@ export function OrdersTab({
     setCustomerName('');
     setItem('');
     setAmountRaw('');
+    setMenuQuantities({});
+    setCustomMenuItem(EMPTY_CUSTOM_ITEM);
     setPaymentState('BelumBayar');
     setErrorKey(null);
     setIsFormOpen(false);
@@ -127,14 +173,14 @@ export function OrdersTab({
       <div className="min-w-0 space-y-4 lg:col-span-5">
         <section aria-labelledby="hasil-heading" className="buku-ledger-card p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="hasil-heading" className="buku-heading">{copy.summary.takingsLabel}</h2>
+            <h2 id="hasil-heading" className="buku-heading">{takingsHeading}</h2>
             <span className={paidStamp}><CheckCircle2 size={15} aria-hidden="true" />{summary.paidCount} {copy.summary.paidLabel}</span>
           </div>
           <p className="buku-figure buku-double-rule">{formatRmFromSen(summary.hasilHariIniSen)}</p>
           <p className="buku-note">{copy.summary.takingsNote}</p>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--buku-rule-line)] pt-3">
             <span className={unpaidStamp}><Clock size={15} aria-hidden="true" />{copy.summary.pendingLabel} ({summary.pendingCount})</span>
-            <span className="text-sm font-semibold">{copy.summary.unpaidAmountPrefix} {formatRmFromSen(summary.unpaidSen)}</span>
+            <span className="text-base font-semibold">{copy.summary.unpaidAmountPrefix} {formatRmFromSen(summary.unpaidSen)}</span>
           </div>
         </section>
 
@@ -156,20 +202,16 @@ export function OrdersTab({
                   aria-invalid={errorKey === 'required' && !customerName.trim()} aria-describedby={errorKey ? errorId : undefined}
                   value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder={copy.field.customerPlaceholder} />
               </div>
-              <fieldset>
-                <legend className="mb-2 text-sm font-bold">{copy.field.quickMenuLabel}</legend>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
-                  {QUICK_MENU_PRESETS.map((preset) => {
-                    const label = language === 'BM' ? preset.labelBm : preset.labelEn;
-                    return (
-                      <button key={preset.id} type="button" className="buku-choice text-left" onClick={() => applyQuickMenu(preset)}
-                        aria-pressed={item === label && amountRaw === preset.defaultAmount}>
-                        {label}<span className="block font-normal tabular-nums">RM {preset.defaultAmount}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
+              <QuantityStepperList
+                presets={QUICK_MENU_PRESETS}
+                quantities={menuQuantities}
+                language={language}
+                legend={copy.field.quickMenuLabel}
+                customItem={customMenuItem}
+                customNamePlaceholder={language === 'BM' ? 'cth. Teh Ais' : 'e.g. Teh Ais'}
+                onChangeQuantity={handleMenuQuantityChange}
+                onChangeCustomItem={handleCustomMenuChange}
+              />
               <div>
                 <label className="buku-label" htmlFor="order-item">{copy.field.item} *</label>
                 <input className="buku-input" id="order-item" maxLength={120} required
@@ -218,18 +260,16 @@ export function OrdersTab({
           </section>
         ) : (
           <>
-            <section aria-labelledby="unpaid-list-heading">
-              <h2 id="unpaid-list-heading" className="buku-heading mb-3 flex items-center gap-2">
-                <Clock size={20} className="text-[var(--buku-warn-line)]" aria-hidden="true" />{copy.summary.pendingLabel} ({summary.pendingCount})
+            <section aria-labelledby="unpaid-list-heading" className="buku-ledger-card">
+              <h2 id="unpaid-list-heading" className="buku-heading border-b border-[var(--buku-rule-line)] p-4 text-[var(--buku-warn-line)]">
+                {copy.summary.pendingLabel} ({summary.pendingCount})
               </h2>
               {summary.unpaidOrders.length === 0 ? (
-                <p className="buku-ledger-card flex items-center gap-2 p-4 text-[var(--buku-ok-ink)]">
-                  <CheckCircle2 size={18} aria-hidden="true" />{copy.empty.allPaid}
-                </p>
+                <p className="p-4 text-[var(--buku-ok-ink)]">{copy.empty.allPaid}</p>
               ) : (
-                <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1">
+                <ul className="buku-ruled-list">
                   {summary.unpaidOrders.map((order) => (
-                    <li key={order.id} className="buku-ledger-card border-l-4 border-l-[var(--buku-warn-line)] p-4">
+                    <li key={order.id} className="border-l-4 border-l-[var(--buku-warn-line)] p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="text-lg font-bold">{order.customerName}</p>
@@ -237,14 +277,14 @@ export function OrdersTab({
                         </div>
                         <div className="text-right">
                           <p className="text-xl font-bold tabular-nums">{formatRm(order.amount)}</p>
-                          <span className={unpaidStamp}><Clock size={14} aria-hidden="true" />{copy.summary.pendingLabel}</span>
+                          <span className={unpaidStamp}>{copy.summary.pendingLabel}</span>
                         </div>
                       </div>
-                      <div className="mt-3 border-t border-[var(--buku-rule-line)] pt-3 text-right">
+                      <div className="mt-3 text-right">
                         <button type="button" onClick={() => onMarkPaid(order.id)}
                           aria-label={`${copy.action.markPaid}: ${order.customerName}, ${formatRm(order.amount)}`}
-                          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#166534] px-4 font-bold text-white hover:bg-[#14532D] sm:w-auto">
-                          <CheckCircle2 size={18} aria-hidden="true" />{copy.action.markPaid}
+                          className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#166534] px-4 text-base font-bold text-white hover:bg-[#14532D] sm:w-auto">
+                          {copy.action.markPaid}
                         </button>
                       </div>
                     </li>
@@ -254,8 +294,8 @@ export function OrdersTab({
             </section>
             <section aria-labelledby="paid-list-heading" className="buku-ledger-card">
               <div className="border-b border-[var(--buku-rule-line)] p-4">
-                <h2 id="paid-list-heading" className="buku-heading flex items-center gap-2">
-                  <CheckCircle2 size={20} className="text-[var(--buku-ok-line)]" aria-hidden="true" />{copy.summary.paidLabel} ({summary.paidCount})
+                <h2 id="paid-list-heading" className="buku-heading text-[var(--buku-ok-ink)]">
+                  {copy.summary.paidLabel} ({summary.paidCount})
                 </h2>
                 <p className="buku-note mt-1">{copy.summary.reconcileHint}</p>
               </div>
@@ -272,7 +312,7 @@ export function OrdersTab({
                   ))}
                 </ul>
               )}
-              <p className="buku-total">{copy.summary.takingsLabel}<strong className="buku-double-rule">{formatRmFromSen(summary.hasilHariIniSen)}</strong></p>
+              <p className="buku-total">{takingsHeading}<strong className="buku-double-rule">{formatRmFromSen(summary.hasilHariIniSen)}</strong></p>
             </section>
           </>
         )}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COPY } from '../i18n/dictionary';
+import { COPY, QUICK_MENU_PRESETS } from '../i18n/dictionary';
 import {
   getDateWindow,
   getMytToday,
@@ -15,6 +15,7 @@ import {
 import {
   computeDailyOrderSummary,
   computeFinancialMetrics,
+  computePresetSelection,
   formatRmFromSen,
   parseRmAmount,
   toSen,
@@ -335,6 +336,30 @@ describe('BukuOS Domain & Invariants (spec.md T1-T8)', () => {
     expect(hasSampleData(cleared)).toBe(false);
     expect(cleared.orders).toHaveLength(1);
     expect(cleared.orders[0].customerName).toBe('Pelanggan Sebenar');
+  });
+
+  it('computes multi-item quantity summary and exact sen total from presets', () => {
+    const empty = computePresetSelection(QUICK_MENU_PRESETS, {}, 'EN');
+    expect(empty).toEqual({ summaryText: '', totalSen: 0, amountRaw: '' });
+
+    const multi = computePresetSelection(
+      QUICK_MENU_PRESETS,
+      { 'nl-ayam': 2, karipap: 1 },
+      'BM',
+    );
+    expect(multi.summaryText).toBe('Nasi Lemak Ayam x2, Karipap');
+    expect(multi.totalSen).toBe(1900);
+    expect(multi.amountRaw).toBe('19.00');
+
+    const withCustom = computePresetSelection(
+      QUICK_MENU_PRESETS,
+      { 'nl-ayam': 1 },
+      'EN',
+      { name: 'Teh Ais', unitPriceRaw: '3.50', qty: 2 },
+    );
+    expect(withCustom.summaryText).toBe('Nasi Lemak Ayam, Teh Ais x2');
+    expect(withCustom.totalSen).toBe(1450);
+    expect(withCustom.amountRaw).toBe('14.50');
   });
 });
 

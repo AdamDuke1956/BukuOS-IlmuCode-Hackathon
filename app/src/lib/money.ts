@@ -324,3 +324,62 @@ export function computeFinancialMetrics(
     estimatedMinutesSaved,
   };
 }
+
+export interface QuantityPresetLike {
+  id: string;
+  labelBm: string;
+  labelEn: string;
+  defaultAmount: string;
+}
+
+export interface CustomQuantityItem {
+  name: string;
+  unitPriceRaw: string;
+  qty: number;
+}
+
+/**
+ * Computes combined item summary text and integer-sen total for selected quick presets
+ * and an optional custom item with quantity.
+ */
+export function computePresetSelection(
+  presets: readonly QuantityPresetLike[],
+  quantities: Record<string, number>,
+  language: 'BM' | 'EN',
+  customItem?: CustomQuantityItem,
+): { summaryText: string; totalSen: number; amountRaw: string } {
+  const parts: string[] = [];
+  let totalSen = 0;
+
+  for (const preset of presets) {
+    const qty = Math.max(0, Math.floor(quantities[preset.id] ?? 0));
+    if (qty <= 0) continue;
+
+    const parsed = parseRmAmount(preset.defaultAmount);
+    const unitSen = parsed.ok ? parsed.sen : 0;
+    totalSen += unitSen * qty;
+
+    const label = language === 'BM' ? preset.labelBm : preset.labelEn;
+    parts.push(qty === 1 ? label : `${label} x${qty}`);
+  }
+
+  if (customItem) {
+    const qty = Math.max(0, Math.floor(customItem.qty));
+    if (qty > 0) {
+      const parsed = parseRmAmount(customItem.unitPriceRaw);
+      const unitSen = parsed.ok ? parsed.sen : 0;
+      totalSen += unitSen * qty;
+
+      const name = customItem.name.trim();
+      if (name) {
+        parts.push(qty === 1 ? name : `${name} x${qty}`);
+      }
+    }
+  }
+
+  return {
+    summaryText: parts.join(', '),
+    totalSen,
+    amountRaw: totalSen > 0 ? (totalSen / 100).toFixed(2) : '',
+  };
+}

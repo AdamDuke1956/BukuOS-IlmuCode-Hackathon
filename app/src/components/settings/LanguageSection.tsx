@@ -19,7 +19,6 @@ export function LanguageSection({ language, copy, onChange }: LanguageSectionPro
           </button>
         ))}
       </div>
-      <p className="buku-note mt-2">{copy.settings.language.note}</p>
     </section>
   );
 }
