@@ -1,3 +1,5 @@
+import { Button } from '@astryxdesign/core/Button';
+import { TextInput } from '@astryxdesign/core/TextInput';
 import {
   AlertCircle,
   Flame,
@@ -184,7 +186,7 @@ export function ExpensesTab({
       <div className="min-w-0 space-y-4 lg:col-span-5">
         <section aria-labelledby="daily-cost-heading" className="buku-ledger-card p-4 sm:p-6">
           <h2 className="buku-heading" id="daily-cost-heading">{dailyTotalHeading}</h2>
-          <p className="buku-figure buku-double-rule text-[var(--buku-danger-ink)]">{formatRmFromSen(dailyTotalSen)}</p>
+          <p className="buku-figure text-[var(--buku-danger-ink)]">{formatRmFromSen(dailyTotalSen)}</p>
           <p className="buku-note">{copy.expenses.dailyTotalNote}</p>
         </section>
 
@@ -207,34 +209,28 @@ export function ExpensesTab({
           <form onSubmit={handleSubmit} noValidate onChange={() => setErrorKey(null)} className="space-y-4">
             <fieldset>
               <legend className="buku-label">{copy.expenses.categoryField}</legend>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 min-[480px]:grid-cols-2">
                 {EXPENSE_CATEGORIES.map((cat) => (
-                  <button key={cat} type="button" aria-pressed={category === cat} onClick={() => setCategory(cat)}
-                    className="buku-choice inline-flex min-h-12 items-center justify-center gap-2 border-2">
-                    <CategoryIcon category={cat} />{copy.expenses.categories[cat]}
-                  </button>
+                  <Button key={cat} label={copy.expenses.categories[cat]}
+                    icon={<CategoryIcon category={cat} />}
+                    variant={category === cat ? 'primary' : 'secondary'} aria-pressed={category === cat}
+                    onClick={() => setCategory(cat)} />
                 ))}
               </div>
             </fieldset>
-            <div>
-              <label className="buku-label" htmlFor="expense-label">{copy.expenses.labelField} *</label>
-              <input id="expense-label" className="buku-input" maxLength={120} required
-                aria-invalid={errorKey === 'required' && !label.trim()} aria-describedby={errorKey ? errorId : undefined}
-                value={label} onChange={(e) => setLabel(e.target.value)} placeholder={copy.expenses.labelPlaceholder} />
-            </div>
-            <div>
-              <label className="buku-label" htmlFor="expense-amount">{copy.expenses.amountField} *</label>
-              <input id="expense-amount" className="buku-input font-bold tabular-nums" inputMode="decimal" required
-                aria-invalid={errorKey === 'invalidAmount'} aria-describedby={errorKey ? errorId : undefined}
-                value={amountRaw} onChange={(e) => setAmountRaw(e.target.value)} placeholder="12.00" />
-            </div>
+            <TextInput label={copy.expenses.labelField} isRequired width="100%"
+              value={label} onChange={(value) => setLabel(value)} placeholder={copy.expenses.labelPlaceholder}
+              status={errorKey === 'required' && !label.trim() ? { type: 'error' } : undefined} />
+            <TextInput label={copy.expenses.amountField} isRequired width="100%" inputMode="decimal"
+              value={amountRaw} onChange={(value) => setAmountRaw(value)} placeholder="12.00"
+              status={errorKey === 'invalidAmount' ? { type: 'error' } : undefined} />
             <div>
               <label className="buku-label" htmlFor="expense-date">{copy.field.date}</label>
               <input id="expense-date" className="buku-input" type="date" required
                 aria-invalid={errorKey === 'required' && !isValidDateString(expenseDate)} aria-describedby={errorKey ? errorId : undefined}
                 value={expenseDate} onChange={(e) => setExpenseDate(e.target.value)} />
             </div>
-            <button type="submit" className="buku-primary w-full">{copy.action.saveExpense}</button>
+            <Button type="submit" label={copy.action.saveExpense} variant="primary" width="100%" />
           </form>
         </section>
       </div>
@@ -299,25 +295,24 @@ export function ExpensesTab({
                     </div>
                     <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
                       {confirming && (
-                        <button type="button" className="min-h-11 rounded-md bg-[#991B1B] px-4 text-sm font-bold text-[#FFFDF8]"
-                          aria-label={`${copy.action.deleteExpense}: ${expense.label}`}
+                        <Button label={`${copy.action.deleteExpense}: ${expense.label}`} variant="destructive"
                           onClick={() => { onDeleteExpense(expense.id); setConfirmDeleteId(null); }}>
                           {copy.action.deleteExpense}
-                        </button>
+                        </Button>
                       )}
-                      <button type="button" className="buku-secondary flex items-center gap-2"
-                        aria-expanded={confirming} aria-label={`${confirming ? copy.action.cancel : copy.action.deleteExpense}: ${expense.label}`}
+                      <Button label={`${confirming ? copy.action.cancel : copy.action.deleteExpense}: ${expense.label}`}
+                        variant="secondary" aria-expanded={confirming}
+                        icon={!confirming ? <Trash2 size={16} aria-hidden="true" /> : undefined}
                         onClick={() => setConfirmDeleteId(confirming ? null : expense.id)}>
-                        {!confirming && <Trash2 size={16} aria-hidden="true" />}
                         {confirming ? copy.action.cancel : copy.action.deleteExpense}
-                      </button>
+                      </Button>
                     </div>
                   </li>
                 );
               })}
             </ul>
           )}
-          <p className="buku-total">{dateRange === 'day' ? dailyTotalHeading : copy.expenses.listTitle}<strong className="buku-double-rule text-[var(--buku-danger-ink)]">{formatRmFromSen(filteredTotalSen)}</strong></p>
+          <p className="buku-total">{dateRange === 'day' ? dailyTotalHeading : copy.expenses.listTitle}<strong className="text-[var(--buku-danger-ink)]">{formatRmFromSen(filteredTotalSen)}</strong></p>
         </section>
       </div>
     </div>

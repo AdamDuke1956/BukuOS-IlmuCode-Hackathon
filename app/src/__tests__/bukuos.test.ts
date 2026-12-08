@@ -34,6 +34,12 @@ import {
 } from '../lib/sampleData';
 import { DEFAULT_SETTINGS, sanitizeSettings } from '../lib/settings';
 import {
+  exportJson,
+  exportOrdersCsv,
+  parseCsvImport,
+  parseJsonImport,
+} from '../lib/exportImport';
+import {
   createEmptyStore,
   loadStore,
   saveStore,
@@ -452,6 +458,8 @@ describe('Settings contract (SET-00)', () => {
         font: 'comic',
         reduceMotion: 'yes',
         highContrast: 1,
+        underlineLinks: 'yes',
+        textSpacing: 1,
       }),
     ).toEqual(DEFAULT_SETTINGS);
     expect(sanitizeSettings(null)).toEqual(DEFAULT_SETTINGS);
@@ -462,6 +470,8 @@ describe('Settings contract (SET-00)', () => {
       font: 'serif' as const,
       reduceMotion: true,
       highContrast: true,
+      underlineLinks: true,
+      textSpacing: true,
     };
     expect(sanitizeSettings(picked)).toEqual(picked);
 
@@ -469,6 +479,64 @@ describe('Settings contract (SET-00)', () => {
     store.settings = picked;
     expect(saveStore(store, mem).ok).toBe(true);
     expect(loadStore(mem).store.settings).toEqual(picked);
+  });
+});
+
+describe('Export/import roundtrip (T9, ADR 0002)', () => {
+  const sampleStore = () => {
+    const store = createEmptyStore('EN');
+    store.orders = [
+      { id: 'ord-1', customerName: 'Kak Ana, Jr.', item: 'Nasi "Special" x2', amount: 15, paymentState: 'SudahBayar', date: '2026-12-08' },
+      { id: 'ord-2', customerName: 'Ahmad', item: 'Kuih Seri Muka', amount: 3.5, paymentState: 'BelumBayar', date: '2026-12-07' },
+    ];
+    store.expenses = [
+      { id: 'exp-1', label: 'Santan', category: 'BahanMasak', amount: 12, date: '2026-12-08' },
+    ];
+    store.settings = { ...DEFAULT_SETTINGS, theme: 'dark', font: 'serif', underlineLinks: true };
+    return store;
+  };
+
+  it('JSON export then import restores the identical store', () => {
+    const store = sampleStore();
+    expect(parseJsonImport(exportJson(store))).toEqual(store);
+  });
+
+  it('rejects duplicate ids and invalid records all-or-nothing', () => {
+    const store = sampleStore();
+    const dup = JSON.parse(exportJson(store)) as { orders: unknown[] };
+    dup.orders.push(dup.orders[0]);
+    expect(parseJsonImport(JSON.stringify(dup))).toBeNull();
+
+    const bad = JSON.parse(exportJson(store)) as { orders: { paymentState: string }[] };
+    bad.orders[0].paymentState = 'SeparuhBayar';
+    expect(parseJsonImport(JSON.stringify(bad))).toBeNull();
+
+    expect(parseJsonImport('not json')).toBeNull();
+    expect(parseJsonImport('{"version":2,"orders":[]}')).toBeNull();
+  });
+
+  it('CSV roundtrip keeps fields, states and dates with reassigned ids', () => {
+    const store = sampleStore();
+    const parsed = parseCsvImport(exportOrdersCsv(store.orders));
+    expect(parsed).not.toBeNull();
+    expect(parsed?.map(({ id: _id, ...rest }) => rest)).toEqual(
+      store.orders.map(({ id: _id, ...rest }) => rest),
+    );
+    expect(new Set(parsed?.map((o) => o.id))).toHaveLength(store.orders.length);
+  });
+
+  it('rejects bad CSV header and bad rows', () => {
+    expect(parseCsvImport('a,b,c\n1,2,3\n')).toBeNull();
+    expect(
+      parseCsvImport(
+        'id,customerName,item,amount,paymentState,date\r\nx,Ahmad,Kuih,-3,BelumBayar,2026-12-08\r\n',
+      ),
+    ).toBeNull();
+    expect(
+      parseCsvImport(
+        'id,customerName,item,amount,paymentState,date\r\nx,Ahmad,Kuih,3.00,BelumBayar,bukan-tarikh\r\n',
+      ),
+    ).toBeNull();
   });
 });
 
