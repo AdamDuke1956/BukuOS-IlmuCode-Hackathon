@@ -264,6 +264,11 @@ export const COPY = {
       setupButton: '+ Tetapkan Menu',
       availableLabel: 'Ada',
       soldOutLabel: 'Habis',
+      decreaseItem: 'Kurangkan',
+      customNameLabel: 'Nama item lain',
+      customPriceLabel: 'Harga seunit (RM)',
+      decreaseCustomLabel: 'Kurangkan item lain',
+      addCustomLabel: 'Tambah item lain',
     },
     error: {
       required: 'Sila isi semua ruangan wajib dengan betul.',
@@ -512,6 +517,11 @@ export const COPY = {
       setupButton: '+ Set Up Your Menu',
       availableLabel: 'Available',
       soldOutLabel: 'Sold Out',
+      decreaseItem: 'Decrease',
+      customNameLabel: 'Custom item name',
+      customPriceLabel: 'Unit price (RM)',
+      decreaseCustomLabel: 'Decrease custom item',
+      addCustomLabel: 'Add custom item',
     },
     error: {
       required: 'Please fill in all required fields correctly.',
