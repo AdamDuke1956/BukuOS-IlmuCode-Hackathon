@@ -40,6 +40,7 @@ import {
   STORAGE_KEY,
   type StorageLike,
 } from '../lib/storage';
+import { formatOrderReceipt } from '../lib/receipt';
 import type { Order } from '../types';
 
 class MemoryStorage implements StorageLike {
@@ -550,5 +551,30 @@ describe('Customer order search & filter (UI-07)', () => {
       '2026-12-06',
     ]);
     expect(allUnfiltered.paidSen).toBe(2120);
+  });
+
+  it('formats itemized WhatsApp receipts in BM and EN', () => {
+    const order: Order = {
+      id: 'ord-rec-1',
+      customerName: 'Kak Ana',
+      item: 'Nasi Lemak Ayam x2, Karipap',
+      amount: 19,
+      paymentState: 'SudahBayar',
+      date: '2026-12-08',
+    };
+
+    const bmReceipt = formatOrderReceipt(order, 'BM');
+    expect(bmReceipt).toContain('Resit BukuOS');
+    expect(bmReceipt).toContain('Pelanggan: Kak Ana');
+    expect(bmReceipt).toContain('- Nasi Lemak Ayam x2');
+    expect(bmReceipt).toContain('- Karipap');
+    expect(bmReceipt).toContain('Jumlah: RM 19.00');
+    expect(bmReceipt).toContain('Status: Sudah Bayar');
+
+    const enReceipt = formatOrderReceipt(order, 'EN');
+    expect(enReceipt).toContain('BukuOS Receipt');
+    expect(enReceipt).toContain('Customer: Kak Ana');
+    expect(enReceipt).toContain('Total: RM 19.00');
+    expect(enReceipt).toContain('Status: Paid');
   });
 });

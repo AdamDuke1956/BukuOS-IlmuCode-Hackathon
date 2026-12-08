@@ -1,12 +1,16 @@
 import {
   AlertCircle,
   ArrowLeft,
+  Check,
   CheckCircle2,
   Clock,
+  Copy,
+  Share2,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { formatDisplayDate, getFilterDates, isValidDateString } from '../lib/date';
 import { filterOrders } from '../lib/ledger';
+import { copyTextToClipboard, formatOrderReceipt } from '../lib/receipt';
 import {
   QUICK_MENU_PRESETS,
   type CopyBundle,
@@ -64,6 +68,7 @@ export function OrdersTab({
   const [dateRange, setDateRange] = useState<ListDateRange>('day');
   const [statusFilter, setStatusFilter] = useState<OrderStatusFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [copiedOrderId, setCopiedOrderId] = useState<string | null>(null);
   const [errorKey, setErrorKey] = useState<ValidationErrorKey | null>(null);
 
   const nameInputRef = useRef<HTMLInputElement | null>(null);
@@ -121,6 +126,17 @@ export function OrdersTab({
     setDateRange('day');
     setStatusFilter('all');
     setSearchQuery('');
+  };
+
+  const handleCopyReceipt = async (order: Order) => {
+    const text = formatOrderReceipt(order, language);
+    const ok = await copyTextToClipboard(text);
+    if (ok) {
+      setCopiedOrderId(order.id);
+      window.setTimeout(() => {
+        setCopiedOrderId((current) => (current === order.id ? null : current));
+      }, 2000);
+    }
   };
 
   const openForm = () => {
@@ -381,23 +397,58 @@ export function OrdersTab({
                 </div>
                 {paidFiltered.length === 0 ? <p className="p-4">{copy.empty.noPaidYet}</p> : (
                   <ul className="buku-ruled-list">
-                    {paidFiltered.map((order) => (
-                      <li key={order.id} className="flex items-center justify-between gap-3 px-4 py-3">
-                        <div className="min-w-0">
-                          <p className="font-bold">{order.customerName}</p>
-                          <p>{order.item}</p>
-                          {dateRange !== 'day' && (
-                            <p className="mt-0.5 text-sm font-semibold text-[var(--buku-ink-muted)]">
-                              <time dateTime={order.date}>{formatDisplayDate(order.date, language)}</time>
-                            </p>
-                          )}
-                        </div>
-                        <div className="text-right">
-                          <p className="text-lg font-bold text-[var(--buku-ok-ink)] tabular-nums">{formatRm(order.amount)}</p>
-                          <span className={paidStamp}>{copy.summary.paidLabel}</span>
-                        </div>
-                      </li>
-                    ))}
+                    {paidFiltered.map((order) => {
+                      const isCopied = copiedOrderId === order.id;
+                      const receiptUrl = `https://wa.me/?text=${encodeURIComponent(
+                        formatOrderReceipt(order, language),
+                      )}`;
+                      return (
+                        <li key={order.id} className="px-4 py-3">
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="font-bold">{order.customerName}</p>
+                              <p>{order.item}</p>
+                              {dateRange !== 'day' && (
+                                <p className="mt-0.5 text-sm font-semibold text-[var(--buku-ink-muted)]">
+                                  <time dateTime={order.date}>{formatDisplayDate(order.date, language)}</time>
+                                </p>
+                              )}
+                            </div>
+                            <div className="text-right">
+                              <p className="text-lg font-bold text-[var(--buku-ok-ink)] tabular-nums">{formatRm(order.amount)}</p>
+                              <span className={paidStamp}>{copy.summary.paidLabel}</span>
+                            </div>
+                          </div>
+                          <div className="mt-2.5 flex flex-wrap justify-end gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handleCopyReceipt(order)}
+                              aria-label={`${copy.receipt.copyAction}: ${order.customerName}`}
+                              className="buku-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-sm"
+                            >
+                              {isCopied ? (
+                                <Check size={15} aria-hidden="true" />
+                              ) : (
+                                <Copy size={15} aria-hidden="true" />
+                              )}
+                              {isCopied
+                                ? copy.receipt.copiedFeedback
+                                : copy.receipt.copyAction}
+                            </button>
+                            <a
+                              href={receiptUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${copy.receipt.whatsappAction}: ${order.customerName}`}
+                              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[var(--buku-ok-line)] bg-[#166534] px-3 py-1.5 text-sm font-bold text-white hover:bg-[#14532D]"
+                            >
+                              <Share2 size={15} aria-hidden="true" />
+                              {copy.receipt.whatsappAction}
+                            </a>
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
                 <p className="buku-total">{dateRange === 'day' ? takingsHeading : copy.summary.paidLabel}<strong className="buku-double-rule">{formatRmFromSen(paidFilteredSen)}</strong></p>
