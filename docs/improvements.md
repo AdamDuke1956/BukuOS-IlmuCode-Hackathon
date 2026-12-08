@@ -2,30 +2,39 @@
 
 ### Background
 
-The core loop works. Guards, tests, and the build pass today. The gaps are deployment evidence, doc drift after the cost and ROI tabs landed, and missing record controls such as edit, delete for orders, and export.. Five were read in depth. The rest were screened and are listed at the end with a transfer note or a reason nothing transfers.
+The core loop works. Guards, tests, and the build pass today. The gaps are deployment evidence, doc drift after the cost and ROI tabs landed, and missing record controls such as edit, delete for orders, and export. Five were read in depth. The rest were screened and are listed at the end with a transfer note or a reason nothing transfers. This single list grows by appending the next number to Progress and Scope over time. Never a new section. Build order sits in the Depends on column.
 
 ### Progress
 
-| No  | ID      | Title                                                                   | Priority | Effort | Owner          | Status |
-| --- | ------- | ----------------------------------------------------------------------- | -------- | ------ | -------------- | ------ |
-| 1   | DEP-01  | Live URL is not recorded and could not be reached from checked accounts | P0       | S      | Task A         |        |
-| 2   | DEP-02  | No reproducible deploy path in the repo                                 | P0       | S      | Task A         |        |
-| 3   | DOC-01  | Submission deadline is still TBD in the verifier header                 | P0       | S      | Task E         |        |
-| 4   | DOC-02  | All verifier gates are unchecked on submission morning                  | P0       | M      | Task C, Task E |        |
-| 5   | WF-01   | Export and import are decided in ADR 0002 and spec T9, but not built    | P1       | L      | Task A         |        |
-| 6   | UI-01   | Sample data mixes into the real ledger and its takings                  | P1       | M      | Task B         |        |
-| 7   | UI-02   | Orders cannot be edited or deleted                                      | P1       | L      | Task A, Task B |        |
-| 8   | UI-03   | Mark paid is one-way, and success messages are screen-reader only       | P1       | M      | Task B         |        |
-| 9   | UI-04   | Quantity steppers exist on the `dev` branch only                        | P1       | M      | Task B         |        |
-| 10  | DOC-03  | Design doc shows two screens. The app ships three tabs                  | P1       | S      | Task C         |        |
-| 11  | PWA-01  | Manifest has one SVG icon entry for 192 and 512                         | P1       | S      | Task A         |        |
-| 12  | PWA-02  | Service worker cache version is a hand-edited constant                  | P1       | S      | Task A         |        |
-| 13  | CODE-01 | Tests cover domain logic only, in one file, node environment            | P1       | M      | Task A         |        |
-| 14  | UI-05   | Inline BM and EN strings bypass the copy dictionary                     | P2       | S      | Task B         |        |
-| 15  | UI-06   | Form error clears on any keystroke, for all fields at once              | P2       | S      | Task B         |        |
-| 16  | UI-07   | No search or filter once a week of orders piles up                      | P2       | M      | Task B         |        |
-| 17  | PWA-03  | "Today" is frozen when the app loads                                    | P2       | S      | Task A         |        |
-| 18  | WF-02   | `dev` branch forked before the `app/` and `docs/` restructure           | P1       | S      | Task A         |        |
+| No | ID | Title | Priority | Effort | Owner | Depends on | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | DEP-01 | Live URL is not recorded and could not be reached from checked accounts | P0 | S | Task A | — | |
+| 2 | DEP-02 | No reproducible deploy path in the repo | P0 | S | Task A | — | |
+| 3 | DOC-01 | Submission deadline is still TBD in the verifier header | P0 | S | Task E | — | |
+| 4 | DOC-02 | All verifier gates are unchecked on submission morning | P0 | M | Task C, Task E | DEP-01 | |
+| 5 | WF-01 | Export and import are decided in ADR 0002 and spec T9, but not built | P1 | L | Task A | — | |
+| 6 | UI-01 | Sample data mixes into the real ledger and its takings | P1 | M | Task B | — | |
+| 7 | UI-02 | Orders cannot be edited or deleted | P1 | L | Task A, Task B | — | |
+| 8 | UI-03 | Mark paid is one-way, and success messages are screen-reader only | P1 | M | Task B | — | |
+| 9 | UI-04 | Quantity steppers exist on the `dev` branch only | P1 | M | Task B | WF-02 | |
+| 10 | DOC-03 | Design doc shows two screens. The app ships three tabs | P1 | S | Task C | — | |
+| 11 | PWA-01 | Adaptive PWA icons: PNG 192/512, separate maskable, apple touch icon | P1 | S | Task A | DEP-02 | |
+| 12 | PWA-02 | Service worker cache version is a hand-edited constant | P1 | S | Task A | PWA-01 | |
+| 13 | CODE-01 | Tests cover domain logic only, in one file, node environment | P1 | M | Task A | — | |
+| 14 | UI-05 | Inline BM and EN strings bypass the copy dictionary | P2 | S | Task B | — | |
+| 15 | UI-06 | Form error clears on any keystroke, for all fields at once | P2 | S | Task B | UI-02 | |
+| 16 | UI-07 | No search or filter once a week of orders piles up | P2 | M | Task B | WF-01 | |
+| 17 | PWA-03 | "Today" is frozen when the app loads | P2 | S | Task A | — | |
+| 18 | WF-02 | `dev` branch forked before the `app/` and `docs/` restructure | P1 | S | Task A | — | |
+| 19 | SET-00 | Settings contract: one stored settings object, defaults, apply helper | P1 | S | Task A | — | |
+| 20 | ADB-01 | Guide: wireless debugging, pair, connect, reverse, `localhost:5173` | P1 | S | Task A | — | |
+| 21 | HOME-01 | Add to Home guide: first-run card, permanent hide, gone when installed | P1 | M | Task B | — | |
+| 22 | SET-01 | Settings tab shell with six sections in order | P1 | M | Task B | SET-00 | |
+| 23 | SET-02 | Language toggle moves from header into Settings | P1 | S | Task B | SET-01 | |
+| 24 | SET-03 | Appearance: Light, Dark, System | P1 | L | Task B | SET-00, SET-01 | |
+| 25 | SET-04 | Accessibility: text size, font, display and motion | P1 | M | Task B | SET-01 | |
+| 26 | SET-05 | Import and export data section ui (logic in WF-01) | P1 | S | Task B | SET-01 | |
+| 27 | SET-06 | Privacy Notice and About with GitHub repo link, last section | P1 | S | Task C, Task B | SET-01 | |
 
 ### Scope of work
 
@@ -139,7 +148,7 @@ The core loop works. Guards, tests, and the build pass today. The gaps are deplo
       - `app/public/icons/bukuos-icon.svg`
     - **Expected:** Installable PWA icons that Android launchers accept, normally PNG at 192 and 512, with `any` and `maskable` purposes kept separate.
     - **Actual:** A single SVG entry declares sizes "192x192 512x512" with purpose "any maskable". Some Android browsers ignore SVG-only entries, so the install prompt and home screen icon can fail even though offline caching works.
-    - **Suggested fix:** Export PNG icons at 192 and 512 from the SVG. List `any` and `maskable` as separate entries. Add the PNG files to the service worker shell list in the same change.
+    - **Suggested fix:** Export `icon-192.png` and `icon-512.png` from the SVG as `any` icons. Export `icon-maskable-512.png` full-bleed with no rounded corners, background `#8B261D` to match the SVG tile, and the centred 555 badge kept inside the central safe zone. Add `apple-touch-icon` as a 180 PNG and split manifest entries so `any` and `maskable` are separate. Add the PNG files to `APP_SHELL` in `sw.js` and bump `CACHE_NAME` to `bukuos-shell-v2` in the same commit, which also settles PWA-02.
 
 12. **PWA-02: Service worker cache version is a hand-edited constant** (P1, S, Task A)
 
@@ -205,6 +214,74 @@ The core loop works. Guards, tests, and the build pass today. The gaps are deplo
     - **Actual:** `dev` sits on the pre-restructure flat layout (44 files differ, mostly moves) plus one UI commit. Merging it now would collide across the whole tree for one component.
     - **Suggested fix:** Port the stepper commit by hand per UI-04, then delete `dev` locally and on the remote after the port lands. No other work is stranded on it.
 
+19. **SET-00: Settings contract** (P1, S, Task A). Depends on nothing. Land this first.
+
+    - **Contract.** One optional `settings` object on `BukuOsStore`. Old v1 data without the field loads unchanged. Sanitize in `storage.ts` with defaults, same style as `sanitizeOrder` at `storage.ts:35-66`.
+    - **Fields.** `theme`: `system`, `light`, `dark`, default `system`. `textSize`: `standard`, `large`, `xlarge`, default `standard`. `font`: `sans`, `serif`, default `sans`. `reduceMotion`: boolean, default false. `highContrast`: boolean, default false.
+    - **Not in the contract.** Language stays in the existing `store.language` field. No duplicate source of truth.
+    - **Helper.** New `lib/settings.ts` exports `DEFAULT_SETTINGS`, `sanitizeSettings`, and `applySettings(settings)`. `applySettings` sets `data-theme`, `data-textsize`, `data-font`, `data-motion`, and `data-contrast` on `document.documentElement`. CSS in later tasks reads those attributes.
+    - **Done check.** Existing saved stores load with defaults. A unit test covers sanitize defaults and invalid values falling back.
+
+20. **ADB-01: Wireless ADB reverse guide** (P1, S, Task A). Depends on nothing. Docs only, so it can land any time.
+
+    - **Deliverable.** New `docs/adb-wireless.md`, plus one link row in `README.md` Artifacts by Task C in the same commit or a follow-up.
+    - **Sections in order.**
+      1. Developer options on the phone. Tap build number seven times to enable Developer options. Turn on Wireless debugging. Keep phone and PC on the same Wi-Fi. Open Pair device and note the IP, pairing port, and pairing code.
+      2. Local machine. Run `adb devices` first. Then `adb pair <ip>:<pairPort> <code>`. Then `adb connect <ip>:<connectPort>`. Note the pair port and connect port are different numbers. Then `adb reverse tcp:5173 tcp:5173`. Confirm with `adb devices` that the phone shows as `device`, not `unauthorized` or `offline`.
+      3. Run the dev server from `app/` with `npm run dev`. Vite already binds `127.0.0.1`, set for reverse forwarding in commit `9c11b10`, at `app/vite.config.ts:8`.
+      4. Phone browser. Open Chrome (Android) or Safari at `http://localhost:5173`. The reverse rule forwards phone `localhost` to the PC dev server. Add a note that `adb reverse` is Android only, and iPhone Safari needs the PC LAN address instead, which the current `127.0.0.1` host will refuse.
+    - **Troubleshooting.** Four short entries: port moved to 5174 in the terminal, so rerun `adb reverse` for that port. Phone reboot or Wi-Fi change, so rerun connect and reverse. `unauthorized`, so accept the prompt on the phone. Blank page, so check the dev server terminal is still running.
+    - **Done check.** A second person follows the doc on a fresh phone and reaches the app in a mobile browser without extra help.
+
+21. **HOME-01: Add to Home guide** (P1, M, Task B). Depends on nothing. Own storage key, so it never waits on SET-00.
+
+    - **Files.** New `app/src/components/AddToHomeGuide.tsx`, one mount line in `App.tsx` above the bottom nav, one new dictionary block for guide copy in BM and EN.
+    - **Behaviour.** Show once on first run only. Hide forever when the X is tapped, stored under its own key `bukuos_addtohome_dismissed`, outside the main store. Never render when already installed, checked two ways: `matchMedia('(display-mode: standalone)')` and iOS `navigator.standalone`. Also hide after a `beforeinstallprompt` accept event in the same session.
+    - **Content.** Android Chrome steps: browser menu, then Install app or Add to Home screen. iPhone Safari steps: Share, then Add to Home Screen. Pick the shown steps by user agent, with Android copy as default.
+    - **Placement.** Card pinned above the mobile bottom nav, below `main`. Not a modal. The X is at least 44px and labelled in both languages.
+    - **Done check.** Fresh browser shows the card once. X hides it across reloads. Installed PWA shows nothing.
+
+22. **SET-01: Settings tab shell** (P1, M, Task B). Depends on SET-00.
+
+    - **Files.** `app/src/App.tsx` tab wiring only, new `components/settings/SettingsTab.tsx`, stub section components.
+    - **Work.** Add `settings` to `TabId` via SET-00's contract change, add the fourth tab to mobile and desktop nav with a settings icon, and call `applySettings(store.settings)` in one effect. Mobile nav goes from three columns to four. Labels stay short: `Tetapan` / `Settings`.
+    - **Section order.** Language, Appearance, Accessibility, Import and export data, Privacy Notice, About last.
+    - **Conflict rule.** One component file per settings section, named in SET-02 to SET-06. Each task adds copy keys in its own dictionary block. No task edits another task's section file.
+    - **Done check.** Settings tab opens with no data loss on the other tabs, and stub sections render their headings in BM and EN.
+
+23. **SET-02: Language section** (P1, S, Task B). Depends on SET-01.
+
+    - **Files.** New `components/settings/LanguageSection.tsx`.
+    - **Work.** Move the BM and EN toggle into the section, bound to the existing `store.language` handler. Remove the header toggle in `Header.tsx:51-56` only after the settings toggle works, so there is never a moment with no language switch.
+    - **Done check.** Toggle in Settings switches all copy, and the header no longer duplicates the control.
+
+24. **SET-03: Appearance, Light, Dark, System** (P1, L, Task B). Depends on SET-00 and SET-01.
+
+    - **Files.** `app/src/index.css` tokens first, then new `components/settings/AppearanceSection.tsx`, then one effect addition in `App.tsx`.
+    - **Work.** Define semantic variables for paper, card, ink, muted text, borders, and button surfaces under `:root` and `[data-theme="dark"]`. Map System to `prefers-color-scheme` in `applySettings`. Replace arbitrary hex card and input colours in tab components with the existing `buku-ledger-card` and `buku-input` classes, tokens first and components second, so each commit stays deployable. The maroon header stays maroon in both themes.
+    - **Done check.** At 390px, all tabs plus Settings show no light card surfaces in Dark, and System follows the phone setting. Body text contrast holds at 4.5 to 1 in both themes.
+
+25. **SET-04: Accessibility section** (P1, M, Task B). Depends on SET-01.
+
+    - **Files.** New `components/settings/AccessibilitySection.tsx`, `index.css` attribute rules, one effect addition in `App.tsx`.
+    - **Text size.** `standard`, `large`, `xlarge` map to root font-size 100, 115, and 130 percent. Tailwind sizes are rem based, so the root change scales the app. Check bottom nav labels and stamps at xlarge for wrapping.
+    - **Font.** `sans` is the current system stack at `index.css:28`. `serif` switches the body stack to Georgia and Times New Roman, matching `.buku-serif` at `index.css:34`.
+    - **Display and motion.** `reduceMotion` adds a `data-motion="reduce"` rule that stops transitions, extending the existing `prefers-reduced-motion` block at `index.css:97-100`. `highContrast` switches muted text and border variables to darker values in both themes.
+    - **Done check.** Each control changes the app live on all tabs, survives reload, and returns to defaults when reset.
+
+26. **SET-05: Import and export data section** (P1, S, Task B). Depends on SET-01. Logic is WF-01, not this task.
+
+    - **Files.** New `components/settings/DataSection.tsx` only.
+    - **Work.** Render the section with Export and Import buttons in a visibly pending state, plus one honest line in BM and EN that the feature lands with WF-01. No dead buttons that look functional.
+    - **Done check.** Section sits between Accessibility and Privacy Notice. When WF-01 lands, Task A wires the handlers in this file only, with no shell changes.
+
+27. **SET-06: Privacy Notice and About** (P1, S, Task C copy, Task B mount). Depends on SET-01.
+
+    - **Files.** New `components/settings/AboutSection.tsx`, copy keys in dictionary.
+    - **Privacy Notice content.** Based on ILMUcode Hackathon Terms 16.1 and 16.2, in plain words: records stay on this phone in browser storage, no bank, e-wallet, or customer contact fields exist, export is by the user's own action only, and clearing browser data deletes the ledger. State that sample data is fake. No legal claim beyond the hackathon terms.
+    - **About content.** App name Buku555 Digital, the offline purpose line, and an open-source row: GitHub icon plus text link to `https://github.com/AdamDuke1956/IlmuCode-Hackathon`. About is the bottom-most section.
+    - **Done check.** Both sections render in BM and EN from dictionary keys owned by this task, and the GitHub link opens the repo.
+
 ### How to test
 
 - Run `npm test` and `npm run check` from `app/` before any commit, per `docs/AGENTS.md`.
@@ -212,6 +289,11 @@ The core loop works. Guards, tests, and the build pass today. The gaps are deplo
 - Toggle BM and EN across all three tabs. Confirm no order data changes and no layout breaks.
 - In DevTools Network, add and pay an order. Confirm zero requests carry user data.
 - For DEP-01, open the live URL in a private browser window on the phone. Confirm the app loads with empty storage.
+
+- Settings: change theme, text size, font, and motion in Settings. Reload and confirm each persists. Render Settings in BM and EN.
+- Add to Home: fresh browser shows the card once, the X hides it after reload, and the installed PWA shows nothing.
+- Icons: install to the home screen on Android. Confirm the unmasked and masked icons look right.
+- Wireless ADB: follow ADB-01 on a second phone through localhost:5173.
 
 ### Done when
 
@@ -221,6 +303,6 @@ The core loop works. Guards, tests, and the build pass today. The gaps are deplo
 
 ### Delivery
 
-Work P0 items in order today. Owners follow `plan.md`: Task A owns core and deployment, Task B owns UI and copy, Task C owns docs and the verifier, Task D owns real user evidence and demo, Task E owns sign-off. Coordinate before editing another owner's files. Use conventional commit prefixes, and keep every commit deployable.
+Work P0 items in order today. Owners follow `plan.md`: Task A owns core and deployment, Task B owns UI and copy, Task C owns docs and the verifier, Task D owns real user evidence and demo, Task E owns sign-off. Coordinate before editing another owner's files. Use conventional commit prefixes, and keep every commit deployable. Settings build order: SET-00 contract first, then ADB-01, PWA-01, and HOME-01 in parallel lanes with separate files. SET-03 and SET-04 add their App.tsx effect lines one at a time.
 
 **Related artifacts:** [Verifier](verifier.md) · [Plan](plan.md) · [Design](design.md) · [ADR 0002](adr/0002-export-import.md) · [README](../README.md)
