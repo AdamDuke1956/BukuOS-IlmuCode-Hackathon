@@ -65,7 +65,7 @@ function PresetRow({ preset, copy, onUpdate, onRemove }: PresetRowProps) {
         value={name}
         onChange={(e) => setName(e.target.value)}
         onBlur={commitName}
-        className="min-h-10 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base font-semibold"
+        className="min-h-11 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base font-semibold"
       />
       <input
         type="text"
@@ -74,13 +74,13 @@ function PresetRow({ preset, copy, onUpdate, onRemove }: PresetRowProps) {
         value={priceRaw}
         onChange={(e) => setPriceRaw(e.target.value)}
         onBlur={commitPrice}
-        className="min-h-10 w-24 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base font-bold tabular-nums"
+        className="min-h-11 w-24 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base font-bold tabular-nums"
       />
       <button
         type="button"
         aria-pressed={available}
         onClick={() => onUpdate(preset.id, { available: !available })}
-        className={`min-h-10 rounded border px-2.5 text-xs font-bold ${
+        className={`min-h-11 rounded border px-2.5 text-xs font-bold ${
           available
             ? 'border-[var(--buku-ok-line)] bg-[var(--buku-ok-bg)] text-[var(--buku-ok-ink)]'
             : 'border-[var(--buku-control-border)] bg-[var(--buku-cream)] text-[var(--buku-ink-muted)]'
@@ -92,7 +92,7 @@ function PresetRow({ preset, copy, onUpdate, onRemove }: PresetRowProps) {
         type="button"
         onClick={() => onRemove(preset.id)}
         aria-label={`${copy.menu.removeAria}: ${preset.name}`}
-        className="grid size-10 shrink-0 place-items-center rounded border border-transparent text-[#991B1B] hover:border-[#991B1B] hover:bg-[#FEE2E2]"
+        className="grid size-11 shrink-0 place-items-center rounded border border-transparent text-[#991B1B] hover:border-[#991B1B] hover:bg-[#FEE2E2]"
       >
         <Trash2 size={16} aria-hidden="true" />
       </button>
@@ -116,19 +116,49 @@ export function EditMenuModal({
   const [newPriceRaw, setNewPriceRaw] = useState('');
   const [addError, setAddError] = useState(false);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     if (!isOpen) return;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     nameInputRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        onClose();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getClientRects().length > 0);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused && document.contains(previouslyFocused)) {
+        previouslyFocused.focus();
+      }
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -161,6 +191,7 @@ export function EditMenuModal({
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-menu-modal-title"
@@ -174,7 +205,7 @@ export function EditMenuModal({
             type="button"
             onClick={onClose}
             aria-label={copy.menu.doneButton}
-            className="grid size-10 place-items-center rounded text-[var(--buku-ink-muted)] hover:bg-[var(--buku-cream)]"
+            className="grid size-11 place-items-center rounded text-[var(--buku-ink-muted)] hover:bg-[var(--buku-cream)]"
           >
             <X size={20} aria-hidden="true" />
           </button>

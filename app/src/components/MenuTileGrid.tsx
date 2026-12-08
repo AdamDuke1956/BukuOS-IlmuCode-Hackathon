@@ -27,7 +27,6 @@ interface MenuTileGridProps {
 export function MenuTileGrid({
   presets,
   quantities,
-  language,
   copy,
   customItem,
   onChangeQuantity,
@@ -36,7 +35,6 @@ export function MenuTileGrid({
   onUpdatePreset,
   onRemovePreset,
 }: MenuTileGridProps) {
-  const bm = language === 'BM';
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showCustomRow, setShowCustomRow] = useState(false);
 
@@ -46,14 +44,14 @@ export function MenuTileGrid({
 
   return (
     <>
-      <fieldset className="space-y-2.5">
+      <div role="group" aria-labelledby="menu-grid-title" className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <legend className="buku-label mb-0">{copy.menu.title}</legend>
+          <h3 id="menu-grid-title" className="buku-label mb-0">{copy.menu.title}</h3>
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
             aria-label={copy.menu.editButton}
-            className="grid size-9 place-items-center rounded text-[var(--buku-ink-muted)] hover:bg-[var(--buku-cream)] hover:text-[var(--buku-ink)]"
+            className="grid size-11 place-items-center rounded text-[var(--buku-ink-muted)] hover:bg-[var(--buku-cream)] hover:text-[var(--buku-ink)]"
           >
             <Pencil size={17} aria-hidden="true" />
           </button>
@@ -108,12 +106,8 @@ export function MenuTileGrid({
                       <button
                         type="button"
                         onClick={() => onChangeQuantity(preset, -1)}
-                        aria-label={
-                          bm
-                            ? `Kurangkan ${preset.name}`
-                            : `Decrease ${preset.name}`
-                        }
-                        className="grid size-7 place-items-center rounded border border-[#85735B] bg-white text-[#1F1A17] hover:bg-[#ECE1CA]"
+                        aria-label={`${copy.menu.decreaseItem} ${preset.name}`}
+                        className="relative grid size-7 place-items-center rounded border border-[#85735B] bg-white text-[#1F1A17] hover:bg-[#ECE1CA] after:absolute after:-inset-2 after:content-['']"
                       >
                         <Minus size={14} aria-hidden="true" />
                       </button>
@@ -136,7 +130,7 @@ export function MenuTileGrid({
               }
             }}
             aria-expanded={customOpen}
-            className="text-sm font-bold text-[#8B261D] underline underline-offset-4 hover:text-[#6E1D16]"
+            className="inline-flex min-h-11 items-center text-sm font-bold text-[#8B261D] underline underline-offset-4 hover:text-[#6E1D16]"
           >
             {copy.menu.customPill}
           </button>
@@ -148,18 +142,18 @@ export function MenuTileGrid({
               <input
                 type="text"
                 maxLength={80}
-                aria-label={bm ? 'Nama item lain' : 'Custom item name'}
+                aria-label={copy.menu.customNameLabel}
                 placeholder={copy.menu.customPlaceholder}
                 value={customItem.name}
                 onChange={(e) =>
                   onChangeCustomItem({ ...customItem, name: e.target.value })
                 }
-                className="min-h-10 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base"
+                className="min-h-11 min-w-0 flex-1 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base"
               />
               <input
                 type="text"
                 inputMode="decimal"
-                aria-label={bm ? 'Harga seunit (RM)' : 'Unit price (RM)'}
+                aria-label={copy.menu.customPriceLabel}
                 placeholder="RM 0.00"
                 value={customItem.unitPriceRaw}
                 onChange={(e) =>
@@ -168,7 +162,7 @@ export function MenuTileGrid({
                     unitPriceRaw: e.target.value,
                   })
                 }
-                className="min-h-10 w-24 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base font-bold tabular-nums"
+                className="min-h-11 w-24 rounded border border-[var(--buku-control-border)] bg-white px-2.5 text-base font-bold tabular-nums"
               />
               <div className="flex items-center gap-1">
                 {customItem.qty > 0 && (
@@ -181,10 +175,8 @@ export function MenuTileGrid({
                           qty: Math.max(0, customItem.qty - 1),
                         })
                       }
-                      aria-label={
-                        bm ? 'Kurangkan item lain' : 'Decrease custom item'
-                      }
-                      className="grid size-10 place-items-center rounded border border-[var(--buku-control-border)] bg-white text-[var(--buku-ink)] hover:bg-[#ECE1CA]"
+                      aria-label={copy.menu.decreaseCustomLabel}
+                      className="grid size-11 place-items-center rounded border border-[var(--buku-control-border)] bg-white text-[var(--buku-ink)] hover:bg-[#ECE1CA]"
                     >
                       <Minus size={16} aria-hidden="true" />
                     </button>
@@ -201,8 +193,8 @@ export function MenuTileGrid({
                       qty: customItem.qty + 1,
                     })
                   }
-                  aria-label={bm ? 'Tambah item lain' : 'Add custom item'}
-                  className="grid size-10 place-items-center rounded bg-[#8B261D] text-white hover:bg-[#6E1D16]"
+                  aria-label={copy.menu.addCustomLabel}
+                  className="grid size-11 place-items-center rounded bg-[#8B261D] text-white hover:bg-[#6E1D16]"
                 >
                   <Plus size={16} aria-hidden="true" />
                 </button>
@@ -210,7 +202,7 @@ export function MenuTileGrid({
             </div>
           </div>
         )}
-      </fieldset>
+      </div>
 
       <EditMenuModal
         isOpen={isModalOpen}
