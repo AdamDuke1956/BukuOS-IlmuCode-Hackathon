@@ -210,8 +210,8 @@ export function OrdersTab({
         ) : (
           <section className="buku-ledger-card p-4 sm:p-6" aria-labelledby="add-order-heading">
             <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--buku-rule-line)] pb-3">
-              <h2 id="add-order-heading" className="buku-heading">{copy.nav.addOrder}</h2>
-              <Button label={copy.nav.back} variant="secondary" icon={<ArrowLeft size={16} aria-hidden="true" />} onClick={closeForm} />
+              <h2 id="add-order-heading" className="buku-heading min-w-0 flex-1">{copy.nav.addOrder}</h2>
+              <Button label={copy.nav.back} variant="secondary" className="shrink-0" icon={<ArrowLeft size={16} aria-hidden="true" />} onClick={closeForm} />
             </div>
             {errorKey && <div id={errorId} role="alert" className="buku-error"><AlertCircle size={20} className="shrink-0" aria-hidden="true" />{copy.error[errorKey]}</div>}
             <form onSubmit={handleSubmit} noValidate className="space-y-4" onChange={() => setErrorKey(null)}>

@@ -8,6 +8,7 @@ const tabs = ['orders', 'expenses', 'roi', 'settings'];
 const viewports = [
   { name: 'phone', width: 390, height: 844, theme: 'light' },
   { name: 'phone-dark', width: 390, height: 844, theme: 'dark' },
+  { name: 'phone-xlarge', width: 390, height: 844, theme: 'light', textSize: 'xlarge' },
   { name: 'desktop', width: 1280, height: 900, theme: 'light' },
 ];
 
@@ -25,7 +26,7 @@ for (const vp of viewports) {
     language: 'BM',
     orders: [],
     expenses: [],
-    settings: { theme: vp.theme, textSize: 'standard', font: 'sans', reduceMotion: false, highContrast: false },
+    settings: { theme: vp.theme, textSize: vp.textSize ?? 'standard', font: 'sans', reduceMotion: false, highContrast: false },
   });
   await context.addInitScript((payload) => {
     window.localStorage.setItem('bukuos_v1', payload);

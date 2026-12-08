@@ -33,7 +33,7 @@ export function Header({
   const isToday = selectedDate === todayMyt;
 
   const utilityButton = 'min-h-11 rounded-lg border border-[#F8E7D8] bg-[#6E1D16] px-3 text-base font-semibold hover:bg-[#5E1610]';
-  const dayButton = 'grid size-11 place-items-center rounded-lg bg-[#FFFDF8] text-[#1F1A17] hover:bg-[#F3EAD8]';
+  const dayButton = 'grid size-11 shrink-0 place-items-center rounded-lg bg-[#FFFDF8] text-[#1F1A17] hover:bg-[#F3EAD8]';
 
   return (
     <header className="buku-cover">
@@ -50,11 +50,11 @@ export function Header({
         </div>
 
         <div className="mt-3 flex flex-col gap-2 border-t border-[#B15F52] pt-3 md:flex-row md:items-center md:justify-between">
-          <div className="grid grid-cols-[44px_minmax(0,1fr)_44px_auto] items-center gap-2 sm:flex">
+          <div className="flex flex-wrap items-center gap-2">
             <button type="button" className={dayButton} onClick={onPrevDate} aria-label={copy.header.prevDay}>
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
-            <label className="buku-date-field flex min-w-0 items-center rounded-lg border border-[#85735B] bg-[#FFFDF8] px-1.5 text-[#1F1A17]">
+            <label className="buku-date-field flex min-w-[9rem] flex-1 items-center rounded-lg border border-[#85735B] bg-[#FFFDF8] px-1.5 text-[#1F1A17] sm:flex-none">
               <input aria-label={copy.header.dateLabel} type="date" value={selectedDate}
                 onChange={(e) => { if (e.target.value) onSelectDate(e.target.value); }}
                 className="min-h-11 w-full min-w-0 text-base font-semibold sm:w-36" />

@@ -188,6 +188,7 @@ export function App() {
           <TabList value={activeTab} onChange={(value) => setActiveTab(value as TabId)} layout="fill" size={desktop ? 'md' : 'sm'}>
             {tabs.map((tab) => (
               <Tab key={tab.id} value={tab.id} label={tab.label} icon={tab.icon}
+                isLabelHidden={!desktop && store.settings.textSize !== 'standard'}
                 endContent={tab.badge !== undefined ? <Badge label={tab.badge} /> : undefined} />
             ))}
           </TabList>
